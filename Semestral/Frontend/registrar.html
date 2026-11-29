@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Centro de Soporte | Registrar Ticket
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="estilos.css">
+
+</head>
+
+
+<body>
+
+<div class="app-layout">
+
+
+    <aside class="sidebar">
+
+
+        <div class="logo">
+
+            <strong>
+                Centro
+            </strong>
+
+            <span>
+                de Soporte
+            </span>
+
+        </div>
+
+
+        <nav class="menu-lateral">
+
+
+            <a
+                class="menu-opcion"
+                href="usuario.html">
+
+                Inicio
+
+            </a>
+
+
+            <a
+                class="menu-opcion activo"
+                href="registrar.html">
+
+                Registrar ticket
+
+            </a>
+
+
+            <a
+                class="menu-opcion"
+                href="consultar.html">
+
+                Consultar ticket
+
+            </a>
+
+
+        </nav>
+
+
+        <button
+            id="cerrar-sesion"
+            class="cerrar-sesion">
+
+            Cerrar sesión
+
+        </button>
+
+
+    </aside>
+
+
+
+    <section class="contenido">
+
+
+        <header class="barra-superior">
+
+
+            <div></div>
+
+
+            <div class="usuario-info">
+
+
+                <div
+                    id="avatar"
+                    class="avatar">
+
+                    U
+
+                </div>
+
+
+                <div>
+
+                    <strong id="nombre-usuario">
+                        Usuario
+                    </strong>
+
+                    <small>
+                        Usuario
+                    </small>
+
+                </div>
+
+
+            </div>
+
+
+        </header>
+
+
+
+        <main class="principal">
+
+
+            <div class="titulo-pagina">
+
+
+                <p class="etiqueta">
+                    NUEVA SOLICITUD
+                </p>
+
+
+                <h1>
+                    Generar ticket
+                </h1>
+
+
+                <p>
+                    Completa el formulario para reportar un problema.
+                </p>
+
+
+            </div>
+
+
+
+            <section class="tarjeta formulario-ticket">
+
+
+                <form id="form-ticket">
+
+
+                    <div class="campo">
+
+
+                        <label for="categoria">
+                            Categoría
+                        </label>
+
+
+                        <select
+                            id="categoria"
+                            name="categoria"
+                            required>
+
+
+                            <option value="">
+                                Seleccione una categoría
+                            </option>
+
+                            <option>
+                                Informática
+                            </option>
+
+                            <option>
+                                Plomería
+                            </option>
+
+                            <option>
+                                Electricidad
+                            </option>
+
+                            <option>
+                                Mantenimiento
+                            </option>
+
+                            <option>
+                                Otros
+                            </option>
+
+
+                        </select>
+
+
+                    </div>
+
+
+
+                    <div class="campo">
+
+
+                        <label for="descripcion">
+                            Descripción
+                        </label>
+
+
+                        <textarea
+                            id="descripcion"
+                            name="descripcion"
+                            rows="7"
+                            maxlength="500"
+                            placeholder="Describe detalladamente el problema..."
+                            required></textarea>
+
+
+                    </div>
+
+
+
+                    <div class="acciones-formulario">
+
+
+                        <span>
+                            Estado inicial:
+                            <strong>
+                                Pendiente
+                            </strong>
+                        </span>
+
+
+                        <button
+                            class="boton boton-oscuro"
+                            type="submit">
+
+                            Enviar reporte
+
+                        </button>
+
+
+                    </div>
+
+
+
+                    <p
+                        id="mensaje-ticket"
+                        class="mensaje-exito"
+                        hidden>
+                    </p>
+
+
+                </form>
+
+
+            </section>
+
+
+        </main>
+
+
+    </section>
+
+
+</div>
+
+
+<script src="common.js"></script>
+<script src="registrar.js"></script>
+
+</body>
+
+</html>

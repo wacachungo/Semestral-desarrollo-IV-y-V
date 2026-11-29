@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Centro de Soporte | Login</title>
+
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+
+<body class="login-body">
+
+<main class="login-contenedor">
+
+
+    <section class="login-presentacion">
+
+        <h2>
+            Centro de Soporte
+        </h2>
+
+
+        <div>
+
+            <p class="etiqueta-clara">
+                SISTEMA DE TICKETS
+            </p>
+
+            <h1>
+                Gestión de solicitudes de soporte
+            </h1>
+
+            <p>
+                Registra incidencias, consulta su estado
+                y administra solicitudes desde un mismo sistema.
+            </p>
+
+        </div>
+
+
+        <small>
+            Proyecto académico 2026
+        </small>
+
+    </section>
+
+
+
+    <section class="login-area">
+
+
+        <form id="form-login" class="login-form">
+
+
+            <p class="etiqueta">
+                ACCESO AL SISTEMA
+            </p>
+
+            <h2>
+                Iniciar sesión
+            </h2>
+
+
+            <div class="selector-rol">
+
+
+                <label>
+
+                    <input
+                        type="radio"
+                        name="rol"
+                        value="usuario"
+                        checked>
+
+                    <span>
+                        Usuario
+                    </span>
+
+                </label>
+
+
+                <label>
+
+                    <input
+                        type="radio"
+                        name="rol"
+                        value="admin">
+
+                    <span>
+                        Administrador
+                    </span>
+
+                </label>
+
+
+            </div>
+
+
+
+            <div class="campo">
+
+                <label for="nombre">
+                    Nombre
+                </label>
+
+                <input
+                    id="nombre"
+                    name="nombre"
+                    type="text"
+                    required>
+
+            </div>
+
+
+
+            <div class="campo">
+
+                <label for="correo">
+                    Correo electrónico
+                </label>
+
+                <input
+                    id="correo"
+                    name="correo"
+                    type="email"
+                    required>
+
+            </div>
+
+
+
+            <div class="campo">
+
+                <label for="clave">
+                    Contraseña
+                </label>
+
+                <input
+                    id="clave"
+                    name="clave"
+                    type="password"
+                    minlength="4"
+                    required>
+
+            </div>
+
+
+
+            <button
+                class="boton boton-oscuro boton-completo"
+                type="submit">
+
+                Ingresar
+
+            </button>
+
+
+            <p
+                id="mensaje-login"
+                class="mensaje-error"
+                hidden>
+            </p>
+
+
+        </form>
+
+    </section>
+
+</main>
+
+
+<script src="common.js"></script>
+<script src="login.js"></script>
+
+</body>
+
+</html>

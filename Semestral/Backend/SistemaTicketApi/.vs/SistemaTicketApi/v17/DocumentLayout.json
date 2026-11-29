@@ -1,0 +1,292 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\geoza\\OneDrive\\Escritorio\\desarrollo de software IV\\SistemaTicketApi\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{7A5AEBE9-6520-424A-9716-B5E99BD22BE0}|SistemaTicketApi.csproj|c:\\users\\geoza\\onedrive\\escritorio\\desarrollo de software iv\\sistematicketapi\\controllers\\ticketscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7A5AEBE9-6520-424A-9716-B5E99BD22BE0}|SistemaTicketApi.csproj|solutionrelative:controllers\\ticketscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7A5AEBE9-6520-424A-9716-B5E99BD22BE0}|SistemaTicketApi.csproj|c:\\users\\geoza\\onedrive\\escritorio\\desarrollo de software iv\\sistematicketapi\\negocio\\ticketnegocio.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7A5AEBE9-6520-424A-9716-B5E99BD22BE0}|SistemaTicketApi.csproj|solutionrelative:negocio\\ticketnegocio.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7A5AEBE9-6520-424A-9716-B5E99BD22BE0}|SistemaTicketApi.csproj|c:\\users\\geoza\\onedrive\\escritorio\\desarrollo de software iv\\sistematicketapi\\negocio\\iticketnegocio.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7A5AEBE9-6520-424A-9716-B5E99BD22BE0}|SistemaTicketApi.csproj|solutionrelative:negocio\\iticketnegocio.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7A5AEBE9-6520-424A-9716-B5E99BD22BE0}|SistemaTicketApi.csproj|c:\\users\\geoza\\onedrive\\escritorio\\desarrollo de software iv\\sistematicketapi\\datos\\ticketdatos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7A5AEBE9-6520-424A-9716-B5E99BD22BE0}|SistemaTicketApi.csproj|solutionrelative:datos\\ticketdatos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7A5AEBE9-6520-424A-9716-B5E99BD22BE0}|SistemaTicketApi.csproj|c:\\users\\geoza\\onedrive\\escritorio\\desarrollo de software iv\\sistematicketapi\\datos\\iticketdatos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7A5AEBE9-6520-424A-9716-B5E99BD22BE0}|SistemaTicketApi.csproj|solutionrelative:datos\\iticketdatos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7A5AEBE9-6520-424A-9716-B5E99BD22BE0}|SistemaTicketApi.csproj|c:\\users\\geoza\\onedrive\\escritorio\\desarrollo de software iv\\sistematicketapi\\dtos\\tickets\\ticketactualizarestadodto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7A5AEBE9-6520-424A-9716-B5E99BD22BE0}|SistemaTicketApi.csproj|solutionrelative:dtos\\tickets\\ticketactualizarestadodto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7A5AEBE9-6520-424A-9716-B5E99BD22BE0}|SistemaTicketApi.csproj|c:\\users\\geoza\\onedrive\\escritorio\\desarrollo de software iv\\sistematicketapi\\dtos\\tickets\\ticketadministradorrespuestadto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7A5AEBE9-6520-424A-9716-B5E99BD22BE0}|SistemaTicketApi.csproj|solutionrelative:dtos\\tickets\\ticketadministradorrespuestadto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7A5AEBE9-6520-424A-9716-B5E99BD22BE0}|SistemaTicketApi.csproj|c:\\users\\geoza\\onedrive\\escritorio\\desarrollo de software iv\\sistematicketapi\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7A5AEBE9-6520-424A-9716-B5E99BD22BE0}|SistemaTicketApi.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7A5AEBE9-6520-424A-9716-B5E99BD22BE0}|SistemaTicketApi.csproj|c:\\users\\geoza\\onedrive\\escritorio\\desarrollo de software iv\\sistematicketapi\\dtos\\tickets\\ticketrespuestadto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7A5AEBE9-6520-424A-9716-B5E99BD22BE0}|SistemaTicketApi.csproj|solutionrelative:dtos\\tickets\\ticketrespuestadto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7A5AEBE9-6520-424A-9716-B5E99BD22BE0}|SistemaTicketApi.csproj|c:\\users\\geoza\\onedrive\\escritorio\\desarrollo de software iv\\sistematicketapi\\dtos\\tickets\\ticketregistrodto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7A5AEBE9-6520-424A-9716-B5E99BD22BE0}|SistemaTicketApi.csproj|solutionrelative:dtos\\tickets\\ticketregistrodto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7A5AEBE9-6520-424A-9716-B5E99BD22BE0}|SistemaTicketApi.csproj|c:\\users\\geoza\\onedrive\\escritorio\\desarrollo de software iv\\sistematicketapi\\controllers\\estadoscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7A5AEBE9-6520-424A-9716-B5E99BD22BE0}|SistemaTicketApi.csproj|solutionrelative:controllers\\estadoscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7A5AEBE9-6520-424A-9716-B5E99BD22BE0}|SistemaTicketApi.csproj|c:\\users\\geoza\\onedrive\\escritorio\\desarrollo de software iv\\sistematicketapi\\negocio\\estadonegocio.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7A5AEBE9-6520-424A-9716-B5E99BD22BE0}|SistemaTicketApi.csproj|solutionrelative:negocio\\estadonegocio.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7A5AEBE9-6520-424A-9716-B5E99BD22BE0}|SistemaTicketApi.csproj|c:\\users\\geoza\\onedrive\\escritorio\\desarrollo de software iv\\sistematicketapi\\negocio\\iestadonegocio.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7A5AEBE9-6520-424A-9716-B5E99BD22BE0}|SistemaTicketApi.csproj|solutionrelative:negocio\\iestadonegocio.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7A5AEBE9-6520-424A-9716-B5E99BD22BE0}|SistemaTicketApi.csproj|c:\\users\\geoza\\onedrive\\escritorio\\desarrollo de software iv\\sistematicketapi\\dtos\\estados\\estadorespuestadto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7A5AEBE9-6520-424A-9716-B5E99BD22BE0}|SistemaTicketApi.csproj|solutionrelative:dtos\\estados\\estadorespuestadto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7A5AEBE9-6520-424A-9716-B5E99BD22BE0}|SistemaTicketApi.csproj|c:\\users\\geoza\\onedrive\\escritorio\\desarrollo de software iv\\sistematicketapi\\datos\\estadodatos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7A5AEBE9-6520-424A-9716-B5E99BD22BE0}|SistemaTicketApi.csproj|solutionrelative:datos\\estadodatos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7A5AEBE9-6520-424A-9716-B5E99BD22BE0}|SistemaTicketApi.csproj|c:\\users\\geoza\\onedrive\\escritorio\\desarrollo de software iv\\sistematicketapi\\datos\\iestadodatos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7A5AEBE9-6520-424A-9716-B5E99BD22BE0}|SistemaTicketApi.csproj|solutionrelative:datos\\iestadodatos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "TicketActualizarEstadoDto.cs",
+              "DocumentMoniker": "C:\\Users\\geoza\\OneDrive\\Escritorio\\desarrollo de software IV\\SistemaTicketApi\\DTOs\\Tickets\\TicketActualizarEstadoDto.cs",
+              "RelativeDocumentMoniker": "DTOs\\Tickets\\TicketActualizarEstadoDto.cs",
+              "ToolTip": "C:\\Users\\geoza\\OneDrive\\Escritorio\\desarrollo de software IV\\SistemaTicketApi\\DTOs\\Tickets\\TicketActualizarEstadoDto.cs",
+              "RelativeToolTip": "DTOs\\Tickets\\TicketActualizarEstadoDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-28T00:26:08.243Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "TicketAdministradorRespuestaDto.cs",
+              "DocumentMoniker": "C:\\Users\\geoza\\OneDrive\\Escritorio\\desarrollo de software IV\\SistemaTicketApi\\DTOs\\Tickets\\TicketAdministradorRespuestaDto.cs",
+              "RelativeDocumentMoniker": "DTOs\\Tickets\\TicketAdministradorRespuestaDto.cs",
+              "ToolTip": "C:\\Users\\geoza\\OneDrive\\Escritorio\\desarrollo de software IV\\SistemaTicketApi\\DTOs\\Tickets\\TicketAdministradorRespuestaDto.cs",
+              "RelativeToolTip": "DTOs\\Tickets\\TicketAdministradorRespuestaDto.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAxwBIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-28T00:15:27.145Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "TicketsController.cs",
+              "DocumentMoniker": "C:\\Users\\geoza\\OneDrive\\Escritorio\\desarrollo de software IV\\SistemaTicketApi\\Controllers\\TicketsController.cs",
+              "RelativeDocumentMoniker": "Controllers\\TicketsController.cs",
+              "ToolTip": "C:\\Users\\geoza\\OneDrive\\Escritorio\\desarrollo de software IV\\SistemaTicketApi\\Controllers\\TicketsController.cs",
+              "RelativeToolTip": "Controllers\\TicketsController.cs",
+              "ViewState": "AgIAAFwAAAAAAAAAAAAYwIQAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-28T00:00:14.911Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "TicketNegocio.cs",
+              "DocumentMoniker": "C:\\Users\\geoza\\OneDrive\\Escritorio\\desarrollo de software IV\\SistemaTicketApi\\Negocio\\TicketNegocio.cs",
+              "RelativeDocumentMoniker": "Negocio\\TicketNegocio.cs",
+              "ToolTip": "C:\\Users\\geoza\\OneDrive\\Escritorio\\desarrollo de software IV\\SistemaTicketApi\\Negocio\\TicketNegocio.cs",
+              "RelativeToolTip": "Negocio\\TicketNegocio.cs",
+              "ViewState": "AgIAAMAAAAAAAAAAAAAkwNEAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-27T23:59:16.373Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "ITicketNegocio.cs",
+              "DocumentMoniker": "C:\\Users\\geoza\\OneDrive\\Escritorio\\desarrollo de software IV\\SistemaTicketApi\\Negocio\\ITicketNegocio.cs",
+              "RelativeDocumentMoniker": "Negocio\\ITicketNegocio.cs",
+              "ToolTip": "C:\\Users\\geoza\\OneDrive\\Escritorio\\desarrollo de software IV\\SistemaTicketApi\\Negocio\\ITicketNegocio.cs",
+              "RelativeToolTip": "Negocio\\ITicketNegocio.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAowBIAAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-27T23:57:40.944Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "TicketDatos.cs",
+              "DocumentMoniker": "C:\\Users\\geoza\\OneDrive\\Escritorio\\desarrollo de software IV\\SistemaTicketApi\\Datos\\TicketDatos.cs",
+              "RelativeDocumentMoniker": "Datos\\TicketDatos.cs",
+              "ToolTip": "C:\\Users\\geoza\\OneDrive\\Escritorio\\desarrollo de software IV\\SistemaTicketApi\\Datos\\TicketDatos.cs",
+              "RelativeToolTip": "Datos\\TicketDatos.cs",
+              "ViewState": "AgIAAGkAAAAAAAAAAADwv3YAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-27T23:56:51.283Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "ITicketDatos.cs",
+              "DocumentMoniker": "C:\\Users\\geoza\\OneDrive\\Escritorio\\desarrollo de software IV\\SistemaTicketApi\\Datos\\ITicketDatos.cs",
+              "RelativeDocumentMoniker": "Datos\\ITicketDatos.cs",
+              "ToolTip": "C:\\Users\\geoza\\OneDrive\\Escritorio\\desarrollo de software IV\\SistemaTicketApi\\Datos\\ITicketDatos.cs",
+              "RelativeToolTip": "Datos\\ITicketDatos.cs",
+              "ViewState": "AgIAABQAAAAAAAAAAAAuwCAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-27T23:56:32.026Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "TicketRespuestaDto.cs",
+              "DocumentMoniker": "C:\\Users\\geoza\\OneDrive\\Escritorio\\desarrollo de software IV\\SistemaTicketApi\\DTOs\\Tickets\\TicketRespuestaDto.cs",
+              "RelativeDocumentMoniker": "DTOs\\Tickets\\TicketRespuestaDto.cs",
+              "ToolTip": "C:\\Users\\geoza\\OneDrive\\Escritorio\\desarrollo de software IV\\SistemaTicketApi\\DTOs\\Tickets\\TicketRespuestaDto.cs",
+              "RelativeToolTip": "DTOs\\Tickets\\TicketRespuestaDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-27T23:55:38.905Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "TicketRegistroDto.cs",
+              "DocumentMoniker": "C:\\Users\\geoza\\OneDrive\\Escritorio\\desarrollo de software IV\\SistemaTicketApi\\DTOs\\Tickets\\TicketRegistroDto.cs",
+              "RelativeDocumentMoniker": "DTOs\\Tickets\\TicketRegistroDto.cs",
+              "ToolTip": "C:\\Users\\geoza\\OneDrive\\Escritorio\\desarrollo de software IV\\SistemaTicketApi\\DTOs\\Tickets\\TicketRegistroDto.cs",
+              "RelativeToolTip": "DTOs\\Tickets\\TicketRegistroDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-27T23:55:19.946Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "EstadosController.cs",
+              "DocumentMoniker": "C:\\Users\\geoza\\OneDrive\\Escritorio\\desarrollo de software IV\\SistemaTicketApi\\Controllers\\EstadosController.cs",
+              "RelativeDocumentMoniker": "Controllers\\EstadosController.cs",
+              "ToolTip": "C:\\Users\\geoza\\OneDrive\\Escritorio\\desarrollo de software IV\\SistemaTicketApi\\Controllers\\EstadosController.cs",
+              "RelativeToolTip": "Controllers\\EstadosController.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAAgwBgAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-27T23:53:42.957Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\geoza\\OneDrive\\Escritorio\\desarrollo de software IV\\SistemaTicketApi\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\Users\\geoza\\OneDrive\\Escritorio\\desarrollo de software IV\\SistemaTicketApi\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAUwB8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-27T23:53:22.119Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "EstadoNegocio.cs",
+              "DocumentMoniker": "C:\\Users\\geoza\\OneDrive\\Escritorio\\desarrollo de software IV\\SistemaTicketApi\\Negocio\\EstadoNegocio.cs",
+              "RelativeDocumentMoniker": "Negocio\\EstadoNegocio.cs",
+              "ToolTip": "C:\\Users\\geoza\\OneDrive\\Escritorio\\desarrollo de software IV\\SistemaTicketApi\\Negocio\\EstadoNegocio.cs",
+              "RelativeToolTip": "Negocio\\EstadoNegocio.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAwwBkAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-27T23:52:54.216Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "IEstadoNegocio.cs",
+              "DocumentMoniker": "C:\\Users\\geoza\\OneDrive\\Escritorio\\desarrollo de software IV\\SistemaTicketApi\\Negocio\\IEstadoNegocio.cs",
+              "RelativeDocumentMoniker": "Negocio\\IEstadoNegocio.cs",
+              "ToolTip": "C:\\Users\\geoza\\OneDrive\\Escritorio\\desarrollo de software IV\\SistemaTicketApi\\Negocio\\IEstadoNegocio.cs",
+              "RelativeToolTip": "Negocio\\IEstadoNegocio.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-27T23:52:35.513Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "EstadoRespuestaDto.cs",
+              "DocumentMoniker": "C:\\Users\\geoza\\OneDrive\\Escritorio\\desarrollo de software IV\\SistemaTicketApi\\DTOs\\Estados\\EstadoRespuestaDto.cs",
+              "RelativeDocumentMoniker": "DTOs\\Estados\\EstadoRespuestaDto.cs",
+              "ToolTip": "C:\\Users\\geoza\\OneDrive\\Escritorio\\desarrollo de software IV\\SistemaTicketApi\\DTOs\\Estados\\EstadoRespuestaDto.cs",
+              "RelativeToolTip": "DTOs\\Estados\\EstadoRespuestaDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-27T23:52:13.842Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "EstadoDatos.cs",
+              "DocumentMoniker": "C:\\Users\\geoza\\OneDrive\\Escritorio\\desarrollo de software IV\\SistemaTicketApi\\Datos\\EstadoDatos.cs",
+              "RelativeDocumentMoniker": "Datos\\EstadoDatos.cs",
+              "ToolTip": "C:\\Users\\geoza\\OneDrive\\Escritorio\\desarrollo de software IV\\SistemaTicketApi\\Datos\\EstadoDatos.cs",
+              "RelativeToolTip": "Datos\\EstadoDatos.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAxwBUAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-27T23:51:12.996Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "IEstadoDatos.cs",
+              "DocumentMoniker": "C:\\Users\\geoza\\OneDrive\\Escritorio\\desarrollo de software IV\\SistemaTicketApi\\Datos\\IEstadoDatos.cs",
+              "RelativeDocumentMoniker": "Datos\\IEstadoDatos.cs",
+              "ToolTip": "C:\\Users\\geoza\\OneDrive\\Escritorio\\desarrollo de software IV\\SistemaTicketApi\\Datos\\IEstadoDatos.cs",
+              "RelativeToolTip": "Datos\\IEstadoDatos.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-27T23:50:51.187Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

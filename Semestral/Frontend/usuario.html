@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Centro de Soporte | Usuario
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="estilos.css">
+
+</head>
+
+
+<body>
+
+<div class="app-layout">
+
+
+    <aside class="sidebar">
+
+
+        <div class="logo">
+
+            <strong>
+                Centro
+            </strong>
+
+            <span>
+                de Soporte
+            </span>
+
+        </div>
+
+
+        <nav class="menu-lateral">
+
+            <a
+                class="menu-opcion activo"
+                href="usuario.html">
+
+                Inicio
+
+            </a>
+
+
+            <a
+                class="menu-opcion"
+                href="registrar.html">
+
+                Registrar ticket
+
+            </a>
+
+
+            <a
+                class="menu-opcion"
+                href="consultar.html">
+
+                Consultar ticket
+
+            </a>
+
+        </nav>
+
+
+        <button
+            id="cerrar-sesion"
+            class="cerrar-sesion">
+
+            Cerrar sesión
+
+        </button>
+
+
+    </aside>
+
+
+
+    <section class="contenido">
+
+
+        <header class="barra-superior">
+
+
+            <div></div>
+
+
+            <div class="usuario-info">
+
+
+                <div
+                    id="avatar"
+                    class="avatar">
+
+                    U
+
+                </div>
+
+
+                <div>
+
+                    <strong id="nombre-usuario">
+                        Usuario
+                    </strong>
+
+                    <small>
+                        Usuario
+                    </small>
+
+                </div>
+
+
+            </div>
+
+
+        </header>
+
+
+
+        <main class="principal">
+
+
+            <div class="titulo-pagina">
+
+
+                <p class="etiqueta">
+                    ÁREA DE USUARIO
+                </p>
+
+
+                <h1>
+                    Mis solicitudes
+                </h1>
+
+
+                <p>
+                    Resumen de tus tickets de soporte.
+                </p>
+
+
+            </div>
+
+
+
+            <section class="resumen">
+
+
+                <article class="resumen-card">
+
+                    <span>
+                        Total
+                    </span>
+
+                    <strong id="total">
+                        0
+                    </strong>
+
+                </article>
+
+
+                <article class="resumen-card">
+
+                    <span>
+                        Pendientes
+                    </span>
+
+                    <strong id="pendientes">
+                        0
+                    </strong>
+
+                </article>
+
+
+                <article class="resumen-card">
+
+                    <span>
+                        En progreso
+                    </span>
+
+                    <strong id="progreso">
+                        0
+                    </strong>
+
+                </article>
+
+
+                <article class="resumen-card">
+
+                    <span>
+                        Solucionados
+                    </span>
+
+                    <strong id="solucionados">
+                        0
+                    </strong>
+
+                </article>
+
+
+            </section>
+
+
+
+            <section class="tarjeta">
+
+
+                <div class="tarjeta-titulo">
+
+
+                    <div>
+
+                        <h2>
+                            Tickets recientes
+                        </h2>
+
+                        <p>
+                            Últimas solicitudes registradas.
+                        </p>
+
+                    </div>
+
+
+                    <a
+                        class="boton boton-oscuro"
+                        href="registrar.html">
+
+                        Nuevo ticket
+
+                    </a>
+
+
+                </div>
+
+
+
+                <div class="tabla-scroll">
+
+
+                    <table>
+
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Código
+                                </th>
+
+                                <th>
+                                    Categoría
+                                </th>
+
+                                <th>
+                                    Descripción
+                                </th>
+
+                                <th>
+                                    Estado
+                                </th>
+
+                                <th>
+                                    Fecha
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="tabla-usuario">
+                        </tbody>
+
+
+                    </table>
+
+
+                </div>
+
+
+            </section>
+
+
+        </main>
+
+
+    </section>
+
+
+</div>
+
+
+<script src="common.js"></script>
+<script src="usuario.js"></script>
+
+</body>
+
+</html>
