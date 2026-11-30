@@ -22,11 +22,9 @@ body {
     background: var(--fondo);
     color: var(--texto);
 
-    /* Fuente general del cuerpo */
     font-family: Arial, Helvetica, sans-serif;
 }
 
-/* Los títulos utilizan una fuente diferente al body */
 h1,
 h2,
 h3,
@@ -50,12 +48,6 @@ p {
     max-width: 1180px;
     margin: auto;
 }
-
-
-/* =====================================================
-   FORMULARIOS
-   El profesor solicita fuente y color diferentes al body.
-   ===================================================== */
 
 form,
 form input,
@@ -86,11 +78,6 @@ button {
     cursor: pointer;
 }
 
-
-/* =====================================================
-   BANNER SUPERIOR
-   ===================================================== */
-
 .banner-superior {
     background: var(--azul);
     color: white;
@@ -105,9 +92,6 @@ button {
 
     gap: 20px;
 }
-
-
-/* Espacio donde el compañero colocará el logo */
 
 .logo-placeholder {
     width: 170px;
@@ -125,8 +109,13 @@ button {
     font-weight: bold;
 }
 
-
-/* Iconos del banner */
+.logo-placeholder img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
 
 .banner-iconos {
     display: flex;
@@ -155,11 +144,6 @@ button {
     background: white;
     color: var(--azul);
 }
-
-
-/* =====================================================
-   MENÚ SUPERIOR
-   ===================================================== */
 
 .menu-superior {
     background: white;
@@ -196,11 +180,6 @@ button {
     font-weight: bold;
 }
 
-
-/* =====================================================
-   BOTONES
-   ===================================================== */
-
 .boton {
     display: inline-block;
 
@@ -233,11 +212,6 @@ button {
 .boton-completo {
     width: 100%;
 }
-
-
-/* =====================================================
-   HOME
-   ===================================================== */
 
 .hero {
     padding: 75px 0;
@@ -279,9 +253,6 @@ button {
     font-size: 18px;
 }
 
-
-/* Espacio reservado para imagen */
-
 .imagen-placeholder {
     min-height: 320px;
 
@@ -298,9 +269,6 @@ button {
     text-align: center;
 }
 
-
-/* Secciones generales */
-
 .seccion {
     padding: 65px 0;
 }
@@ -312,9 +280,6 @@ button {
 .fondo-claro {
     background: #eef2f6;
 }
-
-
-/* Tarjetas de noticias */
 
 .noticias-grid {
     display: grid;
@@ -342,9 +307,6 @@ button {
     font-weight: bold;
 }
 
-
-/* Espacio para video */
-
 .video-placeholder {
     min-height: 350px;
 
@@ -360,11 +322,6 @@ button {
 
     text-align: center;
 }
-
-
-/* =====================================================
-   SOBRE NOSOTROS
-   ===================================================== */
 
 .titulo-publico {
     padding: 60px 0;
@@ -395,11 +352,6 @@ button {
 
     font-weight: bold;
 }
-
-
-/* =====================================================
-   LOGIN
-   ===================================================== */
 
 .login-seccion {
     min-height: 650px;
@@ -452,11 +404,6 @@ button {
     color: white;
 }
 
-
-/* =====================================================
-   CAMPOS
-   ===================================================== */
-
 .campo {
     margin-bottom: 18px;
 
@@ -471,11 +418,6 @@ button {
 
     font-size: 13px;
 }
-
-
-/* =====================================================
-   PANELES DEL SISTEMA
-   ===================================================== */
 
 .principal {
     width: 92%;
@@ -522,9 +464,6 @@ button {
     color: var(--gris);
 }
 
-
-/* Tarjetas de resumen */
-
 .resumen {
     margin-bottom: 18px;
 
@@ -563,9 +502,6 @@ button {
     font-size: 28px;
 }
 
-
-/* Tarjetas */
-
 .tarjeta {
     padding: 22px;
 
@@ -587,11 +523,6 @@ button {
 .formulario-ticket {
     max-width: 850px;
 }
-
-
-/* =====================================================
-   TABLAS
-   ===================================================== */
 
 .tabla-scroll {
     overflow-x: auto;
@@ -628,11 +559,6 @@ tbody tr:hover {
     background: #fafbfc;
 }
 
-
-/* =====================================================
-   ESTADOS DE LOS TICKETS
-   ===================================================== */
-
 .estado {
     display: inline-block;
 
@@ -662,11 +588,6 @@ tbody tr:hover {
 
     color: #286744;
 }
-
-
-/* =====================================================
-   CONSULTAS
-   ===================================================== */
 
 .busqueda-ticket {
     display: grid;
@@ -718,11 +639,6 @@ tbody tr:hover {
     background: var(--azul-claro);
 }
 
-
-/* =====================================================
-   ADMINISTRADOR
-   ===================================================== */
-
 .dashboard-grid {
     display: grid;
 
@@ -767,11 +683,6 @@ tbody tr:hover {
     margin: 0;
 }
 
-
-/* =====================================================
-   MENSAJES
-   ===================================================== */
-
 .mensaje-exito {
     margin-top: 15px;
 
@@ -800,11 +711,6 @@ tbody tr:hover {
     text-align: center;
 }
 
-
-/* =====================================================
-   FOOTER
-   ===================================================== */
-
 .footer {
     padding: 25px 0;
 
@@ -824,11 +730,6 @@ tbody tr:hover {
 
     font-size: 13px;
 }
-
-
-/* =====================================================
-   RESPONSIVE
-   ===================================================== */
 
 @media (max-width: 900px) {
 
