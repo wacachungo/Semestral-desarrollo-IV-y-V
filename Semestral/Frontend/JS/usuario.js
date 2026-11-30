@@ -1,205 +1,113 @@
-const sesion =
-    verificarRol("usuario");
+// Verificar sesión
+const sesion = verificarRol("usuario");
 
-
-document
-    .getElementById(
-        "nombre-usuario"
-    )
-    .textContent =
+// Mostrar información del usuario
+document.getElementById("nombre-usuario").textContent =
     sesion.nombre;
 
+document.getElementById("avatar").textContent =
+    sesion.nombre.charAt(0).toUpperCase();
 
-document
-    .getElementById(
-        "avatar"
-    )
-    .textContent =
-    sesion.nombre
-        .charAt(0)
-        .toUpperCase();
+// Cerrar sesión
+document.getElementById("cerrar-sesion")
+    .addEventListener("click", cerrarSesion);
 
 
+// Cargar tickets desde la API
+async function cargarTickets() {
 
-document
-    .getElementById(
-        "cerrar-sesion"
-    )
-    .addEventListener(
-        "click",
-        cerrarSesion
-    );
+    const tabla = document.getElementById("tabla-usuario");
 
+    try {
 
-
-function misTickets() {
-
-    return obtenerTickets()
-
-        .filter(
-            function (ticket) {
-
-                return (
-                    ticket.correo ===
-                    sesion.correo
-                );
-            }
-        )
-
-        .sort(
-            function (a, b) {
-
-                return b.id - a.id;
-            }
+        const tickets = await apiGet(
+            `/Tickets/usuario/${sesion.idUsuario}`
         );
-}
+
+        // Actualizar estadísticas
+        document.getElementById("total").textContent =
+            tickets.length;
+
+        document.getElementById("pendientes").textContent =
+            tickets.filter(ticket =>
+                ticket.nombreEstado === "Pendiente"
+            ).length;
+
+        document.getElementById("progreso").textContent =
+            tickets.filter(ticket =>
+                ticket.nombreEstado === "En progreso"
+            ).length;
+
+        document.getElementById("solucionados").textContent =
+            tickets.filter(ticket =>
+                ticket.nombreEstado === "Solucionado"
+            ).length;
 
 
+        // Construir tabla
+        let filas = "";
 
-function cargarTickets() {
-
-    const tickets =
-        misTickets();
-
-
-    document
-        .getElementById(
-            "total"
-        )
-        .textContent =
-        tickets.length;
-
-
-    document
-        .getElementById(
-            "pendientes"
-        )
-        .textContent =
-
-        tickets.filter(
-            function (ticket) {
-
-                return (
-                    ticket.estado ===
-                    "Pendiente"
-                );
-            }
-        ).length;
-
-
-    document
-        .getElementById(
-            "progreso"
-        )
-        .textContent =
-
-        tickets.filter(
-            function (ticket) {
-
-                return (
-                    ticket.estado ===
-                    "En progreso"
-                );
-            }
-        ).length;
-
-
-    document
-        .getElementById(
-            "solucionados"
-        )
-        .textContent =
-
-        tickets.filter(
-            function (ticket) {
-
-                return (
-                    ticket.estado ===
-                    "Solucionado"
-                );
-            }
-        ).length;
-
-
-
-    let filas = "";
-
-
-    tickets.forEach(
-
-        function (ticket) {
+        tickets.forEach(function (ticket) {
 
             filas += `
-
                 <tr>
 
                     <td>
-                        ${ticket.codigo}
+                        ${ticket.codigoSeguimiento}
                     </td>
 
                     <td>
-                        ${ticket.categoria}
+                        ${ticket.nombreCategoria}
                     </td>
 
                     <td>
-                        ${descripcionCorta(
-                            ticket.descripcion
-                        )}
+                        ${descripcionCorta(ticket.descripcion)}
                     </td>
 
                     <td>
-
-                        <span class="${claseEstado(
-                            ticket.estado
-                        )}">
-
-                            ${ticket.estado}
-
+                        <span class="${claseEstado(ticket.nombreEstado)}">
+                            ${ticket.nombreEstado}
                         </span>
-
                     </td>
 
                     <td>
-                        ${formatearFecha(
-                            ticket.fecha
-                        )}
+                        ${formatearFecha(ticket.fechaCreacion)}
                     </td>
 
                 </tr>
+            `;
+        });
 
+
+        // Si no existen tickets
+        if (filas === "") {
+
+            filas = `
+                <tr>
+                    <td colspan="5" class="sin-resultados">
+                        No tienes tickets registrados.
+                    </td>
+                </tr>
             `;
         }
 
-    );
+        tabla.innerHTML = filas;
 
+    } catch (error) {
 
-    if (filas === "") {
+        console.error("Error al cargar los tickets:", error);
 
-        filas = `
-
+        tabla.innerHTML = `
             <tr>
-
-                <td colspan="5"
-                    class="sin-resultados">
-
-                    No tienes tickets registrados.
-
+                <td colspan="5" class="sin-resultados">
+                    No se pudieron cargar tus tickets.
                 </td>
-
             </tr>
-
         `;
+
     }
-
-
-    document
-        .getElementById(
-            "tabla-usuario"
-        )
-        .innerHTML =
-        filas;
 }
 
 
-
+// Inicializar panel
 cargarTickets();

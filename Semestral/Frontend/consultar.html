@@ -2,337 +2,241 @@
 <html lang="es">
 
 <head>
-
     <meta charset="UTF-8">
 
     <meta
         name="viewport"
         content="width=device-width, initial-scale=1.0">
 
-    <title>
-        Centro de Soporte | Consultar Ticket
-    </title>
+    <title>Centro de Soporte | Consultar Ticket</title>
 
     <link
         rel="stylesheet"
         href="../Frontend/CSS/estilos.css">
-
 </head>
-
 
 <body>
 
-<div class="app-layout">
+    <div class="app-layout">
 
+        <!-- BARRA LATERAL -->
+        <aside class="sidebar">
 
-    <aside class="sidebar">
-
-
-        <div class="logo">
-
-            <strong>
-                Centro
-            </strong>
-
-            <span>
-                de Soporte
-            </span>
-
-        </div>
-
-
-        <nav class="menu-lateral">
-
-
-            <a
-                class="menu-opcion"
-                href="../Frontend/usuario.html">
-
-                Inicio
-
-            </a>
-
-
-            <a
-                class="menu-opcion"
-                href="../Frontend/registrar.html">
-
-                Registrar ticket
-
-            </a>
-
-
-            <a
-                class="menu-opcion activo"
-                href="../Frontend/consultar.html">
-
-                Consultar ticket
-
-            </a>
-
-
-        </nav>
-
-
-        <button
-            id="cerrar-sesion"
-            class="cerrar-sesion">
-
-            Cerrar sesión
-
-        </button>
-
-
-    </aside>
-
-
-
-    <section class="contenido">
-
-
-        <header class="barra-superior">
-
-
-            <div></div>
-
-
-            <div class="usuario-info">
-
-
-                <div
-                    id="avatar"
-                    class="avatar">
-
-                    U
-
-                </div>
-
-
-                <div>
-
-                    <strong id="nombre-usuario">
-                        Usuario
-                    </strong>
-
-                    <small>
-                        Usuario
-                    </small>
-
-                </div>
-
-
+            <div class="logo">
+                <strong>Centro</strong>
+                <span>de Soporte</span>
             </div>
 
+            <nav class="menu-lateral">
 
-        </header>
+                <a
+                    class="menu-opcion"
+                    href="../Frontend/usuario.html">
+                    Inicio
+                </a>
 
+                <a
+                    class="menu-opcion"
+                    href="../Frontend/registrar.html">
+                    Registrar ticket
+                </a>
 
-
-        <main class="principal">
-
-
-            <div class="titulo-pagina">
-
-
-                <p class="etiqueta">
-                    SEGUIMIENTO
-                </p>
-
-
-                <h1>
+                <a
+                    class="menu-opcion activo"
+                    href="../Frontend/consultar.html">
                     Consultar ticket
-                </h1>
+                </a>
+
+            </nav>
+
+            <button
+                id="cerrar-sesion"
+                class="cerrar-sesion">
+                Cerrar sesión
+            </button>
+
+        </aside>
 
 
-                <p>
-                    Busca y visualiza el estado de tus reportes.
-                </p>
+        <!-- CONTENIDO PRINCIPAL -->
+        <section class="contenido">
 
+            <!-- BARRA SUPERIOR -->
+            <header class="barra-superior">
 
-            </div>
+                <div></div>
 
+                <div class="usuario-info">
 
+                    <div
+                        id="avatar"
+                        class="avatar">
+                        U
+                    </div>
 
-            <section class="tarjeta">
+                    <div>
 
+                        <strong id="nombre-usuario">
+                            Usuario
+                        </strong>
 
-                <form
-                    id="form-consulta"
-                    class="busqueda-ticket">
-
-
-                    <input
-                        id="codigo-consulta"
-                        type="text"
-                        placeholder="Ingresa tu código de seguimiento..."
-                        required>
-
-
-                    <button
-                        class="boton boton-oscuro"
-                        type="submit">
-
-                        Buscar
-
-                    </button>
-
-
-                </form>
-
-
-
-                <article
-                    id="resultado-consulta"
-                    class="resultado-ticket"
-                    hidden>
-
-
-                    <div class="resultado-superior">
-
-
-                        <div>
-
-                            <small>
-                                Código
-                            </small>
-
-                            <strong id="r-codigo">
-                            </strong>
-
-                        </div>
-
-
-                        <span
-                            id="r-estado"
-                            class="estado">
-                        </span>
-
+                        <small>
+                            Usuario
+                        </small>
 
                     </div>
 
+                </div>
+
+            </header>
 
 
-                    <div class="datos-ticket">
+            <main class="principal">
 
+                <!-- TÍTULO -->
+                <div class="titulo-pagina">
 
-                        <div>
+                    <p class="etiqueta">
+                        SEGUIMIENTO
+                    </p>
 
-                            <small>
-                                Categoría
-                            </small>
+                    <h1>Consultar ticket</h1>
 
-                            <p id="r-categoria">
-                            </p>
-
-                        </div>
-
-
-                        <div>
-
-                            <small>
-                                Fecha
-                            </small>
-
-                            <p id="r-fecha">
-                            </p>
-
-                        </div>
-
-
-                        <div class="descripcion-ticket">
-
-                            <small>
-                                Descripción
-                            </small>
-
-                            <p id="r-descripcion">
-                            </p>
-
-                        </div>
-
-
-                    </div>
-
-
-                </article>
-
-
-
-                <p
-                    id="mensaje-consulta"
-                    class="mensaje-error"
-                    hidden>
-                </p>
-
-
-
-                <div class="aviso">
-
-                    También puedes ver tus tickets recientes.
+                    <p>
+                        Busca y visualiza el estado de tus reportes.
+                    </p>
 
                 </div>
 
 
+                <!-- CONSULTA DE TICKETS -->
+                <section class="tarjeta">
 
-                <div class="tabla-scroll">
+                    <!-- FORMULARIO DE BÚSQUEDA -->
+                    <form
+                        id="form-consulta"
+                        class="busqueda-ticket">
 
+                        <input
+                            id="codigo-consulta"
+                            type="text"
+                            placeholder="Ingresa tu código de seguimiento..."
+                            required>
 
-                    <table>
+                        <button
+                            class="boton boton-oscuro"
+                            type="submit">
+                            Buscar
+                        </button>
 
-
-                        <thead>
-
-                            <tr>
-
-                                <th>
-                                    Código
-                                </th>
-
-                                <th>
-                                    Categoría
-                                </th>
-
-                                <th>
-                                    Descripción
-                                </th>
-
-                                <th>
-                                    Estado
-                                </th>
-
-                                <th>
-                                    Fecha
-                                </th>
-
-                            </tr>
-
-                        </thead>
+                    </form>
 
 
-                        <tbody id="tabla-recientes">
-                        </tbody>
+                    <!-- RESULTADO DE LA CONSULTA -->
+                    <article
+                        id="resultado-consulta"
+                        class="resultado-ticket"
+                        hidden>
+
+                        <div class="resultado-superior">
+
+                            <div>
+
+                                <small>Código</small>
+
+                                <strong id="r-codigo"></strong>
+
+                            </div>
+
+                            <span
+                                id="r-estado"
+                                class="estado">
+                            </span>
+
+                        </div>
 
 
-                    </table>
+                        <div class="datos-ticket">
+
+                            <div>
+
+                                <small>Categoría</small>
+
+                                <p id="r-categoria"></p>
+
+                            </div>
+
+                            <div>
+
+                                <small>Fecha</small>
+
+                                <p id="r-fecha"></p>
+
+                            </div>
+
+                            <div class="descripcion-ticket">
+
+                                <small>Descripción</small>
+
+                                <p id="r-descripcion"></p>
+
+                            </div>
+
+                        </div>
+
+                    </article>
 
 
-                </div>
+                    <!-- MENSAJE -->
+                    <p
+                        id="mensaje-consulta"
+                        class="mensaje-error"
+                        hidden>
+                    </p>
 
 
-            </section>
+                    <!-- AVISO -->
+                    <div class="aviso">
+                        También puedes ver tus tickets recientes.
+                    </div>
 
 
-        </main>
+                    <!-- TABLA DE TICKETS RECIENTES -->
+                    <div class="tabla-scroll">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+                                    <th>Código</th>
+                                    <th>Categoría</th>
+                                    <th>Descripción</th>
+                                    <th>Estado</th>
+                                    <th>Fecha</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="tabla-recientes"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+            </main>
+
+        </section>
+
+    </div>
 
 
-    </section>
-
-
-</div>
-
-
-<script src="../Frontend/JS/common.js"></script>
-<script src="../Frontend/JS/consultar.js"></script>
+    <!-- SCRIPTS -->
+    <script src="../Frontend/JS/api.js"></script>
+    <script src="../Frontend/JS/common.js"></script>
+    <script src="../Frontend/JS/consultar.js"></script>
 
 </body>
 

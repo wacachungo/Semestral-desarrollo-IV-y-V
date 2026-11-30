@@ -10,18 +10,15 @@
     <link rel="stylesheet" href="../Frontend/CSS/estilos.css">
 </head>
 
-
 <body class="login-body">
 
 <main class="login-contenedor">
 
-
     <section class="login-presentacion">
 
-        <h2>
-            Centro de Soporte
-        </h2>
-
+        <a href="../Frontend/index.html" style="text-decoration: none">
+            <h2>Centro de Soporte</h2>
+        </a>
 
         <div>
 
@@ -40,20 +37,15 @@
 
         </div>
 
-
         <small>
             Proyecto académico 2026
         </small>
 
     </section>
 
-
-
     <section class="login-area">
 
-
         <form id="form-login" class="login-form">
-
 
             <p class="etiqueta">
                 ACCESO AL SISTEMA
@@ -63,58 +55,28 @@
                 Iniciar sesión
             </h2>
 
-
             <div class="selector-rol">
 
-
                 <label>
-
                     <input
                         type="radio"
                         name="rol"
                         value="usuario"
                         checked>
 
-                    <span>
-                        Usuario
-                    </span>
-
+                    <span>Usuario</span>
                 </label>
 
-
                 <label>
-
                     <input
                         type="radio"
                         name="rol"
                         value="admin">
 
-                    <span>
-                        Administrador
-                    </span>
-
+                    <span>Administrador</span>
                 </label>
 
-
             </div>
-
-
-
-            <div class="campo">
-
-                <label for="nombre">
-                    Nombre
-                </label>
-
-                <input
-                    id="nombre"
-                    name="nombre"
-                    type="text"
-                    required>
-
-            </div>
-
-
 
             <div class="campo">
 
@@ -129,8 +91,6 @@
                     required>
 
             </div>
-
-
 
             <div class="campo">
 
@@ -147,8 +107,6 @@
 
             </div>
 
-
-
             <button
                 class="boton boton-oscuro boton-completo"
                 type="submit">
@@ -157,13 +115,24 @@
 
             </button>
 
-
             <p
                 id="mensaje-login"
                 class="mensaje-error"
                 hidden>
             </p>
 
+            <p style="text-align: center; margin-top: 20px;">
+                ¿No tienes una cuenta?
+            </p>
+
+            <a
+                href="../Frontend/registro-usuario.html"
+                class="boton boton-claro boton-completo"
+                style="display: block; text-align: center; text-decoration: none;">
+
+                Crear cuenta de usuario
+
+            </a>
 
         </form>
 
@@ -171,10 +140,9 @@
 
 </main>
 
-
+<script src="../Frontend/JS/api.js"></script>
 <script src="../Frontend/JS/common.js"></script>
 <script src="../Frontend/JS/login.js"></script>
 
 </body>
-
 </html>

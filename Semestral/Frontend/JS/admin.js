@@ -1,168 +1,136 @@
-const sesion =
-    verificarRol("admin");
+// Verificar sesión
+const sesion = verificarRol("admin");
 
-
-document
-    .getElementById(
-        "nombre-admin"
-    )
-    .textContent =
+// Mostrar información del administrador
+document.getElementById("nombre-admin").textContent =
     sesion.nombre;
 
+document.getElementById("avatar").textContent =
+    sesion.nombre.charAt(0).toUpperCase();
 
-document
-    .getElementById(
-        "avatar"
-    )
-    .textContent =
-    sesion.nombre
-        .charAt(0)
-        .toUpperCase();
+// Cerrar sesión
+document.getElementById("cerrar-sesion")
+    .addEventListener("click", cerrarSesion);
 
 
-
-document
-    .getElementById(
-        "cerrar-sesion"
-    )
-    .addEventListener(
-        "click",
-        cerrarSesion
-    );
-
-
-
+// Elementos de los filtros
 const filtroCategoria =
-    document.getElementById(
-        "filtro-categoria"
-    );
-
+    document.getElementById("filtro-categoria");
 
 const filtroEstado =
-    document.getElementById(
-        "filtro-estado"
-    );
-
+    document.getElementById("filtro-estado");
 
 const fechaDesde =
-    document.getElementById(
-        "fecha-desde"
-    );
-
+    document.getElementById("fecha-desde");
 
 const fechaHasta =
-    document.getElementById(
-        "fecha-hasta"
-    );
+    document.getElementById("fecha-hasta");
 
 
-
-function actualizarResumen() {
-
-    const tickets =
-        obtenerTickets();
+// Guardar categorías y estados
+let categorias = [];
+let estados = [];
 
 
-    document
-        .getElementById(
-            "admin-total"
-        )
-        .textContent =
-        tickets.length;
+// Cargar categorías desde la API
+async function cargarCategorias() {
+
+    try {
+
+        categorias = await apiGet("/Categorias");
+
+        filtroCategoria.innerHTML =
+            '<option value="">Todos</option>';
+
+        categorias.forEach(function (categoria) {
+
+            const opcion = document.createElement("option");
+
+            opcion.value = categoria.idCategoria;
+            opcion.textContent = categoria.nombreCategoria;
+
+            filtroCategoria.appendChild(opcion);
+
+        });
+
+    } catch (error) {
+
+        console.error("Error al cargar categorías:", error);
+
+    }
+}
 
 
-    document
-        .getElementById(
-            "admin-pendientes"
-        )
-        .textContent =
+// Cargar estados desde la API
+async function cargarEstados() {
 
-        tickets.filter(
-            function (ticket) {
+    try {
 
-                return (
-                    ticket.estado ===
-                    "Pendiente"
-                );
-            }
-        ).length;
+        estados = await apiGet("/Estados");
 
+        filtroEstado.innerHTML =
+            '<option value="">Todos</option>';
 
-    document
-        .getElementById(
-            "admin-progreso"
-        )
-        .textContent =
+        estados.forEach(function (estado) {
 
-        tickets.filter(
-            function (ticket) {
+            const opcion = document.createElement("option");
 
-                return (
-                    ticket.estado ===
-                    "En progreso"
-                );
-            }
-        ).length;
+            opcion.value = estado.idEstado;
+            opcion.textContent = estado.nombreEstado;
+
+            filtroEstado.appendChild(opcion);
+
+        });
+
+    } catch (error) {
+
+        console.error("Error al cargar estados:", error);
+
+    }
+}
 
 
-    document
-        .getElementById(
-            "admin-solucionados"
-        )
-        .textContent =
+// Actualizar estadísticas generales
+async function actualizarResumen() {
 
-        tickets.filter(
-            function (ticket) {
+    try {
 
-                return (
-                    ticket.estado ===
-                    "Solucionado"
-                );
-            }
-        ).length;
+        const tickets = await apiGet("/Tickets/todos");
 
+        // Totales
+        document.getElementById("admin-total").textContent =
+            tickets.length;
 
-    const categorias = [
+        document.getElementById("admin-pendientes").textContent =
+            tickets.filter(ticket =>
+                ticket.nombreEstado === "Pendiente"
+            ).length;
 
-        "Informática",
+        document.getElementById("admin-progreso").textContent =
+            tickets.filter(ticket =>
+                ticket.nombreEstado === "En progreso"
+            ).length;
 
-        "Plomería",
-
-        "Electricidad",
-
-        "Mantenimiento",
-
-        "Otros"
-    ];
+        document.getElementById("admin-solucionados").textContent =
+            tickets.filter(ticket =>
+                ticket.nombreEstado === "Solucionado"
+            ).length;
 
 
-    let contenido = "";
+        // Tickets por categoría
+        let contenido = "";
 
+        categorias.forEach(function (categoria) {
 
-    categorias.forEach(
-
-        function (categoria) {
-
-            const cantidad =
-                tickets.filter(
-
-                    function (ticket) {
-
-                        return (
-                            ticket.categoria ===
-                            categoria
-                        );
-                    }
-
-                ).length;
-
+            const cantidad = tickets.filter(ticket =>
+                ticket.nombreCategoria === categoria.nombreCategoria
+            ).length;
 
             contenido += `
-
                 <div class="categoria-linea">
 
                     <span>
-                        ${categoria}
+                        ${categoria.nombreCategoria}
                     </span>
 
                     <strong>
@@ -170,372 +138,356 @@ function actualizarResumen() {
                     </strong>
 
                 </div>
-
             `;
-        }
 
-    );
+        });
 
+        document.getElementById("categorias").innerHTML =
+            contenido;
 
-    document
-        .getElementById(
-            "categorias"
-        )
-        .innerHTML =
-        contenido;
+    } catch (error) {
+
+        console.error("Error al actualizar estadísticas:", error);
+
+    }
 }
 
 
+// Mostrar los últimos cinco tickets
+async function actualizarUltimos() {
 
-function actualizarUltimos() {
+    try {
 
-    const tickets =
-        obtenerTickets()
-            .sort(
-                function (a, b) {
+        const tickets = await apiGet("/Tickets/todos");
 
-                    return b.id - a.id;
-                }
-            )
-            .slice(
-                0,
-                5
-            );
+        tickets.sort(function (a, b) {
 
+            return new Date(b.fechaCreacion) -
+                new Date(a.fechaCreacion);
 
-    let filas = "";
+        });
 
+        const ultimos = tickets.slice(0, 5);
 
-    tickets.forEach(
+        let filas = "";
 
-        function (ticket) {
+        ultimos.forEach(function (ticket) {
 
             filas += `
-
                 <tr>
 
                     <td>
-                        ${ticket.codigo}
+                        ${ticket.codigoSeguimiento}
                     </td>
 
                     <td>
-                        ${ticket.categoria}
+                        ${ticket.nombreCategoria}
                     </td>
 
                     <td>
-                        ${descripcionCorta(
-                            ticket.descripcion
-                        )}
+                        ${descripcionCorta(ticket.descripcion)}
                     </td>
 
                     <td>
-
-                        <span class="${claseEstado(
-                            ticket.estado
-                        )}">
-
-                            ${ticket.estado}
-
+                        <span class="${claseEstado(ticket.nombreEstado)}">
+                            ${ticket.nombreEstado}
                         </span>
-
                     </td>
 
                     <td>
-                        ${formatearFecha(
-                            ticket.fecha
-                        )}
+                        ${formatearFecha(ticket.fechaCreacion)}
                     </td>
 
                 </tr>
-
             `;
+
+        });
+
+        document.getElementById("tabla-ultimos").innerHTML =
+            filas;
+
+    } catch (error) {
+
+        console.error("Error al cargar últimos tickets:", error);
+
+    }
+}
+
+
+// Filtrar tickets por fecha
+function filtrarPorFecha(tickets) {
+
+    return tickets.filter(function (ticket) {
+
+        const fechaTicket =
+            ticket.fechaCreacion.substring(0, 10);
+
+        const cumpleDesde =
+            fechaDesde.value === "" ||
+            fechaTicket >= fechaDesde.value;
+
+        const cumpleHasta =
+            fechaHasta.value === "" ||
+            fechaTicket <= fechaHasta.value;
+
+        return cumpleDesde && cumpleHasta;
+
+    });
+
+}
+
+
+// Obtener tickets filtrados desde la API
+async function actualizarTabla() {
+
+    const tabla = document.getElementById("tabla-admin");
+
+    try {
+
+        let endpoint = "/Tickets/filtrar";
+
+        const parametros = [];
+
+        if (filtroEstado.value !== "") {
+
+            parametros.push(
+                `idEstado=${filtroEstado.value}`
+            );
+
         }
 
-    );
+        if (filtroCategoria.value !== "") {
 
+            parametros.push(
+                `idCategoria=${filtroCategoria.value}`
+            );
 
-    document
-        .getElementById(
-            "tabla-ultimos"
-        )
-        .innerHTML =
-        filas;
-}
+        }
 
+        if (parametros.length > 0) {
 
+            endpoint += "?" + parametros.join("&");
 
-function ticketsFiltrados() {
+        }
 
-    return obtenerTickets()
+        let tickets = await apiGet(endpoint);
 
-        .filter(
+        // Aplicar filtros de fecha
+        tickets = filtrarPorFecha(tickets);
 
-            function (ticket) {
+        let filas = "";
 
-                return (
-                    filtroCategoria.value === ""
-                    ||
-                    ticket.categoria ===
-                    filtroCategoria.value
-                );
-            }
-
-        )
-
-        .filter(
-
-            function (ticket) {
-
-                return (
-                    filtroEstado.value === ""
-                    ||
-                    ticket.estado ===
-                    filtroEstado.value
-                );
-            }
-
-        )
-
-        .filter(
-
-            function (ticket) {
-
-                return (
-                    fechaDesde.value === ""
-                    ||
-                    ticket.fecha >=
-                    fechaDesde.value
-                );
-            }
-
-        )
-
-        .filter(
-
-            function (ticket) {
-
-                return (
-                    fechaHasta.value === ""
-                    ||
-                    ticket.fecha <=
-                    fechaHasta.value
-                );
-            }
-
-        );
-}
-
-
-
-function actualizarTabla() {
-
-    const tickets =
-        ticketsFiltrados();
-
-
-    let filas = "";
-
-
-    tickets.forEach(
-
-        function (ticket) {
+        tickets.forEach(function (ticket) {
 
             filas += `
-
                 <tr>
 
                     <td>
-                        ${ticket.codigo}
+                        ${ticket.codigoSeguimiento}
                     </td>
 
                     <td>
-                        ${ticket.nombre}
+                        ${ticket.nombreUsuario}
                     </td>
 
                     <td>
-                        ${ticket.categoria}
+                        ${ticket.nombreCategoria}
                     </td>
 
                     <td>
-                        ${descripcionCorta(
-                            ticket.descripcion
-                        )}
+                        ${descripcionCorta(ticket.descripcion)}
                     </td>
 
                     <td>
-                        ${formatearFecha(
-                            ticket.fecha
-                        )}
+                        ${formatearFecha(ticket.fechaCreacion)}
                     </td>
 
                     <td>
-
-                        <span class="${claseEstado(
-                            ticket.estado
-                        )}">
-
-                            ${ticket.estado}
-
+                        <span class="${claseEstado(ticket.nombreEstado)}">
+                            ${ticket.nombreEstado}
                         </span>
-
                     </td>
 
                     <td>
 
                         <select
                             class="cambiar-estado"
-                            data-id="${ticket.id}">
+                            data-id="${ticket.idTicket}">
 
+                            ${estados.map(function (estado) {
 
-                            <option
-                                ${ticket.estado ===
-                                "Pendiente"
-                                ? "selected"
-                                : ""}>
+                                return `
+                                    <option
+                                        value="${estado.idEstado}"
+                                        ${estado.nombreEstado === ticket.nombreEstado
+                                            ? "selected"
+                                            : ""}>
 
-                                Pendiente
+                                        ${estado.nombreEstado}
 
-                            </option>
+                                    </option>
+                                `;
 
-
-                            <option
-                                ${ticket.estado ===
-                                "En progreso"
-                                ? "selected"
-                                : ""}>
-
-                                En progreso
-
-                            </option>
-
-
-                            <option
-                                ${ticket.estado ===
-                                "Solucionado"
-                                ? "selected"
-                                : ""}>
-
-                                Solucionado
-
-                            </option>
-
+                            }).join("")}
 
                         </select>
 
                     </td>
 
+                    <td>
+    <button
+        class="boton boton-claro eliminar-ticket"
+        data-id="${ticket.idTicket}"
+        type="button">
+
+        Eliminar
+
+    </button>
+</td>
+
                 </tr>
-
             `;
-        }
 
-    );
-
-
-    document
-        .getElementById(
-            "tabla-admin"
-        )
-        .innerHTML =
-        filas;
+        });
 
 
-    document
-        .getElementById(
-            "sin-resultados"
-        )
-        .hidden =
-        tickets.length > 0;
+        tabla.innerHTML = filas;
+
+        document.getElementById("sin-resultados").hidden =
+            tickets.length > 0;
 
 
-    const selectores =
-        document.querySelectorAll(
+        // Eventos para actualizar estados
+        const selectores = document.querySelectorAll(
             ".cambiar-estado"
         );
 
+        
 
-    selectores.forEach(
+        selectores.forEach(function (selector) {
 
-        function (selector) {
+            selector.addEventListener("change", async function () {
 
-            selector.addEventListener(
+                const idTicket = Number(selector.dataset.id);
 
-                "change",
+                const idEstado = Number(selector.value);
 
-                function () {
+                selector.disabled = true;
 
-                    const id =
-                        Number(
-                            selector.dataset.id
-                        );
+                try {
 
-
-                    const tickets =
-                        obtenerTickets();
-
-
-                    const ticket =
-                        tickets.find(
-
-                            function (ticket) {
-
-                                return (
-                                    ticket.id === id
-                                );
-                            }
-
-                        );
-
-
-                    ticket.estado =
-                        selector.value;
-
-
-                    guardarTickets(
-                        tickets
+                    await apiPut(
+                        `/Tickets/${idTicket}/estado`,
+                        {
+                            idEstado: idEstado
+                        }
                     );
 
+                    alert("Estado del ticket actualizado correctamente.");
 
-                    cargarTodo();
+                    await cargarTodo();
+
+                } catch (error) {
+
+                    alert(error.message);
+
+                    await actualizarTabla();
+
+                } finally {
+
+                    selector.disabled = false;
 
                 }
 
-            );
+            });
+
+        });
+
+    } catch (error) {
+
+        console.error("Error al cargar tickets:", error);
+
+        tabla.innerHTML = `
+            <tr>
+                <td colspan="8" class="sin-resultados">
+                    No se pudieron cargar los tickets.
+                </td>
+            </tr>
+        `;
+
+    }
+
+    // Eventos para eliminar tickets
+const botonesEliminar = document.querySelectorAll(
+    ".eliminar-ticket"
+);
+
+botonesEliminar.forEach(function (boton) {
+
+    boton.addEventListener("click", async function () {
+
+        const idTicket = Number(boton.dataset.id);
+
+        const confirmar = confirm(
+            "¿Estás seguro de que deseas eliminar este ticket?"
+        );
+
+        if (!confirmar) {
+            return;
         }
 
-    );
+        boton.disabled = true;
+
+        try {
+
+            await apiDelete(`/Tickets/${idTicket}`);
+
+            alert("Ticket eliminado correctamente.");
+
+            await cargarTodo();
+
+        } catch (error) {
+
+            alert(error.message);
+
+            boton.disabled = false;
+
+        }
+
+    });
+
+});
+
 }
 
 
+// Cargar toda la información
+async function cargarTodo() {
 
-function cargarTodo() {
+    await actualizarResumen();
 
-    actualizarResumen();
+    await actualizarUltimos();
 
-    actualizarUltimos();
+    await actualizarTabla();
 
-    actualizarTabla();
 }
 
 
-
+// Eventos de los filtros
 filtroCategoria.addEventListener(
     "change",
     actualizarTabla
 );
-
 
 filtroEstado.addEventListener(
     "change",
     actualizarTabla
 );
 
-
 fechaDesde.addEventListener(
     "change",
     actualizarTabla
 );
-
 
 fechaHasta.addEventListener(
     "change",
@@ -543,36 +495,32 @@ fechaHasta.addEventListener(
 );
 
 
+// Limpiar filtros
+document.getElementById("limpiar-filtros")
+    .addEventListener("click", function () {
 
-document
-    .getElementById(
-        "limpiar-filtros"
-    )
-    .addEventListener(
+        filtroCategoria.value = "";
 
-        "click",
+        filtroEstado.value = "";
 
-        function () {
+        fechaDesde.value = "";
 
-            filtroCategoria.value =
-                "";
+        fechaHasta.value = "";
 
-            filtroEstado.value =
-                "";
+        actualizarTabla();
 
-            fechaDesde.value =
-                "";
-
-            fechaHasta.value =
-                "";
+    });
 
 
-            actualizarTabla();
+// Inicializar panel administrativo
+async function inicializarPanel() {
 
-        }
+    await cargarCategorias();
 
-    );
+    await cargarEstados();
 
+    await cargarTodo();
 
+}
 
-cargarTodo();
+inicializarPanel();

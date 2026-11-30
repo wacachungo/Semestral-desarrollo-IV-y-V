@@ -2,305 +2,212 @@
 <html lang="es">
 
 <head>
-
     <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0">
-
-    <title>
-        Centro de Soporte | Usuario
-    </title>
-
-    <link
-        rel="stylesheet"
-        href="../Frontend/CSS/estilos.css">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centro de Soporte | Usuario</title>
+    <link  rel="stylesheet"  href="../Frontend/CSS/estilos.css"> 
 </head>
-
 
 <body>
 
-<div class="app-layout">
+    <div class="app-layout">
 
+        <!-- BARRA LATERAL -->
+        <aside class="sidebar">
 
-    <aside class="sidebar">
-
-
-        <div class="logo">
-
-            <strong>
-                Centro
-            </strong>
-
-            <span>
-                de Soporte
-            </span>
-
-        </div>
-
-
-        <nav class="menu-lateral">
-
-            <a
-                class="menu-opcion activo"
-                href="../Frontend/usuario.html">
-
-                Inicio
-
-            </a>
-
-
-            <a
-                class="menu-opcion"
-                href="../Frontend/registrar.html">
-
-                Registrar ticket
-
-            </a>
-
-
-            <a
-                class="menu-opcion"
-                href="../Frontend/consultar.html">
-
-                Consultar ticket
-
-            </a>
-
-        </nav>
-
-
-        <button
-            id="cerrar-sesion"
-            class="cerrar-sesion">
-
-            Cerrar sesión
-
-        </button>
-
-
-    </aside>
-
-
-
-    <section class="contenido">
-
-
-        <header class="barra-superior">
-
-
-            <div></div>
-
-
-            <div class="usuario-info">
-
-
-                <div
-                    id="avatar"
-                    class="avatar">
-
-                    U
-
-                </div>
-
-
-                <div>
-
-                    <strong id="nombre-usuario">
-                        Usuario
-                    </strong>
-
-                    <small>
-                        Usuario
-                    </small>
-
-                </div>
-
-
+            <div class="logo">
+                <strong>Centro</strong>
+                <span>de Soporte</span>
             </div>
 
+            <nav class="menu-lateral">
 
-        </header>
+                <a
+                    class="menu-opcion activo"
+                    href="../Frontend/usuario.html">
+                    Inicio
+                </a>
 
+                <a
+                    class="menu-opcion"
+                    href="../Frontend/registrar.html">
+                    Registrar ticket
+                </a>
 
+                <a
+                    class="menu-opcion"
+                    href="../Frontend/consultar.html">
+                    Consultar ticket
+                </a>
 
-        <main class="principal">
+            </nav>
 
+            <button
+                id="cerrar-sesion"
+                class="cerrar-sesion">
+                Cerrar sesión
+            </button>
 
-            <div class="titulo-pagina">
-
-
-                <p class="etiqueta">
-                    ÁREA DE USUARIO
-                </p>
-
-
-                <h1>
-                    Mis solicitudes
-                </h1>
-
-
-                <p>
-                    Resumen de tus tickets de soporte.
-                </p>
-
-
-            </div>
-
-
-
-            <section class="resumen">
+        </aside>
 
 
-                <article class="resumen-card">
+        <!-- CONTENIDO PRINCIPAL -->
+        <section class="contenido">
 
-                    <span>
-                        Total
-                    </span>
+            <!-- BARRA SUPERIOR -->
+            <header class="barra-superior">
 
-                    <strong id="total">
-                        0
-                    </strong>
+                <div></div>
 
-                </article>
+                <div class="usuario-info">
 
-
-                <article class="resumen-card">
-
-                    <span>
-                        Pendientes
-                    </span>
-
-                    <strong id="pendientes">
-                        0
-                    </strong>
-
-                </article>
-
-
-                <article class="resumen-card">
-
-                    <span>
-                        En progreso
-                    </span>
-
-                    <strong id="progreso">
-                        0
-                    </strong>
-
-                </article>
-
-
-                <article class="resumen-card">
-
-                    <span>
-                        Solucionados
-                    </span>
-
-                    <strong id="solucionados">
-                        0
-                    </strong>
-
-                </article>
-
-
-            </section>
-
-
-
-            <section class="tarjeta">
-
-
-                <div class="tarjeta-titulo">
-
+                    <div
+                        id="avatar"
+                        class="avatar">
+                        U
+                    </div>
 
                     <div>
 
-                        <h2>
-                            Tickets recientes
-                        </h2>
+                        <strong id="nombre-usuario">
+                            Usuario
+                        </strong>
 
-                        <p>
-                            Últimas solicitudes registradas.
-                        </p>
+                        <small>
+                            Usuario
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <main class="principal">
+
+                <!-- TÍTULO -->
+                <div class="titulo-pagina">
+
+                    <p class="etiqueta">
+                        ÁREA DE USUARIO
+                    </p>
+
+                    <h1>Mis solicitudes</h1>
+
+                    <p>
+                        Resumen de tus tickets de soporte.
+                    </p>
+
+                </div>
+
+
+                <!-- RESUMEN DE TICKETS -->
+                <section class="resumen">
+
+                    <article class="resumen-card">
+
+                        <span>Total</span>
+
+                        <strong id="total">
+                            0
+                        </strong>
+
+                    </article>
+
+                    <article class="resumen-card">
+
+                        <span>Pendientes</span>
+
+                        <strong id="pendientes">
+                            0
+                        </strong>
+
+                    </article>
+
+                    <article class="resumen-card">
+
+                        <span>En progreso</span>
+
+                        <strong id="progreso">
+                            0
+                        </strong>
+
+                    </article>
+
+                    <article class="resumen-card">
+
+                        <span>Solucionados</span>
+
+                        <strong id="solucionados">
+                            0
+                        </strong>
+
+                    </article>
+
+                </section>
+
+
+                <!-- TICKETS RECIENTES -->
+                <section class="tarjeta">
+
+                    <div class="tarjeta-titulo">
+
+                        <div>
+
+                            <h2>Tickets recientes</h2>
+
+                            <p>
+                                Últimas solicitudes registradas.
+                            </p>
+
+                        </div>
+
+                        <a
+                            class="boton boton-oscuro"
+                            href="../Frontend/registrar.html">
+                            Nuevo ticket
+                        </a>
 
                     </div>
 
 
-                    <a
-                        class="boton boton-oscuro"
-                        href="../Frontend/registrar.html">
+                    <!-- TABLA -->
+                    <div class="tabla-scroll">
 
-                        Nuevo ticket
+                        <table>
 
-                    </a>
+                            <thead>
 
+                                <tr>
+                                    <th>Código</th>
+                                    <th>Categoría</th>
+                                    <th>Descripción</th>
+                                    <th>Estado</th>
+                                    <th>Fecha</th>
+                                </tr>
 
-                </div>
+                            </thead>
 
+                            <tbody id="tabla-usuario"></tbody>
 
+                        </table>
 
-                <div class="tabla-scroll">
+                    </div>
 
+                </section>
 
-                    <table>
+            </main>
 
+        </section>
 
-                        <thead>
-
-                            <tr>
-
-                                <th>
-                                    Código
-                                </th>
-
-                                <th>
-                                    Categoría
-                                </th>
-
-                                <th>
-                                    Descripción
-                                </th>
-
-                                <th>
-                                    Estado
-                                </th>
-
-                                <th>
-                                    Fecha
-                                </th>
-
-                            </tr>
-
-                        </thead>
+    </div>
 
 
-                        <tbody id="tabla-usuario">
-                        </tbody>
-
-
-                    </table>
-
-
-                </div>
-
-
-            </section>
-
-
-        </main>
-
-
-    </section>
-
-
-</div>
-
-
-<script src="../Frontend/JS/common.js"></script>
-<script src="../Frontend/JS/usuario.js"></script>
+    <!-- SCRIPTS -->
+    <script src="../Frontend/JS/api.js"></script>
+    <script src="../Frontend/JS/common.js"></script>
+    <script src="../Frontend/JS/usuario.js"></script>
 
 </body>
 

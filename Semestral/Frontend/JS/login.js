@@ -1,86 +1,89 @@
-const formulario =
-    document.getElementById(
-        "form-login"
-    );
+const formulario = document.getElementById("form-login");
+const mensaje = document.getElementById("mensaje-login");
 
+formulario.addEventListener("submit", async function (evento) {
 
-const mensaje =
-    document.getElementById(
-        "mensaje-login"
-    );
+    evento.preventDefault();
 
+    const datos = new FormData(formulario);
 
+    const correo = datos.get("correo").trim().toLowerCase();
+    const password = datos.get("clave");
+    const rol = datos.get("rol");
 
-formulario.addEventListener(
+    // Validar campos
+    if (correo === "" || password === "") {
 
-    "submit",
+        mensaje.textContent = "Complete todos los campos.";
+        mensaje.hidden = false;
 
-    function (evento) {
+        return;
+    }
 
-        evento.preventDefault();
+    // Desactivar botón mientras se procesa el login
+    const boton = formulario.querySelector('button[type="submit"]');
 
+    boton.disabled = true;
+    boton.textContent = "Ingresando...";
 
-        const datos =
-            new FormData(
-                formulario
-            );
+    mensaje.hidden = true;
 
+    try {
 
-        const nombre =
-            datos.get("nombre").trim();
+        let respuesta;
 
+        // Iniciar sesión como usuario
+        if (rol === "usuario") {
 
-        const correo =
-            datos
-                .get("correo")
-                .trim()
-                .toLowerCase();
+            respuesta = await apiPost("/Usuarios/login", {
+                correo: correo,
+                password: password
+            });
 
+            const sesion = {
+                idUsuario: respuesta.idUsuario,
+                nombre: respuesta.nombre,
+                correo: respuesta.correo,
+                telefono: respuesta.telefono,
+                rol: "usuario"
+            };
 
-        const rol =
-            datos.get("rol");
+            guardarSesion(sesion);
 
-
-        if (
-            nombre === "" ||
-            correo === ""
-        ) {
-
-            mensaje.textContent =
-                "Complete los campos.";
-
-            mensaje.hidden =
-                false;
-
-            return;
-        }
-
-
-        const sesion = {
-
-            nombre: nombre,
-
-            correo: correo,
-
-            rol: rol
-        };
-
-
-        guardarSesion(sesion);
-
-
-        if (rol === "admin") {
-
-            window.location.href =
-                "admin.html";
+            window.location.href = "usuario.html";
 
         }
+
+        // Iniciar sesión como administrador
         else {
 
-            window.location.href =
-                "usuario.html";
+            respuesta = await apiPost("/Administradores/login", {
+                correo: correo,
+                password: password
+            });
+
+            const sesion = {
+                idAdministrador: respuesta.idAdministrador,
+                nombre: respuesta.nombre,
+                correo: respuesta.correo,
+                rol: "admin"
+            };
+
+            guardarSesion(sesion);
+
+            window.location.href = "admin.html";
         }
+
+    } catch (error) {
+
+        mensaje.textContent = error.message;
+        mensaje.hidden = false;
+
+    } finally {
+
+        boton.disabled = false;
+        boton.textContent = "Ingresar";
 
     }
 
-);
+});

@@ -1,1644 +1,844 @@
+
+/* ========================================
+   CONFIGURACIÓN GENERAL
+======================================== */
+
 * {
     box-sizing: border-box;
 }
 
-
 :root {
-
     --azul: #16243a;
-
     --azul-medio: #314d72;
-
     --texto: #1d2736;
-
     --gris: #6d7888;
-
     --borde: #dde2e8;
-
     --fondo: #f4f6f8;
-
     --blanco: #ffffff;
 }
 
-
 body {
-
     margin: 0;
-
-    font-family:
-        Arial,
-        Helvetica,
-        sans-serif;
-
-    background:
-        var(--fondo);
-
-    color:
-        var(--texto);
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--fondo);
+    color: var(--texto);
 }
-
 
 a {
     color: inherit;
 }
 
-
 button,
 input,
 select,
 textarea {
-
     font: inherit;
 }
-
 
 h1,
 h2,
 h3,
 p {
-
     margin-top: 0;
 }
 
-
 .contenedor {
-
     width: 90%;
-
     max-width: 1120px;
-
     margin: auto;
 }
 
 
+/* ========================================
+   TEXTOS Y ETIQUETAS
+======================================== */
+
 .etiqueta {
-
-    color:
-        var(--azul-medio);
-
-    font-size:
-        12px;
-
-    font-weight:
-        bold;
-
-    letter-spacing:
-        1px;
+    color: var(--azul-medio);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
 }
-
 
 .texto-suave {
-
-    color:
-        var(--gris);
+    color: var(--gris);
 }
-
 
 .texto-grande {
-
-    color:
-        var(--gris);
-
-    font-size:
-        18px;
+    color: var(--gris);
+    font-size: 18px;
 }
 
+
+/* ========================================
+   BOTONES
+======================================== */
 
 .boton {
-
-    display:
-        inline-block;
-
-    padding:
-        10px 16px;
-
-    border:
-        1px solid transparent;
-
-    border-radius:
-        5px;
-
-    cursor:
-        pointer;
-
-    text-decoration:
-        none;
-
-    font-weight:
-        bold;
+    display: inline-block;
+    padding: 10px 16px;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+    font-weight: bold;
 }
-
 
 .boton-oscuro {
-
-    background:
-        var(--azul);
-
-    color:
-        white;
+    background: var(--azul);
+    color: white;
 }
-
 
 .boton-oscuro:hover {
-
-    background:
-        #223451;
+    background: #223451;
 }
-
 
 .boton-claro {
-
-    background:
-        white;
-
-    border-color:
-        var(--borde);
-
-    color:
-        var(--azul);
+    background: white;
+    border-color: var(--borde);
+    color: var(--azul);
 }
-
 
 .boton-completo {
-
-    width:
-        100%;
+    width: 100%;
 }
 
 
-
-/* PAGINAS PUBLICAS */
-
+/* ========================================
+   PÁGINAS PÚBLICAS
+======================================== */
 
 .header-publico {
-
-    border-bottom:
-        1px solid
-        var(--borde);
-
-    background:
-        white;
+    border-bottom: 1px solid var(--borde);
+    background: white;
 }
-
 
 .navegacion {
-
-    min-height:
-        70px;
-
-    display:
-        flex;
-
-    align-items:
-        center;
-
-    justify-content:
-        space-between;
+    min-height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 }
-
 
 .marca {
-
-    color:
-        var(--azul);
-
-    font-size:
-        18px;
-
-    font-weight:
-        bold;
-
-    text-decoration:
-        none;
+    color: var(--azul);
+    font-size: 18px;
+    font-weight: bold;
+    text-decoration: none;
 }
-
 
 .navegacion nav {
-
-    display:
-        flex;
-
-    align-items:
-        center;
-
-    gap:
-        22px;
+    display: flex;
+    align-items: center;
+    gap: 22px;
 }
-
 
 .navegacion nav a {
-
-    text-decoration:
-        none;
+    text-decoration: none;
 }
-
 
 .navegacion nav a.activo {
-
-    font-weight:
-        bold;
+    font-weight: bold;
 }
-
 
 .hero {
-
-    padding:
-        90px 0;
-
-    background:
-        white;
-
-    border-bottom:
-        1px solid
-        var(--borde);
+    padding: 90px 0;
+    background: white;
+    border-bottom: 1px solid var(--borde);
 }
-
 
 .hero-grid {
-
-    display:
-        grid;
-
-    grid-template-columns:
-        1.4fr 0.8fr;
-
-    gap:
-        60px;
-
-    align-items:
-        center;
+    display: grid;
+    grid-template-columns: 1.4fr 0.8fr;
+    gap: 60px;
+    align-items: center;
 }
-
 
 .hero h1 {
-
-    color:
-        var(--azul);
-
-    font-size:
-        55px;
+    color: var(--azul);
+    font-size: 55px;
 }
-
 
 .hero-card {
-
-    padding:
-        30px;
-
-    border:
-        1px solid
-        var(--borde);
-
-    background:
-        var(--fondo);
+    padding: 30px;
+    border: 1px solid var(--borde);
+    background: var(--fondo);
 }
-
 
 .hero-card li {
-
-    margin:
-        10px 0;
+    margin: 10px 0;
 }
-
 
 .seccion {
-
-    padding:
-        70px 0;
+    padding: 70px 0;
 }
-
 
 .fondo-claro {
-
-    background:
-        #eef1f5;
+    background: #eef1f5;
 }
-
 
 .noticias-grid {
-
-    display:
-        grid;
-
-    grid-template-columns:
-        repeat(
-            3,
-            1fr
-        );
-
-    gap:
-        15px;
-
-    margin-top:
-        30px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 30px;
 }
-
 
 .noticia {
-
-    padding:
-        25px;
-
-    border:
-        1px solid
-        var(--borde);
-
-    background:
-        white;
+    padding: 25px;
+    border: 1px solid var(--borde);
+    background: white;
 }
-
 
 .noticia span {
-
-    color:
-        var(--azul-medio);
-
-    font-size:
-        11px;
-
-    font-weight:
-        bold;
+    color: var(--azul-medio);
+    font-size: 11px;
+    font-weight: bold;
 }
-
 
 .noticia p {
-
-    color:
-        var(--gris);
+    color: var(--gris);
 }
-
 
 .video-grid {
-
-    display:
-        grid;
-
-    grid-template-columns:
-        1fr 1.5fr;
-
-    gap:
-        50px;
-
-    align-items:
-        center;
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 50px;
+    align-items: center;
 }
-
 
 .video-box {
-
-    padding:
-        5px;
-
-    background:
-        var(--azul);
+    padding: 5px;
+    background: var(--azul);
 }
-
 
 .video-box video {
-
-    width:
-        100%;
-
-    display:
-        block;
-
-    min-height:
-        300px;
-
-    background:
-        black;
+    width: 100%;
+    display: block;
+    min-height: 300px;
+    background: black;
 }
-
 
 .titulo-publico {
-
-    padding:
-        70px 0;
-
-    background:
-        white;
-
-    border-bottom:
-        1px solid
-        var(--borde);
+    padding: 70px 0;
+    background: white;
+    border-bottom: 1px solid var(--borde);
 }
-
 
 .integrantes-grid {
-
-    display:
-        grid;
-
-    grid-template-columns:
-        repeat(
-            2,
-            1fr
-        );
-
-    gap:
-        15px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
 }
-
 
 .integrante {
-
-    padding:
-        25px;
-
-    border:
-        1px solid
-        var(--borde);
-
-    background:
-        white;
+    padding: 25px;
+    border: 1px solid var(--borde);
+    background: white;
 }
-
 
 .integrante > span {
-
-    color:
-        var(--gris);
+    color: var(--gris);
 }
-
 
 .integrante strong {
-
-    color:
-        var(--azul-medio);
+    color: var(--azul-medio);
 }
-
 
 .integrante p {
-
-    color:
-        var(--gris);
+    color: var(--gris);
 }
 
+.integrante-imagen {
+    margin-left: 150px;
+    width: 200px;
+    height: 200px;
+    object-fit: contain;
+}
 
 .footer {
-
-    padding:
-        25px 0;
-
-    border-top:
-        1px solid
-        var(--borde);
-
-    background:
-        white;
-
-    color:
-        var(--gris);
-
-    font-size:
-        13px;
+    padding: 25px 0;
+    border-top: 1px solid var(--borde);
+    background: white;
+    color: var(--gris);
+    font-size: 13px;
 }
-
 
 .footer-contenido {
-
-    display:
-        flex;
-
-    justify-content:
-        space-between;
+    display: flex;
+    justify-content: space-between;
 }
 
 
-
-/* LOGIN */
-
+/* ========================================
+   LOGIN Y REGISTRO
+======================================== */
 
 .login-body {
-
-    min-height:
-        100vh;
+    min-height: 100vh;
 }
-
 
 .login-contenedor {
-
-    min-height:
-        100vh;
-
-    display:
-        grid;
-
-    grid-template-columns:
-        0.9fr 1.1fr;
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
 }
-
 
 .login-presentacion {
-
-    padding:
-        55px;
-
-    display:
-        flex;
-
-    flex-direction:
-        column;
-
-    justify-content:
-        space-between;
-
-    color:
-        #d5dde7;
-
-    background:
-        var(--azul);
+    padding: 55px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: #d5dde7;
+    background: var(--azul);
 }
-
 
 .login-presentacion h1 {
-
-    color:
-        white;
-
-    font-size:
-        48px;
+    color: white;
+    font-size: 48px;
 }
-
 
 .login-presentacion h2 {
-
-    color:
-        white;
+    color: white;
 }
-
 
 .etiqueta-clara {
-
-    font-size:
-        12px;
-
-    font-weight:
-        bold;
-
-    letter-spacing:
-        1px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
 }
-
 
 .login-area {
-
-    display:
-        grid;
-
-    place-items:
-        center;
-
-    padding:
-        40px;
+    display: grid;
+    place-items: center;
+    padding: 40px;
 }
-
 
 .login-form {
-
-    width:
-        100%;
-
-    max-width:
-        440px;
-
-    padding:
-        32px;
-
-    border:
-        1px solid
-        var(--borde);
-
-    background:
-        white;
+    width: 100%;
+    max-width: 440px;
+    padding: 32px;
+    border: 1px solid var(--borde);
+    background: white;
 }
-
 
 .selector-rol {
-
-    margin:
-        25px 0;
-
-    display:
-        grid;
-
-    grid-template-columns:
-        1fr 1fr;
-
-    border:
-        1px solid
-        var(--borde);
+    margin: 25px 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 1px solid var(--borde);
 }
-
 
 .selector-rol input {
-
-    display:
-        none;
+    display: none;
 }
-
 
 .selector-rol span {
-
-    display:
-        block;
-
-    padding:
-        11px;
-
-    text-align:
-        center;
-
-    cursor:
-        pointer;
+    display: block;
+    padding: 11px;
+    text-align: center;
+    cursor: pointer;
 }
-
 
 .selector-rol input:checked + span {
-
-    color:
-        white;
-
-    background:
-        var(--azul);
+    color: white;
+    background: var(--azul);
 }
 
 
-
-/* CAMPOS */
-
+/* ========================================
+   CAMPOS DE FORMULARIO
+======================================== */
 
 .campo {
-
-    margin-bottom:
-        18px;
-
-    display:
-        flex;
-
-    flex-direction:
-        column;
-
-    gap:
-        7px;
+    margin-bottom: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
 }
-
 
 .campo label {
-
-    font-size:
-        13px;
-
-    font-weight:
-        bold;
+    font-size: 13px;
+    font-weight: bold;
 }
-
 
 .campo input,
 .campo select,
 .campo textarea,
 .busqueda-ticket input,
 .cambiar-estado {
-
-    width:
-        100%;
-
-    padding:
-        10px;
-
-    border:
-        1px solid
-        #ccd3dc;
-
-    border-radius:
-        4px;
-
-    background:
-        white;
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccd3dc;
+    border-radius: 4px;
+    background: white;
 }
-
 
 .campo textarea {
-
-    resize:
-        vertical;
+    resize: vertical;
 }
 
 
-
-/* LAYOUT DEL SISTEMA */
-
+/* ========================================
+   LAYOUT DEL SISTEMA
+======================================== */
 
 .app-layout {
-
-    min-height:
-        100vh;
-
-    display:
-        grid;
-
-    grid-template-columns:
-        220px 1fr;
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 220px 1fr;
 }
-
 
 .sidebar {
-
-    min-height:
-        100vh;
-
-    padding:
-        25px 15px;
-
-    display:
-        flex;
-
-    flex-direction:
-        column;
-
-    background:
-        var(--azul);
-
-    color:
-        white;
+    min-height: 100vh;
+    padding: 25px 15px;
+    display: flex;
+    flex-direction: column;
+    background: var(--azul);
+    color: white;
 }
-
 
 .logo {
-
-    margin:
-        0 10px 40px;
-
-    display:
-        flex;
-
-    flex-direction:
-        column;
-
-    font-size:
-        17px;
+    margin: 0 10px 40px;
+    display: flex;
+    flex-direction: column;
+    font-size: 17px;
 }
-
 
 .logo span {
-
-    color:
-        #c4cedb;
+    color: #c4cedb;
 }
-
 
 .menu-lateral {
-
-    display:
-        flex;
-
-    flex-direction:
-        column;
-
-    gap:
-        5px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
 }
-
 
 .menu-opcion {
-
-    padding:
-        11px;
-
-    border-radius:
-        4px;
-
-    color:
-        #ccd5e0;
-
-    text-decoration:
-        none;
+    padding: 11px;
+    border-radius: 4px;
+    color: #ccd5e0;
+    text-decoration: none;
 }
-
 
 .menu-opcion:hover,
 .menu-opcion.activo {
-
-    color:
-        white;
-
-    background:
-        #263b59;
+    color: white;
+    background: #263b59;
 }
-
 
 .cerrar-sesion {
-
-    margin-top:
-        auto;
-
-    padding:
-        11px;
-
-    border:
-        none;
-
-    background:
-        transparent;
-
-    color:
-        #ccd5e0;
-
-    text-align:
-        left;
-
-    cursor:
-        pointer;
+    margin-top: auto;
+    padding: 11px;
+    border: none;
+    background: transparent;
+    color: #ccd5e0;
+    text-align: left;
+    cursor: pointer;
 }
 
 
-
-/* CONTENIDO */
-
+/* ========================================
+   CONTENIDO PRINCIPAL
+======================================== */
 
 .contenido {
-
-    min-width:
-        0;
+    min-width: 0;
 }
-
 
 .barra-superior {
-
-    height:
-        70px;
-
-    padding:
-        0 30px;
-
-    display:
-        flex;
-
-    align-items:
-        center;
-
-    justify-content:
-        space-between;
-
-    border-bottom:
-        1px solid
-        var(--borde);
-
-    background:
-        white;
+    height: 70px;
+    padding: 0 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--borde);
+    background: white;
 }
-
 
 .usuario-info {
-
-    display:
-        flex;
-
-    align-items:
-        center;
-
-    gap:
-        10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
-
 
 .usuario-info strong,
 .usuario-info small {
-
-    display:
-        block;
+    display: block;
 }
-
 
 .usuario-info small {
-
-    color:
-        var(--gris);
+    color: var(--gris);
 }
-
 
 .avatar {
-
-    width:
-        36px;
-
-    height:
-        36px;
-
-    display:
-        grid;
-
-    place-items:
-        center;
-
-    border-radius:
-        50%;
-
-    background:
-        #e4e9ef;
-
-    color:
-        var(--azul);
-
-    font-weight:
-        bold;
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #e4e9ef;
+    color: var(--azul);
+    font-weight: bold;
 }
-
 
 .principal {
-
-    padding:
-        32px;
+    padding: 32px;
 }
-
 
 .titulo-pagina {
-
-    margin-bottom:
-        25px;
+    margin-bottom: 25px;
 }
-
 
 .titulo-pagina h1 {
-
-    margin-bottom:
-        5px;
-
-    color:
-        var(--azul);
-
-    font-size:
-        34px;
+    margin-bottom: 5px;
+    color: var(--azul);
+    font-size: 34px;
 }
-
 
 .titulo-pagina > p:last-child {
-
-    color:
-        var(--gris);
+    color: var(--gris);
 }
 
 
-
-/* RESUMEN */
-
+/* ========================================
+   RESUMEN Y MÉTRICAS
+======================================== */
 
 .resumen {
-
-    margin-bottom:
-        18px;
-
-    display:
-        grid;
-
-    grid-template-columns:
-        repeat(
-            4,
-            1fr
-        );
-
-    gap:
-        14px;
+    margin-bottom: 18px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
 }
-
 
 .resumen-card {
-
-    padding:
-        20px;
-
-    border:
-        1px solid
-        var(--borde);
-
-    background:
-        white;
+    padding: 20px;
+    border: 1px solid var(--borde);
+    background: white;
 }
-
 
 .resumen-card span {
-
-    display:
-        block;
-
-    color:
-        var(--gris);
-
-    font-size:
-        12px;
-
-    text-transform:
-        uppercase;
+    display: block;
+    color: var(--gris);
+    font-size: 12px;
+    text-transform: uppercase;
 }
-
 
 .resumen-card strong {
-
-    display:
-        block;
-
-    margin-top:
-        5px;
-
-    color:
-        var(--azul);
-
-    font-size:
-        29px;
+    display: block;
+    margin-top: 5px;
+    color: var(--azul);
+    font-size: 29px;
 }
 
 
-
-/* TARJETAS */
-
+/* ========================================
+   TARJETAS Y FORMULARIOS
+======================================== */
 
 .tarjeta {
-
-    padding:
-        22px;
-
-    border:
-        1px solid
-        var(--borde);
-
-    background:
-        white;
+    padding: 22px;
+    border: 1px solid var(--borde);
+    background: white;
 }
-
 
 .tarjeta-titulo {
-
-    margin-bottom:
-        18px;
-
-    display:
-        flex;
-
-    justify-content:
-        space-between;
-
-    align-items:
-        center;
+    margin-bottom: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
-
 
 .tarjeta-titulo p {
-
-    margin:
-        0;
-
-    color:
-        var(--gris);
+    margin: 0;
+    color: var(--gris);
 }
-
 
 .formulario-ticket {
+    max-width: 850px;
+}
 
-    max-width:
-        850px;
+.acciones-formulario {
+    padding-top: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    border-top: 1px solid var(--borde);
+    color: var(--gris);
 }
 
 
-
-/* TABLAS */
-
+/* ========================================
+   TABLAS
+======================================== */
 
 .tabla-scroll {
-
-    overflow-x:
-        auto;
+    overflow-x: auto;
 }
-
 
 table {
-
-    width:
-        100%;
-
-    border-collapse:
-        collapse;
+    width: 100%;
+    border-collapse: collapse;
 }
-
 
 th,
 td {
-
-    padding:
-        12px;
-
-    border-bottom:
-        1px solid
-        var(--borde);
-
-    text-align:
-        left;
-
-    font-size:
-        13px;
+    padding: 12px;
+    border-bottom: 1px solid var(--borde);
+    text-align: left;
+    font-size: 13px;
 }
-
 
 th {
-
-    color:
-        #566174;
-
-    background:
-        #f6f7f9;
-
-    font-size:
-        11px;
-
-    text-transform:
-        uppercase;
+    color: #566174;
+    background: #f6f7f9;
+    font-size: 11px;
+    text-transform: uppercase;
 }
-
 
 tbody tr:hover {
+    background: #fafbfc;
+}
 
-    background:
-        #fafbfc;
+.sin-resultados {
+    padding: 20px;
+    color: var(--gris);
+    text-align: center;
 }
 
 
-
-/* ESTADOS */
-
+/* ========================================
+   ESTADOS DE LOS TICKETS
+======================================== */
 
 .estado {
-
-    display:
-        inline-block;
-
-    padding:
-        5px 8px;
-
-    border-radius:
-        20px;
-
-    font-size:
-        11px;
-
-    font-weight:
-        bold;
+    display: inline-block;
+    padding: 5px 8px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
 }
-
 
 .estado-pendiente {
-
-    color:
-        #8b620b;
-
-    background:
-        #fff3d6;
+    color: #8b620b;
+    background: #fff3d6;
 }
-
 
 .estado-progreso {
-
-    color:
-        #315b91;
-
-    background:
-        #e8eef8;
+    color: #315b91;
+    background: #e8eef8;
 }
-
 
 .estado-solucionado {
-
-    color:
-        #286744;
-
-    background:
-        #e6f3eb;
+    color: #286744;
+    background: #e6f3eb;
 }
 
 
-
-/* FORMULARIO */
-
-
-.acciones-formulario {
-
-    padding-top:
-        18px;
-
-    display:
-        flex;
-
-    justify-content:
-        space-between;
-
-    align-items:
-        center;
-
-    gap:
-        15px;
-
-    border-top:
-        1px solid
-        var(--borde);
-
-    color:
-        var(--gris);
-}
-
+/* ========================================
+   MENSAJES
+======================================== */
 
 .mensaje-exito {
-
-    padding:
-        10px;
-
-    color:
-        #286744;
-
-    background:
-        #e6f3eb;
+    padding: 10px;
+    color: #286744;
+    background: #e6f3eb;
 }
-
 
 .mensaje-error {
-
-    padding:
-        10px;
-
-    color:
-        #9e3d3d;
-
-    background:
-        #f8eaea;
+    padding: 10px;
+    color: #9e3d3d;
+    background: #f8eaea;
 }
 
 
-
-/* CONSULTAR */
-
+/* ========================================
+   CONSULTAR TICKETS
+======================================== */
 
 .busqueda-ticket {
-
-    display:
-        grid;
-
-    grid-template-columns:
-        1fr auto;
-
-    gap:
-        10px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
 }
-
 
 .resultado-ticket {
-
-    margin-top:
-        20px;
-
-    padding:
-        20px;
-
-    border:
-        1px solid
-        var(--borde);
-
-    background:
-        var(--fondo);
+    margin-top: 20px;
+    padding: 20px;
+    border: 1px solid var(--borde);
+    background: var(--fondo);
 }
-
 
 .resultado-superior {
-
-    margin-bottom:
-        18px;
-
-    display:
-        flex;
-
-    align-items:
-        center;
-
-    justify-content:
-        space-between;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 }
-
 
 .resultado-superior strong {
-
-    display:
-        block;
-
-    margin-top:
-        5px;
-
-    color:
-        var(--azul);
-
-    font-size:
-        20px;
+    display: block;
+    margin-top: 5px;
+    color: var(--azul);
+    font-size: 20px;
 }
-
 
 .resultado-superior small,
 .datos-ticket small {
-
-    color:
-        var(--gris);
-
-    font-size:
-        10px;
-
-    text-transform:
-        uppercase;
+    color: var(--gris);
+    font-size: 10px;
+    text-transform: uppercase;
 }
-
 
 .datos-ticket {
-
-    display:
-        grid;
-
-    grid-template-columns:
-        1fr 1fr;
-
-    gap:
-        20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
 }
-
 
 .datos-ticket p {
-
-    margin-bottom:
-        0;
+    margin-bottom: 0;
 }
-
 
 .descripcion-ticket {
-
-    grid-column:
-        1 / -1;
+    grid-column: 1 / -1;
 }
-
 
 .aviso {
-
-    margin:
-        25px 0 12px;
-
-    padding:
-        13px;
-
-    border-left:
-        3px solid
-        var(--azul-medio);
-
-    background:
-        #eef2f6;
+    margin: 25px 0 12px;
+    padding: 13px;
+    border-left: 3px solid var(--azul-medio);
+    background: #eef2f6;
 }
 
 
-
-/* ADMIN */
-
+/* ========================================
+   ADMINISTRADOR
+======================================== */
 
 .dashboard-grid {
-
-    display:
-        grid;
-
-    grid-template-columns:
-        0.7fr 1.5fr;
-
-    gap:
-        14px;
+    display: grid;
+    grid-template-columns: 0.7fr 1.5fr;
+    gap: 14px;
 }
-
 
 .categoria-linea {
-
-    padding:
-        11px 0;
-
-    display:
-        flex;
-
-    justify-content:
-        space-between;
-
-    border-bottom:
-        1px solid
-        var(--borde);
+    padding: 11px 0;
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--borde);
 }
-
 
 .gestion-section {
-
-    margin-top:
-        65px;
+    margin-top: 65px;
 }
-
 
 .filtros {
-
-    margin-bottom:
-        15px;
-
-    padding:
-        20px;
-
-    display:
-        grid;
-
-    grid-template-columns:
-        1fr 1fr 1fr 1fr auto;
-
-    gap:
-        12px;
-
-    align-items:
-        end;
-
-    border:
-        1px solid
-        var(--borde);
-
-    background:
-        white;
+    margin-bottom: 15px;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr auto;
+    gap: 12px;
+    align-items: end;
+    border: 1px solid var(--borde);
+    background: white;
 }
-
 
 .filtros .campo {
-
-    margin:
-        0;
+    margin: 0;
 }
-
 
 .cambiar-estado {
-
-    min-width:
-        135px;
-
-    padding:
-        7px;
+    min-width: 135px;
+    padding: 7px;
 }
 
 
-.sin-resultados {
+/* ========================================
+   DISEÑO RESPONSIVE
+======================================== */
 
-    padding:
-        20px;
-
-    color:
-        var(--gris);
-
-    text-align:
-        center;
-}
-
-
-
-/* RESPONSIVE */
-
-
-@media (
-    max-width: 950px
-) {
+@media (max-width: 950px) {
 
     .hero-grid,
     .video-grid {
-
-        grid-template-columns:
-            1fr;
+        grid-template-columns: 1fr;
     }
-
 
     .noticias-grid {
-
-        grid-template-columns:
-            1fr;
+        grid-template-columns: 1fr;
     }
-
 
     .resumen {
-
-        grid-template-columns:
-            repeat(
-                2,
-                1fr
-            );
+        grid-template-columns: repeat(2, 1fr);
     }
-
 
     .dashboard-grid {
-
-        grid-template-columns:
-            1fr;
+        grid-template-columns: 1fr;
     }
-
 
     .filtros {
-
-        grid-template-columns:
-            repeat(
-                2,
-                1fr
-            );
+        grid-template-columns: repeat(2, 1fr);
     }
 }
 
 
-
-@media (
-    max-width: 700px
-) {
+@media (max-width: 700px) {
 
     .app-layout {
-
-        grid-template-columns:
-            1fr;
+        grid-template-columns: 1fr;
     }
-
 
     .sidebar {
-
-        min-height:
-            auto;
+        min-height: auto;
     }
-
 
     .login-contenedor {
-
-        grid-template-columns:
-            1fr;
+        grid-template-columns: 1fr;
     }
-
 
     .login-presentacion {
-
-        min-height:
-            320px;
+        min-height: 320px;
     }
-
 
     .integrantes-grid {
-
-        grid-template-columns:
-            1fr;
+        grid-template-columns: 1fr;
     }
-
 
     .navegacion {
-
-        flex-direction:
-            column;
-
-        padding:
-            15px 0;
+        flex-direction: column;
+        padding: 15px 0;
     }
-
 
     .busqueda-ticket {
-
-        grid-template-columns:
-            1fr;
+        grid-template-columns: 1fr;
     }
 
-
     .principal {
-
-        padding:
-            20px;
+        padding: 20px;
     }
 }
 
 
-
-@media (
-    max-width: 500px
-) {
+@media (max-width: 500px) {
 
     .resumen,
     .filtros,
     .datos-ticket {
-
-        grid-template-columns:
-            1fr;
+        grid-template-columns: 1fr;
     }
-
 
     .tarjeta-titulo,
     .acciones-formulario,
     .footer-contenido {
-
-        align-items:
-            flex-start;
-
-        flex-direction:
-            column;
+        align-items: flex-start;
+        flex-direction: column;
     }
 
-
     .descripcion-ticket {
-
-        grid-column:
-            auto;
+        grid-column: auto;
     }
 }
