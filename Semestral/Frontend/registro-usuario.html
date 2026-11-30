@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Centro de Soporte | Crear cuenta</title>
+
+    <link rel="stylesheet" href="../Frontend/CSS/estilos.css">
+</head>
+
+<body class="login-body">
+
+<main class="login-contenedor">
+
+    <section class="login-presentacion">
+
+        <a href="../Frontend/index.html" style="text-decoration: none">
+            <h2>Centro de Soporte</h2>
+        </a>
+
+        <div>
+
+            <p class="etiqueta-clara">
+                SISTEMA DE TICKETS
+            </p>
+
+            <h1>
+                Crea tu cuenta
+            </h1>
+
+            <p>
+                Regístrate para generar solicitudes de soporte
+                y consultar el estado de tus tickets.
+            </p>
+
+        </div>
+
+        <small>
+            Proyecto académico 2026
+        </small>
+
+    </section>
+
+    <section class="login-area">
+
+        <form id="form-registro" class="login-form">
+
+            <p class="etiqueta">
+                REGISTRO DE USUARIO
+            </p>
+
+            <h2>
+                Crear cuenta
+            </h2>
+
+            <div class="campo">
+
+                <label for="nombre">
+                    Nombre completo
+                </label>
+
+                <input
+                    id="nombre"
+                    name="nombre"
+                    type="text"
+                    maxlength="100"
+                    required>
+
+            </div>
+
+            <div class="campo">
+
+                <label for="correo">
+                    Correo electrónico
+                </label>
+
+                <input
+                    id="correo"
+                    name="correo"
+                    type="email"
+                    maxlength="100"
+                    required>
+
+            </div>
+
+            <div class="campo">
+
+                <label for="telefono">
+                    Teléfono
+                </label>
+
+                <input
+                    id="telefono"
+                    name="telefono"
+                    type="tel"
+                    maxlength="20"
+                    required>
+
+            </div>
+
+            <div class="campo">
+
+                <label for="password">
+                    Contraseña
+                </label>
+
+                <input
+                    id="password"
+                    name="password"
+                    type="password"
+                    required>
+
+            </div>
+
+            <button
+                class="boton boton-oscuro boton-completo"
+                type="submit">
+
+                Registrarme
+
+            </button>
+
+            <p
+                id="mensaje-registro"
+                class="mensaje-error"
+                hidden>
+            </p>
+
+            <p style="text-align: center; margin-top: 20px;">
+                ¿Ya tienes una cuenta?
+            </p>
+
+            <a
+                href="../Frontend/login.html"
+                class="boton boton-claro boton-completo"
+                style="display: block; text-align: center; text-decoration: none;">
+
+                Volver al inicio de sesión
+
+            </a>
+
+        </form>
+
+    </section>
+
+</main>
+
+<script src="../Frontend/JS/api.js"></script>
+<script src="../Frontend/JS/registro-usuario.js"></script>
+
+</body>
+</html>

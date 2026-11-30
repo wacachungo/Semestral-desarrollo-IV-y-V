@@ -1,315 +1,94 @@
-const CLAVE_TICKETS =
-    "tickets_soporte";
+const CLAVE_SESION = "sesion_soporte";
 
 
-const CLAVE_SESION =
-    "sesion_soporte";
-
-
-
-function obtenerTickets() {
-
-    const datos =
-        localStorage.getItem(
-            CLAVE_TICKETS
-        );
-
-
-    if (datos) {
-
-        return JSON.parse(datos);
-    }
-
-
-    const tickets = [
-
-        {
-            id: 1,
-
-            codigo:
-                "TKT-2026-001",
-
-            nombre:
-                "Carlos Pérez",
-
-            correo:
-                "carlos@correo.com",
-
-            categoria:
-                "Informática",
-
-            descripcion:
-                "Error al iniciar sesión",
-
-            estado:
-                "Pendiente",
-
-            fecha:
-                "2026-11-15"
-        },
-
-
-        {
-            id: 2,
-
-            codigo:
-                "TKT-2026-002",
-
-            nombre:
-                "Carlos Pérez",
-
-            correo:
-                "carlos@correo.com",
-
-            categoria:
-                "Mantenimiento",
-
-            descripcion:
-                "Problema con aire acondicionado",
-
-            estado:
-                "En progreso",
-
-            fecha:
-                "2026-11-16"
-        },
-
-
-        {
-            id: 3,
-
-            codigo:
-                "TKT-2026-003",
-
-            nombre:
-                "Carlos Pérez",
-
-            correo:
-                "carlos@correo.com",
-
-            categoria:
-                "Electricidad",
-
-            descripcion:
-                "Luminaria no funciona",
-
-            estado:
-                "Solucionado",
-
-            fecha:
-                "2026-11-17"
-        }
-
-    ];
-
-
-    guardarTickets(tickets);
-
-
-    return tickets;
-}
-
-
-
-function guardarTickets(tickets) {
-
-    localStorage.setItem(
-
-        CLAVE_TICKETS,
-
-        JSON.stringify(tickets)
-
-    );
-}
-
-
-
+// Guardar sesión
 function guardarSesion(sesion) {
 
     localStorage.setItem(
-
         CLAVE_SESION,
-
         JSON.stringify(sesion)
-
     );
 }
 
 
-
+// Obtener sesión
 function obtenerSesion() {
 
-    const datos =
-        localStorage.getItem(
-            CLAVE_SESION
-        );
-
+    const datos = localStorage.getItem(CLAVE_SESION);
 
     if (!datos) {
-
         return null;
     }
-
 
     return JSON.parse(datos);
 }
 
 
-
+// Verificar rol
 function verificarRol(rol) {
 
-    const sesion =
-        obtenerSesion();
+    const sesion = obtenerSesion();
 
+    if (!sesion || sesion.rol !== rol) {
 
-    if (
-        !sesion ||
-        sesion.rol !== rol
-    ) {
-
-        window.location.href =
-            "login.html";
+        window.location.href = "login.html";
 
         return null;
     }
-
 
     return sesion;
 }
 
 
-
+// Cerrar sesión
 function cerrarSesion() {
 
-    localStorage.removeItem(
-        CLAVE_SESION
-    );
+    localStorage.removeItem(CLAVE_SESION);
 
-
-    window.location.href =
-        "login.html";
+    window.location.href = "login.html";
 }
 
 
-
-function generarCodigo(tickets) {
-
-    let numero = 1;
-
-
-    if (tickets.length > 0) {
-
-        numero =
-            Math.max(
-                ...tickets.map(
-                    function (ticket) {
-
-                        return ticket.id;
-                    }
-                )
-            ) + 1;
-    }
-
-
-    return (
-        "TKT-2026-" +
-        String(numero).padStart(
-            3,
-            "0"
-        )
-    );
-}
-
-
-
-function fechaActual() {
-
-    const fecha =
-        new Date();
-
-
-    const año =
-        fecha.getFullYear();
-
-
-    const mes =
-        String(
-            fecha.getMonth() + 1
-        ).padStart(
-            2,
-            "0"
-        );
-
-
-    const dia =
-        String(
-            fecha.getDate()
-        ).padStart(
-            2,
-            "0"
-        );
-
-
-    return (
-        año +
-        "-" +
-        mes +
-        "-" +
-        dia
-    );
-}
-
-
-
+// Formatear fecha
 function formatearFecha(fecha) {
 
-    const partes =
-        fecha.split("-");
+    if (!fecha) {
+        return "";
+    }
 
+    const fechaSimple = fecha.substring(0, 10);
 
-    return (
-        partes[2] +
-        "/" +
-        partes[1] +
-        "/" +
-        partes[0]
-    );
+    const partes = fechaSimple.split("-");
+
+    if (partes.length !== 3) {
+        return "Fecha no válida";
+    }
+
+    return `${partes[2]}/${partes[1]}/${partes[0]}`;
 }
 
 
-
+// Obtener clase CSS según estado
 function claseEstado(estado) {
 
     if (estado === "Pendiente") {
-
         return "estado estado-pendiente";
     }
 
-
     if (estado === "En progreso") {
-
         return "estado estado-progreso";
     }
-
 
     return "estado estado-solucionado";
 }
 
 
-
+// Acortar descripción
 function descripcionCorta(texto) {
 
     if (texto.length <= 45) {
-
         return texto;
     }
 
-
-    return (
-        texto.substring(
-            0,
-            45
-        ) +
-        "..."
-    );
+    return texto.substring(0, 45) + "...";
 }

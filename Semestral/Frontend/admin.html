@@ -2,515 +2,346 @@
 <html lang="es">
 
 <head>
-
     <meta charset="UTF-8">
 
     <meta
         name="viewport"
         content="width=device-width, initial-scale=1.0">
 
-    <title>
-        Centro de Soporte | Administrador
-    </title>
+    <title>Centro de Soporte | Administrador</title>
 
     <link
         rel="stylesheet"
         href="../Frontend/CSS/estilos.css">
-
 </head>
-
 
 <body>
 
-<div class="app-layout">
+    <div class="app-layout">
 
+        <!-- BARRA LATERAL -->
+        <aside class="sidebar">
 
-    <aside class="sidebar">
-
-
-        <div class="logo">
-
-            <strong>
-                Centro
-            </strong>
-
-            <span>
-                de Soporte
-            </span>
-
-        </div>
-
-
-        <nav class="menu-lateral">
-
-
-            <a
-                class="menu-opcion activo"
-                href="#dashboard">
-
-                Dashboard
-
-            </a>
-
-
-            <a
-                class="menu-opcion"
-                href="#gestion">
-
-                Gestión de tickets
-
-            </a>
-
-
-        </nav>
-
-
-        <button
-            id="cerrar-sesion"
-            class="cerrar-sesion">
-
-            Cerrar sesión
-
-        </button>
-
-
-    </aside>
-
-
-
-    <section class="contenido">
-
-
-        <header class="barra-superior">
-
-
-            <div></div>
-
-
-            <div class="usuario-info">
-
-
-                <div
-                    id="avatar"
-                    class="avatar">
-
-                    A
-
-                </div>
-
-
-                <div>
-
-                    <strong id="nombre-admin">
-                        Administrador
-                    </strong>
-
-                    <small>
-                        Administrador
-                    </small>
-
-                </div>
-
-
+            <div class="logo">
+                <strong>Centro</strong>
+                <span>de Soporte</span>
             </div>
 
+            <nav class="menu-lateral">
 
-        </header>
+                <a
+                    class="menu-opcion activo"
+                    href="#dashboard">
+                    Dashboard
+                </a>
 
+                <a
+                    class="menu-opcion"
+                    href="#gestion">
+                    Gestión de tickets
+                </a>
 
+            </nav>
 
-        <main class="principal">
+            <button
+                id="cerrar-sesion"
+                class="cerrar-sesion">
+                Cerrar sesión
+            </button>
 
-
-            <section id="dashboard">
-
-
-                <div class="titulo-pagina">
-
-
-                    <p class="etiqueta">
-                        VISTA ADMINISTRATIVA
-                    </p>
-
-
-                    <h1>
-                        Dashboard
-                    </h1>
-
-
-                    <p>
-                        Resumen general del sistema.
-                    </p>
+        </aside>
 
 
-                </div>
+        <!-- CONTENIDO PRINCIPAL -->
+        <section class="contenido">
 
+            <!-- BARRA SUPERIOR -->
+            <header class="barra-superior">
 
+                <div></div>
 
-                <div class="resumen">
+                <div class="usuario-info">
 
+                    <div
+                        id="avatar"
+                        class="avatar">
+                        A
+                    </div>
 
-                    <article class="resumen-card">
+                    <div>
 
-                        <span>
-                            Total de tickets
-                        </span>
-
-                        <strong id="admin-total">
-                            0
+                        <strong id="nombre-admin">
+                            Administrador
                         </strong>
 
-                    </article>
+                        <small>
+                            Administrador
+                        </small>
 
-
-                    <article class="resumen-card">
-
-                        <span>
-                            Pendientes
-                        </span>
-
-                        <strong id="admin-pendientes">
-                            0
-                        </strong>
-
-                    </article>
-
-
-                    <article class="resumen-card">
-
-                        <span>
-                            En progreso
-                        </span>
-
-                        <strong id="admin-progreso">
-                            0
-                        </strong>
-
-                    </article>
-
-
-                    <article class="resumen-card">
-
-                        <span>
-                            Solucionados
-                        </span>
-
-                        <strong id="admin-solucionados">
-                            0
-                        </strong>
-
-                    </article>
-
+                    </div>
 
                 </div>
 
+            </header>
 
 
-                <div class="dashboard-grid">
+            <main class="principal">
 
+                <!-- DASHBOARD -->
+                <section id="dashboard">
 
-                    <section class="tarjeta">
+                    <div class="titulo-pagina">
 
+                        <p class="etiqueta">
+                            VISTA ADMINISTRATIVA
+                        </p>
 
-                        <h2>
-                            Tickets por categoría
-                        </h2>
+                        <h1>Dashboard</h1>
 
-
-                        <div id="categorias">
-                        </div>
-
-
-                    </section>
-
-
-
-                    <section class="tarjeta">
-
-
-                        <h2>
-                            Últimos tickets
-                        </h2>
-
-
-                        <div class="tabla-scroll">
-
-
-                            <table>
-
-
-                                <thead>
-
-                                    <tr>
-
-                                        <th>
-                                            Código
-                                        </th>
-
-                                        <th>
-                                            Categoría
-                                        </th>
-
-                                        <th>
-                                            Descripción
-                                        </th>
-
-                                        <th>
-                                            Estado
-                                        </th>
-
-                                        <th>
-                                            Fecha
-                                        </th>
-
-                                    </tr>
-
-                                </thead>
-
-
-                                <tbody id="tabla-ultimos">
-                                </tbody>
-
-
-                            </table>
-
-
-                        </div>
-
-
-                    </section>
-
-
-                </div>
-
-
-            </section>
-
-
-
-            <section
-                id="gestion"
-                class="gestion-section">
-
-
-                <div class="titulo-pagina">
-
-
-                    <p class="etiqueta">
-                        ADMINISTRACIÓN
-                    </p>
-
-
-                    <h1>
-                        Gestión de tickets
-                    </h1>
-
-
-                    <p>
-                        Filtra las solicitudes y actualiza su estado.
-                    </p>
-
-
-                </div>
-
-
-
-                <div class="filtros">
-
-
-                    <div class="campo">
-
-                        <label for="filtro-categoria">
-                            Tipo de ticket
-                        </label>
-
-                        <select id="filtro-categoria">
-
-                            <option value="">
-                                Todos
-                            </option>
-
-                            <option>
-                                Informática
-                            </option>
-
-                            <option>
-                                Plomería
-                            </option>
-
-                            <option>
-                                Electricidad
-                            </option>
-
-                            <option>
-                                Mantenimiento
-                            </option>
-
-                            <option>
-                                Otros
-                            </option>
-
-                        </select>
+                        <p>
+                            Resumen general del sistema.
+                        </p>
 
                     </div>
 
 
+                    <!-- MÉTRICAS -->
+                    <div class="resumen">
 
-                    <div class="campo">
+                        <article class="resumen-card">
 
-                        <label for="filtro-estado">
-                            Estado
-                        </label>
+                            <span>Total de tickets</span>
 
-                        <select id="filtro-estado">
+                            <strong id="admin-total">
+                                0
+                            </strong>
 
-                            <option value="">
-                                Todos
-                            </option>
+                        </article>
 
-                            <option>
-                                Pendiente
-                            </option>
+                        <article class="resumen-card">
 
-                            <option>
-                                En progreso
-                            </option>
+                            <span>Pendientes</span>
 
-                            <option>
-                                Solucionado
-                            </option>
+                            <strong id="admin-pendientes">
+                                0
+                            </strong>
 
-                        </select>
+                        </article>
 
-                    </div>
+                        <article class="resumen-card">
 
+                            <span>En progreso</span>
 
+                            <strong id="admin-progreso">
+                                0
+                            </strong>
 
-                    <div class="campo">
+                        </article>
 
-                        <label for="fecha-desde">
-                            Desde
-                        </label>
+                        <article class="resumen-card">
 
-                        <input
-                            id="fecha-desde"
-                            type="date">
+                            <span>Solucionados</span>
 
-                    </div>
+                            <strong id="admin-solucionados">
+                                0
+                            </strong>
 
-
-
-                    <div class="campo">
-
-                        <label for="fecha-hasta">
-                            Hasta
-                        </label>
-
-                        <input
-                            id="fecha-hasta"
-                            type="date">
+                        </article>
 
                     </div>
 
 
+                    <!-- INFORMACIÓN DEL DASHBOARD -->
+                    <div class="dashboard-grid">
 
-                    <button
-                        id="limpiar-filtros"
-                        class="boton boton-claro"
-                        type="button">
+                        <section class="tarjeta">
 
-                        Limpiar
+                            <h2>Tickets por categoría</h2>
 
-                    </button>
+                            <div id="categorias"></div>
 
-
-                </div>
+                        </section>
 
 
+                        <section class="tarjeta">
 
-                <section class="tarjeta">
+                            <h2>Últimos tickets</h2>
 
+                            <div class="tabla-scroll">
 
-                    <div class="tabla-scroll">
+                                <table>
 
+                                    <thead>
 
-                        <table>
+                                        <tr>
+                                            <th>Código</th>
+                                            <th>Categoría</th>
+                                            <th>Descripción</th>
+                                            <th>Estado</th>
+                                            <th>Fecha</th>
+                                        </tr>
 
+                                    </thead>
 
-                            <thead>
+                                    <tbody id="tabla-ultimos"></tbody>
 
-                                <tr>
+                                </table>
 
-                                    <th>
-                                        Código
-                                    </th>
+                            </div>
 
-                                    <th>
-                                        Usuario
-                                    </th>
-
-                                    <th>
-                                        Categoría
-                                    </th>
-
-                                    <th>
-                                        Descripción
-                                    </th>
-
-                                    <th>
-                                        Fecha
-                                    </th>
-
-                                    <th>
-                                        Estado
-                                    </th>
-
-                                    <th>
-                                        Actualizar
-                                    </th>
-
-                                </tr>
-
-                            </thead>
-
-
-                            <tbody id="tabla-admin">
-                            </tbody>
-
-
-                        </table>
-
+                        </section>
 
                     </div>
-
-
-                    <p
-                        id="sin-resultados"
-                        class="sin-resultados"
-                        hidden>
-
-                        No hay tickets con esos filtros.
-
-                    </p>
-
 
                 </section>
 
 
-            </section>
+                <!-- GESTIÓN DE TICKETS -->
+                <section
+                    id="gestion"
+                    class="gestion-section">
+
+                    <div class="titulo-pagina">
+
+                        <p class="etiqueta">
+                            ADMINISTRACIÓN
+                        </p>
+
+                        <h1>Gestión de tickets</h1>
+
+                        <p>
+                            Filtra las solicitudes y actualiza su estado.
+                        </p>
+
+                    </div>
 
 
-        </main>
+                    <!-- FILTROS -->
+                    <div class="filtros">
+
+                        <div class="campo">
+
+                            <label for="filtro-categoria">
+                                Tipo de ticket
+                            </label>
+
+                            <select id="filtro-categoria">
+
+                                <option value="">
+                                    Cargando categorías...
+                                </option>
+
+                            </select>
+
+                        </div>
 
 
-    </section>
+                        <div class="campo">
+
+                            <label for="filtro-estado">
+                                Estado
+                            </label>
+
+                            <select id="filtro-estado">
+
+                                <option value="">
+                                    Cargando estados...
+                                </option>
+
+                            </select>
+
+                        </div>
 
 
-</div>
+                        <div class="campo">
+
+                            <label for="fecha-desde">
+                                Desde
+                            </label>
+
+                            <input
+                                id="fecha-desde"
+                                type="date">
+
+                        </div>
 
 
-<script src="../Frontend/JS/common.js"></script>
-<script src="../Frontend/JS/admin.js"></script>
+                        <div class="campo">
+
+                            <label for="fecha-hasta">
+                                Hasta
+                            </label>
+
+                            <input
+                                id="fecha-hasta"
+                                type="date">
+
+                        </div>
+
+
+                        <button
+                            id="limpiar-filtros"
+                            class="boton boton-claro"
+                            type="button">
+                            Limpiar
+                        </button>
+
+                    </div>
+
+
+                    <!-- TABLA DE TICKETS -->
+                    <section class="tarjeta">
+
+                        <div class="tabla-scroll">
+
+                            <table>
+
+                                <thead>
+
+                                    <tr>
+                                        <th>Código</th>
+                                        <th>Usuario</th>
+                                        <th>Categoría</th>
+                                        <th>Descripción</th>
+                                        <th>Fecha</th>
+                                        <th>Estado</th>
+                                        <th>Actualizar</th>
+                                        <th>Acciones</th>
+                                    </tr>
+
+                                </thead>
+
+                                <tbody id="tabla-admin"></tbody>
+
+                            </table>
+
+                        </div>
+
+
+                        <p
+                            id="sin-resultados"
+                            class="sin-resultados"
+                            hidden>
+
+                            No hay tickets con esos filtros.
+
+                        </p>
+
+                    </section>
+
+                </section>
+
+            </main>
+
+        </section>
+
+    </div>
+
+
+    <!-- SCRIPTS -->
+    <script src="../Frontend/JS/api.js"></script>
+    <script src="../Frontend/JS/common.js"></script>
+    <script src="../Frontend/JS/admin.js"></script>
 
 </body>
 
