@@ -2,81 +2,159 @@
 <html lang="es">
 
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Centro de Soporte | Login</title>
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
 
-    <link rel="stylesheet" href="../Frontend/CSS/estilos.css">
+    <title>Login | Centro de Soporte</title>
+
+    <link rel="stylesheet" href="estilos.css">
+
 </head>
 
-<body class="login-body">
 
-<main class="login-contenedor">
+<body>
 
-    <section class="login-presentacion">
 
-        <a href="../Frontend/index.html" style="text-decoration: none">
-            <h2>Centro de Soporte</h2>
-        </a>
 
-        <div>
+<header class="banner-superior">
 
-            <p class="etiqueta-clara">
-                SISTEMA DE TICKETS
-            </p>
+    <div class="contenedor banner-contenido">
 
-            <h1>
-                Gestión de solicitudes de soporte
-            </h1>
+        <div class="logo-placeholder">
+            LOGO AQUÍ
+        </div>
 
-            <p>
-                Registra incidencias, consulta su estado
-                y administra solicitudes desde un mismo sistema.
-            </p>
+        <div class="banner-iconos">
+
+            <a
+                class="icono-link"
+                href="https://www.google.com"
+                target="_blank">
+                🔍
+            </a>
+
+            <a class="icono-link" href="#">FB</a>
+            <a class="icono-link" href="#">IG</a>
+            <a class="icono-link" href="#">X</a>
 
         </div>
 
-        <small>
-            Proyecto académico 2026
-        </small>
+    </div>
 
-    </section>
+</header>
 
-    <section class="login-area">
+
+
+<section class="menu-superior">
+
+    <nav class="contenedor">
+
+        <a href="index.html">Inicio</a>
+
+        <a href="integrantes.html">
+            Sobre nosotros
+        </a>
+
+        <a href="usuario.html">Panel usuario</a>
+
+        <a href="registrar.html">Registrar</a>
+
+        <a href="consultar.html">Consulta por código</a>
+
+        <a href="consulta_categoria.html">
+            Consulta por categoría
+        </a>
+
+        <a href="consulta_estado.html">
+            Consulta por estado
+        </a>
+
+        <a href="admin.html">Administrador</a>
+
+        <a class="activo" href="login.html">
+            Login
+        </a>
+
+    </nav>
+
+</section>
+
+
+<main>
+
+
+
+    <section class="login-seccion">
+
 
         <form id="form-login" class="login-form">
+
 
             <p class="etiqueta">
                 ACCESO AL SISTEMA
             </p>
 
-            <h2>
+
+            <h1>
                 Iniciar sesión
-            </h2>
+            </h1>
+
 
             <div class="selector-rol">
 
+
                 <label>
+
                     <input
                         type="radio"
                         name="rol"
                         value="usuario"
                         checked>
 
-                    <span>Usuario</span>
+                    <span>
+                        Usuario
+                    </span>
+
                 </label>
 
+
                 <label>
+
                     <input
                         type="radio"
                         name="rol"
                         value="admin">
 
-                    <span>Administrador</span>
+                    <span>
+                        Administrador
+                    </span>
+
                 </label>
 
+
             </div>
+
+
+
+            <div class="campo">
+
+                <label for="nombre">
+                    Nombre
+                </label>
+
+                <input
+                    id="nombre"
+                    name="nombre"
+                    type="text"
+                    required>
+
+            </div>
+
+
 
             <div class="campo">
 
@@ -91,6 +169,8 @@
                     required>
 
             </div>
+
+
 
             <div class="campo">
 
@@ -107,6 +187,8 @@
 
             </div>
 
+
+
             <button
                 class="boton boton-oscuro boton-completo"
                 type="submit">
@@ -115,34 +197,40 @@
 
             </button>
 
+
             <p
                 id="mensaje-login"
                 class="mensaje-error"
                 hidden>
             </p>
 
-            <p style="text-align: center; margin-top: 20px;">
-                ¿No tienes una cuenta?
-            </p>
-
-            <a
-                href="../Frontend/registro-usuario.html"
-                class="boton boton-claro boton-completo"
-                style="display: block; text-align: center; text-decoration: none;">
-
-                Crear cuenta de usuario
-
-            </a>
 
         </form>
 
+
     </section>
+
 
 </main>
 
-<script src="../Frontend/JS/api.js"></script>
-<script src="../Frontend/JS/common.js"></script>
-<script src="../Frontend/JS/login.js"></script>
+
+<footer class="footer">
+
+    <div class="contenedor footer-contenido">
+
+        <span>Centro de Soporte</span>
+
+        <span>Acceso al sistema</span>
+
+    </div>
+
+</footer>
+
+
+<script src="common.js"></script>
+<script src="login.js"></script>
+
 
 </body>
+
 </html>
