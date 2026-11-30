@@ -1,112 +1,169 @@
-// Verificar sesión
 const sesion = verificarRol("usuario");
 
-// Mostrar información del usuario
-document.getElementById("nombre-usuario").textContent = sesion.nombre;
+document.getElementById(
+    "nombre-usuario"
+).textContent = sesion.nombre;
 
-document.getElementById("avatar").textContent =
-    sesion.nombre.charAt(0).toUpperCase();
+document.getElementById(
+    "cerrar-sesion"
+).addEventListener(
+    "click",
+    cerrarSesion
+);
 
-// Cerrar sesión
-document.getElementById("cerrar-sesion")
-    .addEventListener("click", cerrarSesion);
+function misTickets() {
+    return obtenerTickets()
 
+        .filter(
+            function (ticket) {
+                return (
+                    ticket.correo ===
+                    sesion.correo
+                );
+            }
+        )
 
-// Cargar tickets recientes desde la API
-async function cargarRecientes() {
-    const tabla = document.getElementById("tabla-recientes");
-
-    try {
-        const tickets = await apiGet(
-            `/Tickets/usuario/${sesion.idUsuario}`
+        .sort(
+            function (a, b) {
+                return b.id - a.id;
+            }
         );
-
-        let filas = "";
-
-        tickets.forEach(function (ticket) {
-            filas += `
-                <tr>
-                    <td>${ticket.codigoSeguimiento}</td>
-                    <td>${ticket.nombreCategoria}</td>
-                    <td>${descripcionCorta(ticket.descripcion)}</td>
-                    <td>
-                        <span class="${claseEstado(ticket.nombreEstado)}">
-                            ${ticket.nombreEstado}
-                        </span>
-                    </td>
-                    <td>${formatearFecha(ticket.fechaCreacion)}</td>
-                </tr>
-            `;
-        });
-
-        tabla.innerHTML = filas;
-
-    } catch (error) {
-        console.error("Error al cargar tickets:", error);
-        tabla.innerHTML = `
-            <tr>
-                <td colspan="5">No se pudieron cargar los tickets.</td>
-            </tr>
-        `;
-    }
 }
 
+function cargarRecientes() {
+    const tickets =
+        misTickets();
 
-// Consultar ticket por código de seguimiento
-document.getElementById("form-consulta")
-    .addEventListener("submit", async function (evento) {
+    let filas = "";
 
+    tickets.forEach(
+        function (ticket) {
+            filas += `
+                <tr>
+                    <td>
+                        ${ticket.codigo}
+                    </td>
+
+                    <td>
+                        ${ticket.categoria}
+                    </td>
+
+                    <td>
+                        ${descripcionCorta(
+                            ticket.descripcion
+                        )}
+                    </td>
+
+                    <td>
+                        <span class="${claseEstado(
+                            ticket.estado
+                        )}">
+                            ${ticket.estado}
+                        </span>
+                    </td>
+
+                    <td>
+                        ${formatearFecha(
+                            ticket.fecha
+                        )}
+                    </td>
+                </tr>
+            `;
+        }
+    );
+
+    document.getElementById(
+        "tabla-recientes"
+    ).innerHTML = filas;
+}
+
+document.getElementById(
+    "form-consulta"
+).addEventListener(
+    "submit",
+
+    function (evento) {
         evento.preventDefault();
 
-        const codigo = document.getElementById("codigo-consulta")
-            .value.trim().toUpperCase();
+        const codigo =
+            document.getElementById(
+                "codigo-consulta"
+            )
+            .value
+            .trim()
+            .toUpperCase();
 
-        const resultado = document.getElementById("resultado-consulta");
-        const mensaje = document.getElementById("mensaje-consulta");
+        const ticket =
+            misTickets().find(
+                function (ticket) {
+                    return (
+                        ticket.codigo
+                            .toUpperCase()
+                        === codigo
+                    );
+                }
+            );
 
-        if (codigo === "") {
-            mensaje.textContent = "Ingrese un código de seguimiento.";
-            mensaje.hidden = false;
+        const resultado =
+            document.getElementById(
+                "resultado-consulta"
+            );
+
+        const mensaje =
+            document.getElementById(
+                "mensaje-consulta"
+            );
+
+        if (!ticket) {
             resultado.hidden = true;
+
+            mensaje.textContent =
+                "No se encontró ese ticket.";
+
+            mensaje.hidden = false;
+
             return;
         }
 
         mensaje.hidden = true;
-        resultado.hidden = true;
 
-        try {
-            const ticket = await apiGet(
-                `/Tickets/seguimiento/${encodeURIComponent(codigo)}`
+        document.getElementById(
+            "r-codigo"
+        ).textContent =
+            ticket.codigo;
+
+        document.getElementById(
+            "r-categoria"
+        ).textContent =
+            ticket.categoria;
+
+        document.getElementById(
+            "r-fecha"
+        ).textContent =
+            formatearFecha(
+                ticket.fecha
             );
 
-            // Mostrar información del ticket
-            document.getElementById("r-codigo").textContent =
-                ticket.codigoSeguimiento;
+        document.getElementById(
+            "r-descripcion"
+        ).textContent =
+            ticket.descripcion;
 
-            document.getElementById("r-categoria").textContent =
-                ticket.nombreCategoria;
+        const estado =
+            document.getElementById(
+                "r-estado"
+            );
 
-            document.getElementById("r-fecha").textContent =
-                formatearFecha(ticket.fechaCreacion);
+        estado.textContent =
+            ticket.estado;
 
-            document.getElementById("r-descripcion").textContent =
-                ticket.descripcion;
+        estado.className =
+            claseEstado(
+                ticket.estado
+            );
 
-            const estado = document.getElementById("r-estado");
+        resultado.hidden = false;
+    }
+);
 
-            estado.textContent = ticket.nombreEstado;
-            estado.className = claseEstado(ticket.nombreEstado);
-
-            resultado.hidden = false;
-
-        } catch (error) {
-            mensaje.textContent = error.message ||
-                "No se encontró ese ticket.";
-
-            mensaje.hidden = false;
-        }
-    });
-
-
-// Inicializar la página
 cargarRecientes();

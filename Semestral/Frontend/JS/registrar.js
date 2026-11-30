@@ -1,118 +1,89 @@
-// Verificar sesión
 const sesion = verificarRol("usuario");
 
-// Mostrar información del usuario
-document.getElementById("nombre-usuario").textContent = sesion.nombre;
+document.getElementById(
+    "nombre-usuario"
+).textContent = sesion.nombre;
 
-document.getElementById("avatar").textContent =
-    sesion.nombre.charAt(0).toUpperCase();
+document.getElementById(
+    "cerrar-sesion"
+).addEventListener(
+    "click",
+    cerrarSesion
+);
 
-// Cerrar sesión
-document.getElementById("cerrar-sesion")
-    .addEventListener("click", cerrarSesion);
+const formulario =
+    document.getElementById(
+        "form-ticket"
+    );
 
+formulario.addEventListener(
+    "submit",
 
-// Cargar categorías desde la API
-async function cargarCategorias() {
+    function (evento) {
+        evento.preventDefault();
 
-    const selector = document.getElementById("categoria");
+        const datos =
+            new FormData(formulario);
 
-    try {
+        const tickets =
+            obtenerTickets();
 
-        const categorias = await apiGet("/Categorias");
+        let nuevoId = 1;
 
-        selector.innerHTML = `
-            <option value="">Seleccione una categoría</option>
-        `;
+        if (tickets.length > 0) {
+            nuevoId =
+                Math.max(
+                    ...tickets.map(
+                        function (ticket) {
+                            return ticket.id;
+                        }
+                    )
+                ) + 1;
+        }
 
-        categorias.forEach(categoria => {
+        const ticket = {
+            id: nuevoId,
 
-            const opcion = document.createElement("option");
+            codigo:
+                generarCodigo(tickets),
 
-            opcion.value = categoria.idCategoria;
-            opcion.textContent = categoria.nombreCategoria;
+            nombre:
+                sesion.nombre,
 
-            selector.appendChild(opcion);
+            correo:
+                sesion.correo,
 
-        });
+            categoria:
+                datos.get("categoria"),
 
-    } catch (error) {
+            descripcion:
+                datos
+                    .get("descripcion")
+                    .trim(),
 
-        console.error("Error al cargar categorías:", error);
+            estado:
+                "Pendiente",
 
-        selector.innerHTML = `
-            <option value="">Error al cargar categorías</option>
-        `;
-    }
-}
-
-
-// Registrar ticket
-const formulario = document.getElementById("form-ticket");
-
-formulario.addEventListener("submit", async function (evento) {
-
-    evento.preventDefault();
-
-    const datos = new FormData(formulario);
-
-    const descripcion = datos.get("descripcion").trim();
-    const idCategoria = Number(datos.get("categoria"));
-
-    const mensaje = document.getElementById("mensaje-ticket");
-
-    // Validaciones
-    if (descripcion === "" || idCategoria <= 0) {
-
-        mensaje.textContent = "Complete todos los campos.";
-        mensaje.hidden = false;
-
-        return;
-    }
-
-    const boton = formulario.querySelector('button[type="submit"]');
-
-    boton.disabled = true;
-    boton.textContent = "Registrando...";
-
-    mensaje.hidden = true;
-
-    try {
-
-        // Datos que se enviarán al backend
-        const nuevoTicket = {
-            descripcion: descripcion,
-            idUsuario: sesion.idUsuario,
-            idCategoria: idCategoria
+            fecha:
+                fechaActual()
         };
 
-        // Registrar mediante la API
-        const respuesta = await apiPost("/Tickets", nuevoTicket);
+        tickets.push(ticket);
 
-        // Limpiar formulario
+        guardarTickets(tickets);
+
         formulario.reset();
 
-        // Mostrar confirmación
+        const mensaje =
+            document.getElementById(
+                "mensaje-ticket"
+            );
+
         mensaje.textContent =
-            "Ticket " + respuesta.codigoSeguimiento +
+            "Ticket " +
+            ticket.codigo +
             " creado correctamente.";
 
         mensaje.hidden = false;
-
-    } catch (error) {
-
-        console.error("Error al registrar ticket:", error);
-
-        mensaje.textContent = error.message;
-        mensaje.hidden = false;
-
-    } finally {
-
-        boton.disabled = false;
-        boton.textContent = "Enviar reporte";
-
     }
-
-});
-// Inicializar categorías
-cargarCategorias();
+);

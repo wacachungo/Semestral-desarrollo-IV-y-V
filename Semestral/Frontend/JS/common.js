@@ -1,19 +1,66 @@
+const CLAVE_TICKETS = "tickets_soporte";
 const CLAVE_SESION = "sesion_soporte";
 
+function obtenerTickets() {
+    const datos = localStorage.getItem(CLAVE_TICKETS);
 
-// Guardar sesión
+    if (datos) {
+        return JSON.parse(datos);
+    }
+
+    const ticketsIniciales = [
+        {
+            id: 1,
+            codigo: "TKT-2026-001",
+            nombre: "Carlos Pérez",
+            correo: "carlos@correo.com",
+            categoria: "Informática",
+            descripcion: "Error al iniciar sesión",
+            estado: "Pendiente",
+            fecha: "2026-11-15"
+        },
+        {
+            id: 2,
+            codigo: "TKT-2026-002",
+            nombre: "Carlos Pérez",
+            correo: "carlos@correo.com",
+            categoria: "Mantenimiento",
+            descripcion: "Problema con aire acondicionado",
+            estado: "En progreso",
+            fecha: "2026-11-16"
+        },
+        {
+            id: 3,
+            codigo: "TKT-2026-003",
+            nombre: "Carlos Pérez",
+            correo: "carlos@correo.com",
+            categoria: "Electricidad",
+            descripcion: "Luminaria no funciona",
+            estado: "Solucionado",
+            fecha: "2026-11-17"
+        }
+    ];
+
+    guardarTickets(ticketsIniciales);
+
+    return ticketsIniciales;
+}
+
+function guardarTickets(tickets) {
+    localStorage.setItem(
+        CLAVE_TICKETS,
+        JSON.stringify(tickets)
+    );
+}
+
 function guardarSesion(sesion) {
-
     localStorage.setItem(
         CLAVE_SESION,
         JSON.stringify(sesion)
     );
 }
 
-
-// Obtener sesión
 function obtenerSesion() {
-
     const datos = localStorage.getItem(CLAVE_SESION);
 
     if (!datos) {
@@ -23,54 +70,68 @@ function obtenerSesion() {
     return JSON.parse(datos);
 }
 
-
-// Verificar rol
 function verificarRol(rol) {
-
     const sesion = obtenerSesion();
 
     if (!sesion || sesion.rol !== rol) {
-
         window.location.href = "login.html";
-
         return null;
     }
 
     return sesion;
 }
 
-
-// Cerrar sesión
 function cerrarSesion() {
-
     localStorage.removeItem(CLAVE_SESION);
-
     window.location.href = "login.html";
 }
 
+function generarCodigo(tickets) {
+    let numero = 1;
 
-// Formatear fecha
-function formatearFecha(fecha) {
-
-    if (!fecha) {
-        return "";
+    if (tickets.length > 0) {
+        numero = Math.max(
+            ...tickets.map(
+                function (ticket) {
+                    return ticket.id;
+                }
+            )
+        ) + 1;
     }
 
-    const fechaSimple = fecha.substring(0, 10);
-
-    const partes = fechaSimple.split("-");
-
-    if (partes.length !== 3) {
-        return "Fecha no válida";
-    }
-
-    return `${partes[2]}/${partes[1]}/${partes[0]}`;
+    return "TKT-2026-" +
+        String(numero).padStart(3, "0");
 }
 
+function fechaActual() {
+    const fecha = new Date();
 
-// Obtener clase CSS según estado
+    const anio = fecha.getFullYear();
+
+    const mes = String(
+        fecha.getMonth() + 1
+    ).padStart(2, "0");
+
+    const dia = String(
+        fecha.getDate()
+    ).padStart(2, "0");
+
+    return anio + "-" + mes + "-" + dia;
+}
+
+function formatearFecha(fecha) {
+    const partes = fecha.split("-");
+
+    return (
+        partes[2] +
+        "/" +
+        partes[1] +
+        "/" +
+        partes[0]
+    );
+}
+
 function claseEstado(estado) {
-
     if (estado === "Pendiente") {
         return "estado estado-pendiente";
     }
@@ -82,10 +143,7 @@ function claseEstado(estado) {
     return "estado estado-solucionado";
 }
 
-
-// Acortar descripción
 function descripcionCorta(texto) {
-
     if (texto.length <= 45) {
         return texto;
     }

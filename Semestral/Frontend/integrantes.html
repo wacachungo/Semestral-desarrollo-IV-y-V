@@ -2,57 +2,123 @@
 <html lang="es">
 
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Centro de Soporte | Integrantes</title>
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
 
-    <link rel="stylesheet" href="../Frontend/CSS/estilos.css">
+    <title>Sobre Nosotros | Centro de Soporte</title>
+
+    <link rel="stylesheet" href="CSS\estilos.css">
+
 </head>
 
 <body>
 
-<header class="header-publico">
+<header class="banner-superior">
 
-    <div class="contenedor navegacion">
+    <div class="contenedor banner-contenido">
 
-        <a href="../Frontend/index.html" class="marca">
-            Centro de Soporte
-        </a>
+        <div class="logo-placeholder">
+            LOGO AQUÍ
+        </div>
 
-        <nav>
-            <a href="../Frontend/index.html">Inicio</a>
+        <div class="banner-iconos">
 
-            <a class="activo" href="../Frontend/integrantes.html">
-                Integrantes
+            <a
+                class="icono-link"
+                href="https://www.google.com"
+                target="_blank">
+                🔍
             </a>
 
-            <a class="boton boton-oscuro" href="../Frontend/login.html">
-                Iniciar sesión
+            <a class="icono-link" href="#">
+                FB
             </a>
-        </nav>
+
+            <a class="icono-link" href="#">
+                IG
+            </a>
+
+            <a class="icono-link" href="#">
+                X
+            </a>
+
+        </div>
 
     </div>
 
 </header>
 
 
+<section class="menu-superior">
+
+    <nav class="contenedor">
+
+        <a href="index.html">
+            Inicio
+        </a>
+
+        <a
+            class="activo"
+            href="integrantes.html">
+
+            Sobre nosotros
+
+        </a>
+
+        <a href="usuario.html">
+            Panel usuario
+        </a>
+
+        <a href="registrar.html">
+            Registrar
+        </a>
+
+        <a href="consultar.html">
+            Consulta por código
+        </a>
+
+        <a href="consulta_categoria.html">
+            Consulta por categoría
+        </a>
+
+        <a href="consulta_estado.html">
+            Consulta por estado
+        </a>
+
+        <a href="admin.html">
+            Administrador
+        </a>
+
+        <a href="login.html">
+            Login
+        </a>
+
+    </nav>
+
+</section>
+
+
 <main>
+
 
     <section class="titulo-publico">
 
         <div class="contenedor">
 
             <p class="etiqueta">
-                EQUIPO DE TRABAJO
+                SOBRE NOSOTROS
             </p>
 
             <h1>
-                Integrantes del proyecto
+                Equipo del proyecto
             </h1>
 
             <p class="texto-grande">
-                Equipo responsable del desarrollo
+                Somos el equipo encargado del desarrollo
                 del Sistema Web de Tickets de Soporte.
             </p>
 
@@ -65,19 +131,24 @@
 
         <div class="contenedor integrantes-grid">
 
+
             <article class="integrante">
 
-                <span>01</span>
+                <div class="imagen-placeholder">
+                    FOTO INTEGRANTE 1
+                </div>
 
                 <h2>
-                    Adrian Chung
+                    Nombre del Integrante 1
                 </h2>
-                
-                <img class="integrante-imagen" src="../Frontend/src/logo-centro-soporte.png" alt="Adrian Chung">
+
+                <span>
+                    Desarrollo Frontend
+                </span>
 
                 <p>
-                    Responsable del diseño y estructura
-                    visual de la aplicación.
+                    Responsable del diseño de las páginas,
+                    estructura HTML y estilos visuales del sistema.
                 </p>
 
             </article>
@@ -85,18 +156,22 @@
 
             <article class="integrante">
 
-                <span>02</span>
+                <div class="imagen-placeholder">
+                    FOTO INTEGRANTE 2
+                </div>
 
                 <h2>
-                    Bryan Miranda
+                    Nombre del Integrante 2
                 </h2>
 
-                <img class="integrante-imagen" src="../Frontend/src/logo-centro-soporte.png" alt="Bryan Miranda">
-
+                <span>
+                    Programación y funcionalidad
+                </span>
 
                 <p>
-                    Responsable de la lógica y funcionamiento
-                    interno del sistema.
+                    Responsable de la programación en JavaScript
+                    y del funcionamiento de los formularios,
+                    consultas y tickets.
                 </p>
 
             </article>
@@ -104,24 +179,31 @@
 
             <article class="integrante">
 
-                <span>03</span>
+                <div class="imagen-placeholder">
+                    FOTO INTEGRANTE 3
+                </div>
 
                 <h2>
-                    Adrian Valenzuela
+                    Nombre del Integrante 3
                 </h2>
 
-              <img class="integrante-imagen" src="../Frontend/src/logo-centro-soporte.png" alt="Adrian Valenzuela">
-
+                <span>
+                    Documentación y recursos
+                </span>
 
                 <p>
-                    Responsable de las tablas y almacenamiento
-                    de la información.
+                    Responsable de la documentación,
+                    pruebas del sistema y preparación de
+                    imágenes, logo y recursos multimedia.
                 </p>
 
             </article>
+
+
         </div>
 
     </section>
+
 
 </main>
 
@@ -131,7 +213,7 @@
     <div class="contenedor footer-contenido">
 
         <span>
-            Sistema Web de Tickets de Soporte
+            Centro de Soporte
         </span>
 
         <span>
@@ -141,6 +223,7 @@
     </div>
 
 </footer>
+
 
 </body>
 

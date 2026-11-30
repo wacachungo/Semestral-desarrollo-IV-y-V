@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Consulta por Estado | Centro de Soporte</title>
+
+    <link rel="stylesheet" href="CSS\estilos.css">
+
+</head>
+
+<body>
+
+<header class="banner-superior">
+
+    <div class="contenedor banner-contenido">
+
+        <div class="logo-placeholder">
+            LOGO AQUÍ
+        </div>
+
+        <div class="banner-iconos">
+
+            <a
+                class="icono-link"
+                href="https://www.google.com"
+                target="_blank">
+                🔍
+            </a>
+
+            <a class="icono-link" href="#">FB</a>
+            <a class="icono-link" href="#">IG</a>
+            <a class="icono-link" href="#">X</a>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<section class="menu-superior">
+
+    <nav class="contenedor">
+
+        <a href="index.html">Inicio</a>
+
+        <a href="integrantes.html">Sobre nosotros</a>
+
+        <a href="usuario.html">Panel usuario</a>
+
+        <a href="registrar.html">Registrar</a>
+
+        <a href="consultar.html">Consulta por código</a>
+
+        <a href="consulta_categoria.html">
+            Consulta por categoría
+        </a>
+
+        <a
+            class="activo"
+            href="consulta_estado.html">
+
+            Consulta por estado
+
+        </a>
+
+        <a href="admin.html">Administrador</a>
+
+        <a href="login.html">Login</a>
+
+    </nav>
+
+</section>
+
+
+<section class="barra-usuario">
+
+    <div class="contenedor barra-usuario-contenido">
+
+        <strong id="nombre-usuario">
+            Usuario
+        </strong>
+
+        <button
+            id="cerrar-sesion"
+            class="boton boton-claro">
+
+            Cerrar sesión
+
+        </button>
+
+    </div>
+
+</section>
+
+
+<main class="principal">
+
+
+    <section>
+
+
+        <div class="titulo-pagina">
+
+            <p class="etiqueta">
+                CONSULTA 3
+            </p>
+
+            <h1>
+                Consultar tickets por estado
+            </h1>
+
+            <p>
+                Consulta los tickets pendientes,
+                en progreso o solucionados.
+            </p>
+
+        </div>
+
+
+
+        <section class="tarjeta">
+
+
+            <form id="form-estado">
+
+
+                <div class="campo">
+
+                    <label for="estado-consulta">
+                        Estado
+                    </label>
+
+                    <select
+                        id="estado-consulta"
+                        required>
+
+                        <option value="">
+                            Seleccione
+                        </option>
+
+                        <option>
+                            Pendiente
+                        </option>
+
+                        <option>
+                            En progreso
+                        </option>
+
+                        <option>
+                            Solucionado
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="boton boton-oscuro">
+
+                    Consultar
+
+                </button>
+
+
+            </form>
+
+
+
+            <div class="aviso">
+
+                Resultados de la consulta
+
+            </div>
+
+
+
+            <div class="tabla-scroll">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Código</th>
+                            <th>Categoría</th>
+                            <th>Descripción</th>
+                            <th>Estado</th>
+                            <th>Fecha</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="tabla-estado">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <p
+                id="mensaje-estado"
+                class="sin-resultados"
+                hidden>
+            </p>
+
+
+        </section>
+
+
+    </section>
+
+
+</main>
+
+
+<footer class="footer">
+
+    <div class="contenedor footer-contenido">
+
+        <span>Centro de Soporte</span>
+
+        <span>Consulta por estado</span>
+
+    </div>
+
+</footer>
+
+
+<script src="common.js"></script>
+<script src="consulta_estado.js"></script>
+
+
+</body>
+
+</html>

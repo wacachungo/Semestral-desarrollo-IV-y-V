@@ -2,193 +2,226 @@
 <html lang="es">
 
 <head>
+
     <meta charset="UTF-8">
+
     <meta
         name="viewport"
         content="width=device-width, initial-scale=1.0">
 
-    <title>Centro de Soporte | Registrar Ticket</title>
+    <title>Registrar Ticket | Centro de Soporte</title>
 
-    <link rel="stylesheet" href="../Frontend/CSS/estilos.css"></linkrel> 
+    <link rel="stylesheet" href="CSS\estilos.css">
+
 </head>
 
 <body>
 
-    <div class="app-layout">
+<header class="banner-superior">
 
-        <!-- BARRA LATERAL -->
-        <aside class="sidebar">
+    <div class="contenedor banner-contenido">
 
-            <div class="logo">
-                <strong>Centro</strong>
-                <span>de Soporte</span>
-            </div>
+        <div class="logo-placeholder">
+            LOGO AQUÍ
+        </div>
 
-            <nav class="menu-lateral">
+        <div class="banner-iconos">
 
-                <a
-                    class="menu-opcion"
-                    href="../Frontend/usuario.html">
-                    Inicio
-                </a>
+            <a
+                class="icono-link"
+                href="https://www.google.com"
+                target="_blank">
+                🔍
+            </a>
 
-                <a
-                    class="menu-opcion activo"
-                    href="../Frontend/registrar.html">
-                    Registrar ticket
-                </a>
+            <a class="icono-link" href="#">FB</a>
+            <a class="icono-link" href="#">IG</a>
+            <a class="icono-link" href="#">X</a>
 
-                <a
-                    class="menu-opcion"
-                    href="../Frontend/consultar.html">
-                    Consultar ticket
-                </a>
-
-            </nav>
-
-            <button
-                id="cerrar-sesion"
-                class="cerrar-sesion">
-                Cerrar sesión
-            </button>
-
-        </aside>
-
-
-        <!-- CONTENIDO PRINCIPAL -->
-        <section class="contenido">
-
-            <!-- BARRA SUPERIOR -->
-            <header class="barra-superior">
-
-                <div></div>
-
-                <div class="usuario-info">
-
-                    <div
-                        id="avatar"
-                        class="avatar">
-                        U
-                    </div>
-
-                    <div>
-
-                        <strong id="nombre-usuario">
-                            Usuario
-                        </strong>
-
-                        <small>
-                            Usuario
-                        </small>
-
-                    </div>
-
-                </div>
-
-            </header>
-
-
-            <main class="principal">
-
-                <!-- TÍTULO -->
-                <div class="titulo-pagina">
-
-                    <p class="etiqueta">
-                        NUEVA SOLICITUD
-                    </p>
-
-                    <h1>Generar ticket</h1>
-
-                    <p>
-                        Completa el formulario para reportar un problema.
-                    </p>
-
-                </div>
-
-
-                <!-- FORMULARIO DE TICKET -->
-                <section class="tarjeta formulario-ticket">
-
-                    <form id="form-ticket">
-
-                        <!-- CATEGORÍA -->
-                        <div class="campo">
-
-                            <label for="categoria">
-                                Categoría
-                            </label>
-
-                            <select
-                                id="categoria"
-                                name="categoria"
-                                required>
-
-                                <option value="">
-                                    Cargando categorías...
-                                </option>
-
-                            </select>
-
-                        </div>
-
-
-                        <!-- DESCRIPCIÓN -->
-                        <div class="campo">
-
-                            <label for="descripcion">
-                                Descripción
-                            </label>
-
-                            <textarea
-                                id="descripcion"
-                                name="descripcion"
-                                rows="7"
-                                maxlength="500"
-                                placeholder="Describe detalladamente el problema..."
-                                required></textarea>
-
-                        </div>
-
-
-                        <!-- ACCIONES -->
-                        <div class="acciones-formulario">
-
-                            <span>
-                                Estado inicial:
-                                <strong>Pendiente</strong>
-                            </span>
-
-                            <button
-                                class="boton boton-oscuro"
-                                type="submit">
-                                Enviar reporte
-                            </button>
-
-                        </div>
-
-
-                        <!-- MENSAJE -->
-                        <p
-                            id="mensaje-ticket"
-                            class="mensaje-exito"
-                            hidden>
-                        </p>
-
-                    </form>
-
-                </section>
-
-            </main>
-
-        </section>
+        </div>
 
     </div>
 
+</header>
 
-    <!-- SCRIPTS -->
-    <script src="../Frontend/JS/api.js"></script>
-    <script src="../Frontend/JS/common.js"></script>
-    <script src="../Frontend/JS/registrar.js"></script>
+
+<section class="menu-superior">
+
+    <nav class="contenedor">
+
+        <a href="index.html">Inicio</a>
+
+        <a href="integrantes.html">Sobre nosotros</a>
+
+        <a href="usuario.html">Panel usuario</a>
+
+        <a class="activo" href="registrar.html">
+            Registrar
+        </a>
+
+        <a href="consultar.html">Consulta por código</a>
+
+        <a href="consulta_categoria.html">
+            Consulta por categoría
+        </a>
+
+        <a href="consulta_estado.html">
+            Consulta por estado
+        </a>
+
+        <a href="admin.html">Administrador</a>
+
+        <a href="login.html">Login</a>
+
+    </nav>
+
+</section>
+
+
+<section class="barra-usuario">
+
+    <div class="contenedor barra-usuario-contenido">
+
+        <strong id="nombre-usuario">
+            Usuario
+        </strong>
+
+        <button
+            id="cerrar-sesion"
+            class="boton boton-claro">
+
+            Cerrar sesión
+
+        </button>
+
+    </div>
+
+</section>
+
+
+<main class="principal">
+
+
+
+    <section>
+
+
+        <div class="titulo-pagina">
+
+            <p class="etiqueta">
+                REGISTRO
+            </p>
+
+            <h1>
+                Generar ticket
+            </h1>
+
+            <p>
+                Completa el formulario para reportar un problema.
+            </p>
+
+        </div>
+
+
+
+        <section class="tarjeta formulario-ticket">
+
+
+            <form id="form-ticket">
+
+
+                <div class="campo">
+
+                    <label for="categoria">
+                        Categoría
+                    </label>
+
+                    <select
+                        id="categoria"
+                        name="categoria"
+                        required>
+
+                        <option value="">
+                            Seleccione
+                        </option>
+
+                        <option>Informática</option>
+
+                        <option>Plomería</option>
+
+                        <option>Electricidad</option>
+
+                        <option>Mantenimiento</option>
+
+                        <option>Otros</option>
+
+                    </select>
+
+                </div>
+
+
+
+                <div class="campo">
+
+                    <label for="descripcion">
+                        Descripción
+                    </label>
+
+                    <textarea
+                        id="descripcion"
+                        name="descripcion"
+                        rows="7"
+                        maxlength="500"
+                        required></textarea>
+
+                </div>
+
+
+
+                <button
+                    class="boton boton-oscuro"
+                    type="submit">
+
+                    Enviar reporte
+
+                </button>
+
+
+                <p
+                    id="mensaje-ticket"
+                    class="mensaje-exito"
+                    hidden>
+                </p>
+
+
+            </form>
+
+
+        </section>
+
+
+    </section>
+
+
+</main>
+
+
+<footer class="footer">
+
+    <div class="contenedor footer-contenido">
+
+        <span>Centro de Soporte</span>
+
+        <span>Registro de tickets</span>
+
+    </div>
+
+</footer>
+
+
+<script src="common.js"></script>
+<script src="registrar.js"></script>
+
 
 </body>
 
