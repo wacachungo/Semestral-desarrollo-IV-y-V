@@ -57,6 +57,10 @@ namespace SistemaTicketApi.Negocio
                 throw new ArgumentException(
                     "El teléfono no puede superar los 20 caracteres.");
             }
+             if(!Regex.IsMatch(datos.Telefono.Trim(), @"^\d{4}-\d{4}$"))
+             {
+                 throw new ArgumentException("El teléfono debe tener el formato XXXX-XXXX.");
+            }
 
             // Validar contraseña
             if (datos.Password.Length < 8)
