@@ -1,7 +1,7 @@
-// Verificar sesión
+// Solo un usuario con sesión puede crear tickets.
 const sesion = verificarRol("usuario");
 
-// Mostrar información del usuario
+// Actualiza la cabecera para mostrar quién está registrado.
 document.getElementById("nombre-usuario").textContent = sesion.nombre;
 
 document.getElementById("avatar").textContent =
@@ -12,7 +12,7 @@ document.getElementById("cerrar-sesion")
     .addEventListener("click", cerrarSesion);
 
 
-// Cargar categorías desde la API
+// Obtiene las categorías disponibles y las agrega al selector.
 async function cargarCategorias() {
 
     const selector = document.getElementById("categoria");
@@ -47,11 +47,12 @@ async function cargarCategorias() {
 }
 
 
-// Registrar ticket
+// Escucha el envío del formulario para crear el reporte.
 const formulario = document.getElementById("form-ticket");
 
 formulario.addEventListener("submit", async function (evento) {
 
+    // El envío se maneja desde JavaScript, sin recargar la página.
     evento.preventDefault();
 
     const datos = new FormData(formulario);
@@ -79,7 +80,7 @@ formulario.addEventListener("submit", async function (evento) {
 
     try {
 
-        // Datos que se enviarán al backend
+            // El usuario, categoría y descripción forman el objeto de registro.
         const nuevoTicket = {
             descripcion: descripcion,
             idUsuario: sesion.idUsuario,

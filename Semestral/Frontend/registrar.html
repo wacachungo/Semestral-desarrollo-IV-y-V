@@ -14,6 +14,7 @@
 
 <body>
 
+    <!-- Mantiene el menú lateral compartido por las páginas del usuario. -->
     <div class="app-layout">
 
         <!-- BARRA LATERAL -->
@@ -58,10 +59,13 @@
         <!-- CONTENIDO PRINCIPAL -->
         <section class="contenido">
 
-            <!-- BARRA SUPERIOR -->
+            <!-- Cabecera con logo y nombre del usuario activo. -->
             <header class="barra-superior">
 
-                <div></div>
+                 <div class="logo-placeholder">
+        <img src="src/logo-centro-soporte.png" alt="Logo Centro de Soporte">
+    </div>
+
 
                 <div class="usuario-info">
 
@@ -90,7 +94,7 @@
 
             <main class="principal">
 
-                <!-- TÍTULO -->
+                <!-- Introducción breve antes del formulario. -->
                 <div class="titulo-pagina">
 
                     <p class="etiqueta">
@@ -109,9 +113,10 @@
                 <!-- FORMULARIO DE TICKET -->
                 <section class="tarjeta formulario-ticket">
 
+                    <!-- Al enviarse, los datos se procesan en registrar.js. -->
                     <form id="form-ticket">
 
-                        <!-- CATEGORÍA -->
+                        <!-- Lista las categorías obtenidas desde la API. -->
                         <div class="campo">
 
                             <label for="categoria">
@@ -132,7 +137,7 @@
                         </div>
 
 
-                        <!-- DESCRIPCIÓN -->
+                        <!-- Permite explicar el problema con hasta 500 caracteres. -->
                         <div class="campo">
 
                             <label for="descripcion">
@@ -150,7 +155,7 @@
                         </div>
 
 
-                        <!-- ACCIONES -->
+                        <!-- Muestra el estado inicial y permite enviar el reporte. -->
                         <div class="acciones-formulario">
 
                             <span>
@@ -167,7 +172,7 @@
                         </div>
 
 
-                        <!-- MENSAJE -->
+                        <!-- Muestra confirmación o errores al registrar. -->
                         <p
                             id="mensaje-ticket"
                             class="mensaje-exito"

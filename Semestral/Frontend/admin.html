@@ -4,28 +4,22 @@
 <head>
     <meta charset="UTF-8">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0">
+    <meta  name="viewport"content="width=device-width, initial-scale=1.0">
 
     <title>Centro de Soporte | Administrador</title>
 
-    <link
-        rel="stylesheet"
-        href="../Frontend/CSS/estilos.css">
+    <link rel="stylesheet"href="../Frontend/CSS/estilos.css">
+        
+        
 </head>
 
 <body>
 
+    <!-- Panel privado organizado en menú lateral y área de trabajo. -->
     <div class="app-layout">
 
-        <!-- BARRA LATERAL -->
+        <!-- Navegación rápida entre dashboard y gestión. -->
         <aside class="sidebar">
-
-            <div class="logo">
-                <strong>Centro</strong>
-                <span>de Soporte</span>
-            </div>
 
             <nav class="menu-lateral">
 
@@ -55,39 +49,37 @@
         <!-- CONTENIDO PRINCIPAL -->
         <section class="contenido">
 
-            <!-- BARRA SUPERIOR -->
-            <header class="barra-superior">
+            <!-- Cabecera común con logo e identidad del administrador. -->
+         <header class="barra-superior">
 
-                <div></div>
+    <div class="logo-placeholder">
+        <img src="src/logo-centro-soporte.png" alt="Logo Centro de Soporte">
+    </div>
 
-                <div class="usuario-info">
+    <div class="usuario-info">
 
-                    <div
-                        id="avatar"
-                        class="avatar">
-                        A
-                    </div>
+        <div id="avatar" class="avatar">
+            A
+        </div>
 
-                    <div>
+        <div>
+            <strong id="nombre-admin">
+                Administrador
+            </strong>
 
-                        <strong id="nombre-admin">
-                            Administrador
-                        </strong>
+            <small>
+                Administrador
+            </small>
+        </div>
 
-                        <small>
-                            Administrador
-                        </small>
+    </div>
 
-                    </div>
-
-                </div>
-
-            </header>
+</header>
 
 
             <main class="principal">
 
-                <!-- DASHBOARD -->
+                <!-- Resumen general de todos los tickets. -->
                 <section id="dashboard">
 
                     <div class="titulo-pagina">
@@ -105,7 +97,7 @@
                     </div>
 
 
-                    <!-- MÉTRICAS -->
+                    <!-- Contadores principales calculados por el JavaScript. -->
                     <div class="resumen">
 
                         <article class="resumen-card">
@@ -151,7 +143,7 @@
                     </div>
 
 
-                    <!-- INFORMACIÓN DEL DASHBOARD -->
+                    <!-- Distribución por categoría y tabla de actividad reciente. -->
                     <div class="dashboard-grid">
 
                         <section class="tarjeta">
@@ -196,7 +188,7 @@
                 </section>
 
 
-                <!-- GESTIÓN DE TICKETS -->
+                <!-- Herramientas para filtrar, actualizar y eliminar solicitudes. -->
                 <section
                     id="gestion"
                     class="gestion-section">
@@ -216,7 +208,7 @@
                     </div>
 
 
-                    <!-- FILTROS -->
+                    <!-- Los filtros permiten buscar por categoría, estado y fechas. -->
                     <div class="filtros">
 
                         <div class="campo">
@@ -289,7 +281,7 @@
                     </div>
 
 
-                    <!-- TABLA DE TICKETS -->
+                    <!-- Tabla completa de resultados y acciones administrativas. -->
                     <section class="tarjeta">
 
                         <div class="tabla-scroll">
