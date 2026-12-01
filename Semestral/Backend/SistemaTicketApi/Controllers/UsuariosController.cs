@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿
+using Microsoft.AspNetCore.Mvc;
 using SistemaTicketApi.DTOs.Usuarios;
 using SistemaTicketApi.Negocio;
 
@@ -17,8 +18,11 @@ namespace SistemaTicketApi.Controllers
 
         // Registrar un usuario
         [HttpPost("registrar")]
-        public async Task<IActionResult> Registrar(
-            UsuarioRegistroDto datos)
+        [ProducesResponseType(typeof(UsuarioRespuestaDto), StatusCodes.Status201Created)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status409Conflict)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        public async Task<IActionResult> Registrar(UsuarioRegistroDto datos)
         {
             try
             {
@@ -41,24 +45,36 @@ namespace SistemaTicketApi.Controllers
                     mensaje = ex.Message
                 });
             }
-
         }
+
+        // Iniciar sesión
         [HttpPost("login")]
+        [ProducesResponseType(typeof(UsuarioRespuestaDto), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         public async Task<IActionResult> Login(UsuarioLoginDto usuario)
         {
             try
             {
                 var respuesta = await _usuarioNegocio.LoginAsync(usuario);
+
                 return Ok(respuesta);
             }
             catch (ArgumentException ex)
             {
-                return BadRequest(new { mensaje = ex.Message });
+                return BadRequest(new
+                {
+                    mensaje = ex.Message
+                });
             }
             catch (UnauthorizedAccessException ex)
             {
-                return Unauthorized(new { mensaje = ex.Message });
+                return Unauthorized(new
+                {
+                    mensaje = ex.Message
+                });
             }
         }
     }
-   }
+}

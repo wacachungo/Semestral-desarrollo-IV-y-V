@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿
+using Microsoft.AspNetCore.Mvc;
 using SistemaTicketApi.DTOs.Administradores;
 using SistemaTicketApi.Negocio;
 
@@ -15,7 +16,12 @@ namespace SistemaTicketApi.Controllers
             _administradorNegocio = administradorNegocio;
         }
 
+        // Iniciar sesión como administrador
         [HttpPost("login")]
+        [ProducesResponseType(typeof(AdministradorRespuestaDto), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         public async Task<IActionResult> Login(AdministradorLoginDto administrador)
         {
             try
@@ -26,11 +32,17 @@ namespace SistemaTicketApi.Controllers
             }
             catch (ArgumentException ex)
             {
-                return BadRequest(new { mensaje = ex.Message });
+                return BadRequest(new
+                {
+                    mensaje = ex.Message
+                });
             }
             catch (UnauthorizedAccessException ex)
             {
-                return Unauthorized(new { mensaje = ex.Message });
+                return Unauthorized(new
+                {
+                    mensaje = ex.Message
+                });
             }
         }
     }

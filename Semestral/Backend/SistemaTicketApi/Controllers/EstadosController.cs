@@ -14,7 +14,10 @@ namespace SistemaTicketApi.Controllers
             _estadoNegocio = estadoNegocio;
         }
 
+        // Obtener todos los estados
         [HttpGet]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         public async Task<IActionResult> ObtenerTodos()
         {
             var estados = await _estadoNegocio.ObtenerTodosAsync();
