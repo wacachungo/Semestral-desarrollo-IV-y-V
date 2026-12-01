@@ -89,22 +89,22 @@ function cargarTickets() {
 
                     <td>
                         ${descripcionCorta(
-                            ticket.descripcion
-                        )}
+                ticket.descripcion
+            )}
                     </td>
 
                     <td>
                         <span class="${claseEstado(
-                            ticket.estado
-                        )}">
+                ticket.estado
+            )}">
                             ${ticket.estado}
                         </span>
                     </td>
 
                     <td>
                         ${formatearFecha(
-                            ticket.fecha
-                        )}
+                ticket.fecha
+            )}
                     </td>
                 </tr>
             `;

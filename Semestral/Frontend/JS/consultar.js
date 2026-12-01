@@ -50,22 +50,22 @@ function cargarRecientes() {
 
                     <td>
                         ${descripcionCorta(
-                            ticket.descripcion
-                        )}
+                ticket.descripcion
+            )}
                     </td>
 
                     <td>
                         <span class="${claseEstado(
-                            ticket.estado
-                        )}">
+                ticket.estado
+            )}">
                             ${ticket.estado}
                         </span>
                     </td>
 
                     <td>
                         ${formatearFecha(
-                            ticket.fecha
-                        )}
+                ticket.fecha
+            )}
                     </td>
                 </tr>
             `;
@@ -89,9 +89,9 @@ document.getElementById(
             document.getElementById(
                 "codigo-consulta"
             )
-            .value
-            .trim()
-            .toUpperCase();
+                .value
+                .trim()
+                .toUpperCase();
 
         const ticket =
             misTickets().find(

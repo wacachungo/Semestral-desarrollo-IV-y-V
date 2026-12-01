@@ -303,19 +303,19 @@ async function actualizarTabla() {
 
                             ${estados.map(function (estado) {
 
-                                return `
+                return `
                                     <option
                                         value="${estado.idEstado}"
                                         ${estado.nombreEstado === ticket.nombreEstado
-                                            ? "selected"
-                                            : ""}>
+                        ? "selected"
+                        : ""}>
 
                                         ${estado.nombreEstado}
 
                                     </option>
                                 `;
 
-                            }).join("")}
+            }).join("")}
 
                         </select>
 
@@ -349,7 +349,7 @@ async function actualizarTabla() {
             ".cambiar-estado"
         );
 
-        
+
 
         selectores.forEach(function (selector) {
 
@@ -404,45 +404,45 @@ async function actualizarTabla() {
 
     }
 
-const botonesEliminar = document.querySelectorAll(
-    ".eliminar-ticket"
-);
+    const botonesEliminar = document.querySelectorAll(
+        ".eliminar-ticket"
+    );
 
-botonesEliminar.forEach(function (boton) {
+    botonesEliminar.forEach(function (boton) {
 
-    boton.addEventListener("click", async function () {
+        boton.addEventListener("click", async function () {
 
-        const idTicket = Number(boton.dataset.id);
+            const idTicket = Number(boton.dataset.id);
 
-        const confirmar = confirm(
-            "¿Estás seguro de que deseas eliminar este ticket?"
-        );
+            const confirmar = confirm(
+                "¿Estás seguro de que deseas eliminar este ticket?"
+            );
 
-        if (!confirmar) {
-            return;
-        }
+            if (!confirmar) {
+                return;
+            }
 
-        boton.disabled = true;
+            boton.disabled = true;
 
-        try {
+            try {
 
-            await apiDelete(`/Tickets/${idTicket}`);
+                await apiDelete(`/Tickets/${idTicket}`);
 
-            alert("Ticket eliminado correctamente.");
+                alert("Ticket eliminado correctamente.");
 
-            await cargarTodo();
+                await cargarTodo();
 
-        } catch (error) {
+            } catch (error) {
 
-            alert(error.message);
+                alert(error.message);
 
-            boton.disabled = false;
+                boton.disabled = false;
 
-        }
+            }
+
+        });
 
     });
-
-});
 
 }
 

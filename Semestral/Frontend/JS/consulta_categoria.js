@@ -94,8 +94,8 @@ function mostrarResultados(tickets) {
                     <td>
 
                         <span class="${claseEstado(
-                            ticket.estado
-                        )}">
+                ticket.estado
+            )}">
 
                             ${ticket.estado}
 
@@ -105,8 +105,8 @@ function mostrarResultados(tickets) {
 
                     <td>
                         ${formatearFecha(
-                            ticket.fecha
-                        )}
+                ticket.fecha
+            )}
                     </td>
 
                 </tr>
