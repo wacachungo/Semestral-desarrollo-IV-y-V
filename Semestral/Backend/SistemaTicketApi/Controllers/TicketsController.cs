@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿
+using Microsoft.AspNetCore.Mvc;
 using SistemaTicketApi.DTOs.Tickets;
 using SistemaTicketApi.Negocio;
 
@@ -15,7 +16,12 @@ namespace SistemaTicketApi.Controllers
             _ticketNegocio = ticketNegocio;
         }
 
+        // Registrar un ticket
         [HttpPost]
+        [ProducesResponseType(typeof(TicketRespuestaDto), StatusCodes.Status201Created)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status409Conflict)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         public async Task<IActionResult> Registrar(TicketRegistroDto ticket)
         {
             try
@@ -34,7 +40,11 @@ namespace SistemaTicketApi.Controllers
             }
         }
 
+        // Obtener tickets de un usuario
         [HttpGet("usuario/{idUsuario}")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         public async Task<IActionResult> ObtenerPorUsuario(int idUsuario)
         {
             try
@@ -48,7 +58,13 @@ namespace SistemaTicketApi.Controllers
                 return BadRequest(new { mensaje = ex.Message });
             }
         }
+
+        // Obtener ticket por código de seguimiento
         [HttpGet("seguimiento/{codigo}")]
+        [ProducesResponseType(typeof(TicketRespuestaDto), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         public async Task<IActionResult> ObtenerPorCodigo(string codigo)
         {
             try
@@ -67,17 +83,25 @@ namespace SistemaTicketApi.Controllers
             }
         }
 
+        // Obtener todos los tickets
         [HttpGet("todos")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         public async Task<IActionResult> ObtenerTodos()
         {
             var tickets = await _ticketNegocio.ObtenerTodosAsync();
 
             return Ok(tickets);
         }
+
+        // Filtrar tickets por estado y categoría
         [HttpGet("filtrar")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         public async Task<IActionResult> ObtenerFiltrados(
-    [FromQuery] int? idEstado,
-    [FromQuery] int? idCategoria)
+            [FromQuery] int? idEstado,
+            [FromQuery] int? idCategoria)
         {
             try
             {
@@ -93,16 +117,25 @@ namespace SistemaTicketApi.Controllers
                 return BadRequest(new { mensaje = ex.Message });
             }
         }
+
+        // Actualizar estado de un ticket
         [HttpPut("{idTicket}/estado")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         public async Task<IActionResult> ActualizarEstado(
-    int idTicket,
-    TicketActualizarEstadoDto datos)
+            int idTicket,
+            TicketActualizarEstadoDto datos)
         {
             try
             {
                 await _ticketNegocio.ActualizarEstadoAsync(idTicket, datos);
 
-                return Ok(new { mensaje = "Estado del ticket actualizado correctamente." });
+                return Ok(new
+                {
+                    mensaje = "Estado del ticket actualizado correctamente."
+                });
             }
             catch (ArgumentException ex)
             {
@@ -113,7 +146,13 @@ namespace SistemaTicketApi.Controllers
                 return NotFound(new { mensaje = ex.Message });
             }
         }
+
+        // Eliminar un ticket
         [HttpDelete("{idTicket}")]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         public async Task<IActionResult> Eliminar(int idTicket)
         {
             try
