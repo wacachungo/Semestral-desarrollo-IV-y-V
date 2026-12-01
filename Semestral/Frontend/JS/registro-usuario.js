@@ -1,9 +1,11 @@
-// Formulario de registro
+// Referencias usadas para leer el formulario y mostrar el resultado.
 const formulario = document.getElementById("form-registro");
 const mensaje = document.getElementById("mensaje-registro");
 
+// El registro comienza al enviar el formulario.
 formulario.addEventListener("submit", async function (evento) {
 
+    // Impide el envío normal del navegador.
     evento.preventDefault();
 
     const datos = new FormData(formulario);
@@ -13,7 +15,7 @@ formulario.addEventListener("submit", async function (evento) {
     const telefono = datos.get("telefono").trim();
     const password = datos.get("password");
 
-    // Validar campos
+    // Comprueba que ningún dato obligatorio quede vacío.
     if (nombre === "" || correo === "" || telefono === "" || password === "") {
         mensaje.textContent = "Complete todos los campos.";
         mensaje.hidden = false;

@@ -1,7 +1,8 @@
+// Nombre usado por todo el front end para guardar la sesión actual.
 const CLAVE_SESION = "sesion_soporte";
 
 
-// Guardar sesión
+// Convierte los datos del usuario a texto y los guarda en el navegador.
 function guardarSesion(sesion) {
 
     localStorage.setItem(
@@ -11,7 +12,7 @@ function guardarSesion(sesion) {
 }
 
 
-// Obtener sesión
+// Recupera la sesión; si no existe, devuelve null para no continuar.
 function obtenerSesion() {
 
     const datos = localStorage.getItem(CLAVE_SESION);
@@ -24,7 +25,7 @@ function obtenerSesion() {
 }
 
 
-// Verificar rol
+// Protege las páginas privadas comprobando que exista el rol correcto.
 function verificarRol(rol) {
 
     const sesion = obtenerSesion();
@@ -40,7 +41,7 @@ function verificarRol(rol) {
 }
 
 
-// Cerrar sesión
+// Elimina la sesión y devuelve al usuario a la pantalla de login.
 function cerrarSesion() {
 
     localStorage.removeItem(CLAVE_SESION);
@@ -49,7 +50,7 @@ function cerrarSesion() {
 }
 
 
-// Formatear fecha
+// Convierte una fecha ISO larga al formato día/mes/año.
 function formatearFecha(fecha) {
 
     if (!fecha) {
@@ -68,7 +69,7 @@ function formatearFecha(fecha) {
 }
 
 
-// Obtener clase CSS según estado
+// Escoge el color del estado para mostrarlo con una clase CSS.
 function claseEstado(estado) {
 
     if (estado === "Pendiente") {
@@ -83,7 +84,7 @@ function claseEstado(estado) {
 }
 
 
-// Acortar descripción
+// Limita textos largos para que las tablas no ocupen demasiado espacio.
 function descripcionCorta(texto) {
 
     if (texto.length <= 45) {

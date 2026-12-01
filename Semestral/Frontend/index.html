@@ -12,13 +12,14 @@
 
 <body>
 
+<!-- El encabezado permite navegar entre inicio, integrantes y login. -->
 <header class="header-publico">
 
     <div class="contenedor navegacion">
 
         <a href="../Frontend/index.html" class="marca">
-            Centro de Soporte
-        </a>
+    <img src="src/logo-centro-soporte.png" alt="Centro de Soporte">
+</a>
 
         <nav>
             <a class="activo" href="../Frontend/index.html">Inicio</a>
@@ -35,6 +36,7 @@
 
 <main>
 
+    <!-- Presenta el sistema y explica brevemente cómo se usa. -->
     <section class="hero">
 
         <div class="contenedor hero-grid">
@@ -80,6 +82,7 @@
     </section>
 
 
+    <!-- Esta sección muestra noticias relacionadas con soporte técnico. -->
     <section class="seccion">
 
         <div class="contenedor">
@@ -95,18 +98,25 @@
 
             <div class="noticias-grid">
 
+                <!-- Cada article representa una noticia independiente. -->
                 <article class="noticia">
 
-                    <span>INTELIGENCIA ARTIFICIAL</span>
+                    <h2>Soporte técnico para empresas</h2>
+
+                    <a href="https://noticias.data.cr/servicios-de-internet/soporte-tecnico-para-empresas-a-su-lado-siempre/" target="_blank">
+                        <img
+                        class="noticia-imagen" src="https://noticias.data.cr/wp-content/uploads/2025/11/No-te-quedes-solo.-El-soporte-tecnico-que-tu-empresa-necesita.jpg" 
+                        alt="Seguridad de la información">
+                        </a>
 
                     <h3>
-                        La automatización mejora los procesos
+                        Importancia del soporte técnico especializado
                     </h3>
 
                     <p>
-                        Las herramientas digitales permiten
-                        organizar solicitudes y reducir los
-                        tiempos de atención.
+                       El soporte técnico empresarial va beyond la simple resolución de problemas técnicos.
+                        Un soporte técnico efectivo se convierte en un partner estratégico que comprende los 
+                        procesos de negocio y alinea la tecnología con los objetivos organizacionales.
                     </p>
 
                 </article>
@@ -114,31 +124,20 @@
 
                 <article class="noticia">
 
-                    <span>DESARROLLO WEB</span>
-
+                    <h2>soporte técnico informático</h2>
+                        <a href="https://icorp.com.mx/blog/el-futuro-del-soporte-tecnico-informatico-nuevas-tecnologias/" target="_blank">
+                        <img
+                        class="noticia-imagen" src="https://icorp.com.mx/wp-content/uploads/2025/10/AdobeStock_247649570-1-scaled.webp" 
+                        alt="Seguridad de la información">
+                        </a>
                     <h3>
-                        Aplicaciones más simples y accesibles
+                        Inteligencia artificial en el soporte técnico
                     </h3>
 
                     <p>
-                        Los sistemas web buscan ofrecer
-                        interfaces claras y fáciles de utilizar.
-                    </p>
-
-                </article>
-
-
-                <article class="noticia">
-
-                    <span>SEGURIDAD</span>
-
-                    <h3>
-                        La información necesita protección
-                    </h3>
-
-                    <p>
-                        Los sistemas deben validar los datos
-                        y controlar el acceso de los usuarios.
+                      La inteligencia artificial (IA) está jugando un papel crucial en la evolución del soporte técnico informático. Gracias a la IA,
+                       es posible automatizar tareas repetitivas y administrativas, lo que libera a los técnicos para que se concentren en resolver problemas 
+                       más complejos y de mayor valor añadido. 
                     </p>
 
                 </article>
@@ -150,6 +149,7 @@
     </section>
 
 
+    <!-- Se muestra una noticia destacada junto a un video informativo. -->
     <section class="seccion fondo-claro">
 
         <div class="contenedor video-grid">
@@ -157,32 +157,29 @@
             <div>
 
                 <p class="etiqueta">
-                    PRESENTACIÓN
+                    Noticia
                 </p>
-
+                <a href="https://www.zendesk.com.mx/blog/customer-service/support/definicion-de-soporte-tecnico/" target="_blank">
                 <h2>
-                    Video del proyecto
+                    ¿Qué es el soporte al cliente? 4 tipos de asistencia técnica
                 </h2>
-
+                </a>
                 <p class="texto-suave">
-                    Este espacio puede utilizarse para presentar
-                    el proyecto o mostrar una demostración.
+                    El soporte técnico es el servicio que las empresas ofrecen para responder las dudas de los clientes 
+                    sobre el producto o servicio que adquirieron. De esta manera, pueden solucionar inconvenientes para aprovechar
+                     al máximo sus recursos.
                 </p>
 
             </div>
 
 
+            <!-- El video se reproduce localmente y tiene controles básicos. -->
             <div class="video-box">
 
-                <video controls>
-
-                    <source
-                        src="../Frontend/assets/video-proyecto.mp4"
-                        type="video/mp4">
-
-                    Tu navegador no soporta video.
-
-                </video>
+                <video controls autoplay muted loop playsinline preload="metadata">
+                        <source src="src/videoindice.mp4" type="video/mp4">
+                        Tu navegador no soporta la reproducción de video.
+                    </video>
 
             </div>
 
@@ -204,6 +201,21 @@
         <span>
             Proyecto académico 2026
         </span>
+
+        <a class="icono-link" href="https://www.google.com" target="_blank" title="Buscar en Google">
+                    <img src="https://cdn.simpleicons.org/google" alt="G" width="16" height="16">
+        </a>
+        <a class="icono-link" href="https://www.facebook.com/" target="_blank" title="Facebook">
+                    <img src="https://cdn.simpleicons.org/facebook" alt="FB" width="16" height="16">
+        </a>
+        <a class="icono-link" href="https://www.instagram.com/" target="_blank" title="Instagram">
+                    <img src="https://cdn.simpleicons.org/instagram" alt="IG" width="16" height="16">
+        </a>
+        <a class="icono-link" href="https://x.com/?lang=en" target="_blank" title="Twitter">
+                    <img src="https://cdn.simpleicons.org/x" alt="X" width="16" height="16">
+        </a>
+
+                
 
     </div>
 

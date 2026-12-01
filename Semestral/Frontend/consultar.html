@@ -17,6 +17,7 @@
 
 <body>
 
+    <!-- Página dentro del área privada del usuario. -->
     <div class="app-layout">
 
         <!-- BARRA LATERAL -->
@@ -61,10 +62,13 @@
         <!-- CONTENIDO PRINCIPAL -->
         <section class="contenido">
 
-            <!-- BARRA SUPERIOR -->
+            <!-- Cabecera reutilizada por las páginas del usuario. -->
             <header class="barra-superior">
 
-                <div></div>
+                <div class="logo-placeholder">
+        <img src="src/logo-centro-soporte.png" alt="Logo Centro de Soporte">
+    </div>
+
 
                 <div class="usuario-info">
 
@@ -93,7 +97,7 @@
 
             <main class="principal">
 
-                <!-- TÍTULO -->
+                <!-- Explica el propósito de esta sección. -->
                 <div class="titulo-pagina">
 
                     <p class="etiqueta">
@@ -112,7 +116,7 @@
                 <!-- CONSULTA DE TICKETS -->
                 <section class="tarjeta">
 
-                    <!-- FORMULARIO DE BÚSQUEDA -->
+                    <!-- El código escrito aquí identifica el ticket a consultar. -->
                     <form
                         id="form-consulta"
                         class="busqueda-ticket">
@@ -132,7 +136,7 @@
                     </form>
 
 
-                    <!-- RESULTADO DE LA CONSULTA -->
+                    <!-- Esta tarjeta aparece cuando se encuentra el ticket. -->
                     <article
                         id="resultado-consulta"
                         class="resultado-ticket"
@@ -187,7 +191,7 @@
                     </article>
 
 
-                    <!-- MENSAJE -->
+                    <!-- Se usa para avisar si falta el código o no existe. -->
                     <p
                         id="mensaje-consulta"
                         class="mensaje-error"
@@ -201,7 +205,7 @@
                     </div>
 
 
-                    <!-- TABLA DE TICKETS RECIENTES -->
+                    <!-- También muestra los últimos tickets del usuario. -->
                     <div class="tabla-scroll">
 
                         <table>

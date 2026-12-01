@@ -1,17 +1,21 @@
+// Referencias a los elementos usados por el proceso de acceso.
 const formulario = document.getElementById("form-login");
 const mensaje = document.getElementById("mensaje-login");
 
+// Se ejecuta solo cuando el usuario presiona el botón de ingresar.
 formulario.addEventListener("submit", async function (evento) {
 
+    // Evita que el navegador recargue la página al enviar el formulario.
     evento.preventDefault();
 
+    // FormData permite obtener los valores escritos en los campos.
     const datos = new FormData(formulario);
 
     const correo = datos.get("correo").trim().toLowerCase();
     const password = datos.get("clave");
     const rol = datos.get("rol");
 
-    // Validar campos
+    // Antes de llamar a la API se valida que los datos esenciales existan.
     if (correo === "" || password === "") {
 
         mensaje.textContent = "Complete todos los campos.";

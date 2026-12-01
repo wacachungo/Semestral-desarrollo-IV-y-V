@@ -12,14 +12,13 @@
 
 <body class="login-body">
 
+<!-- La página se divide en una presentación y un área de acceso. -->
 <main class="login-contenedor">
 
+    <!-- Texto informativo que acompaña al formulario. -->
     <section class="login-presentacion">
 
-        <a href="../Frontend/index.html" style="text-decoration: none">
-            <h2>Centro de Soporte</h2>
-        </a>
-
+        
         <div>
 
             <p class="etiqueta-clara">
@@ -40,11 +39,16 @@
         <small>
             Proyecto académico 2026
         </small>
-
     </section>
 
+    <!-- Área principal donde el usuario escribe sus datos. -->
     <section class="login-area">
+        <a href="../Frontend/index.html" class="marca">
+    <img src="src/logo-centro-soporte.png" alt="Centro de Soporte">
+</a>
 
+
+        <!-- El formulario envía los datos al JavaScript de login. -->
         <form id="form-login" class="login-form">
 
             <p class="etiqueta">
@@ -55,6 +59,7 @@
                 Iniciar sesión
             </h2>
 
+            <!-- Permite escoger si se ingresará como usuario o administrador. -->
             <div class="selector-rol">
 
                 <label>
@@ -78,6 +83,7 @@
 
             </div>
 
+            <!-- Campo obligatorio para el correo. -->
             <div class="campo">
 
                 <label for="correo">
@@ -92,6 +98,7 @@
 
             </div>
 
+            <!-- Campo obligatorio para la contraseña. -->
             <div class="campo">
 
                 <label for="clave">
@@ -115,6 +122,7 @@
 
             </button>
 
+            <!-- Los mensajes aquí muestran errores o validaciones. -->
             <p
                 id="mensaje-login"
                 class="mensaje-error"

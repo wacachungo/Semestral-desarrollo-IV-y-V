@@ -1,19 +1,19 @@
-// Verificar sesión
+// Protege el panel y obtiene los datos de la sesión del usuario.
 const sesion = verificarRol("usuario");
 
-// Mostrar información del usuario
+// Coloca el nombre y la inicial en la cabecera visual.
 document.getElementById("nombre-usuario").textContent =
     sesion.nombre;
 
 document.getElementById("avatar").textContent =
     sesion.nombre.charAt(0).toUpperCase();
 
-// Cerrar sesión
+// Conecta el botón de salida con la función compartida.
 document.getElementById("cerrar-sesion")
     .addEventListener("click", cerrarSesion);
 
 
-// Cargar tickets desde la API
+// Solicita al servidor únicamente los tickets asociados a este usuario.
 async function cargarTickets() {
 
     const tabla = document.getElementById("tabla-usuario");
@@ -24,7 +24,7 @@ async function cargarTickets() {
             `/Tickets/usuario/${sesion.idUsuario}`
         );
 
-        // Actualizar estadísticas
+        // Cuenta los tickets según su estado y actualiza las tarjetas.
         document.getElementById("total").textContent =
             tickets.length;
 
@@ -44,7 +44,7 @@ async function cargarTickets() {
             ).length;
 
 
-        // Construir tabla
+        // Cada ticket se convierte en una fila HTML dentro de la tabla.
         let filas = "";
 
         tickets.forEach(function (ticket) {

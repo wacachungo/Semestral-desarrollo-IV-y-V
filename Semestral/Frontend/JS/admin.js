@@ -1,19 +1,19 @@
-// Verificar sesión
+// Esta validación impide que un usuario normal abra el panel administrativo.
 const sesion = verificarRol("admin");
 
-// Mostrar información del administrador
+// Personaliza la barra superior con los datos del administrador.
 document.getElementById("nombre-admin").textContent =
     sesion.nombre;
 
 document.getElementById("avatar").textContent =
     sesion.nombre.charAt(0).toUpperCase();
 
-// Cerrar sesión
+// Permite cerrar la sesión desde el menú lateral.
 document.getElementById("cerrar-sesion")
     .addEventListener("click", cerrarSesion);
 
 
-// Elementos de los filtros
+// Estas referencias representan los controles usados para buscar tickets.
 const filtroCategoria =
     document.getElementById("filtro-categoria");
 
@@ -27,12 +27,12 @@ const fechaHasta =
     document.getElementById("fecha-hasta");
 
 
-// Guardar categorías y estados
+// Se guardan opciones completas para crear las tablas y selectores.
 let categorias = [];
 let estados = [];
 
 
-// Cargar categorías desde la API
+// Llena el filtro de categorías con datos reales del servidor.
 async function cargarCategorias() {
 
     try {
@@ -61,7 +61,7 @@ async function cargarCategorias() {
 }
 
 
-// Cargar estados desde la API
+// Llena el filtro y los selectores con los estados disponibles.
 async function cargarEstados() {
 
     try {
@@ -90,14 +90,14 @@ async function cargarEstados() {
 }
 
 
-// Actualizar estadísticas generales
+// Calcula los totales y la cantidad de tickets por categoría.
 async function actualizarResumen() {
 
     try {
 
         const tickets = await apiGet("/Tickets/todos");
 
-        // Totales
+        // Los cuatro contadores muestran la distribución actual.
         document.getElementById("admin-total").textContent =
             tickets.length;
 
@@ -117,7 +117,7 @@ async function actualizarResumen() {
             ).length;
 
 
-        // Tickets por categoría
+        // Construye una lista con el número de tickets de cada categoría.
         let contenido = "";
 
         categorias.forEach(function (categoria) {
@@ -153,7 +153,7 @@ async function actualizarResumen() {
 }
 
 
-// Mostrar los últimos cinco tickets
+// Ordena los tickets por fecha y muestra únicamente los cinco recientes.
 async function actualizarUltimos() {
 
     try {
@@ -214,7 +214,7 @@ async function actualizarUltimos() {
 }
 
 
-// Filtrar tickets por fecha
+// Aplica las fechas seleccionadas después de recibir los datos.
 function filtrarPorFecha(tickets) {
 
     return tickets.filter(function (ticket) {
@@ -237,7 +237,7 @@ function filtrarPorFecha(tickets) {
 }
 
 
-// Obtener tickets filtrados desde la API
+// Consulta el servidor y combina categoría, estado y rango de fechas.
 async function actualizarTabla() {
 
     const tabla = document.getElementById("tabla-admin");
@@ -272,7 +272,7 @@ async function actualizarTabla() {
 
         let tickets = await apiGet(endpoint);
 
-        // Aplicar filtros de fecha
+        // Los filtros de fecha se aplican en el navegador.
         tickets = filtrarPorFecha(tickets);
 
         let filas = "";
@@ -357,7 +357,7 @@ async function actualizarTabla() {
             tickets.length > 0;
 
 
-        // Eventos para actualizar estados
+        // Cada selector conserva el ID del ticket que está modificando.
         const selectores = document.querySelectorAll(
             ".cambiar-estado"
         );
@@ -417,7 +417,7 @@ async function actualizarTabla() {
 
     }
 
-    // Eventos para eliminar tickets
+    // Conecta los botones de eliminación con su confirmación y llamada API.
 const botonesEliminar = document.querySelectorAll(
     ".eliminar-ticket"
 );
@@ -461,7 +461,7 @@ botonesEliminar.forEach(function (boton) {
 }
 
 
-// Cargar toda la información
+// Reune todas las partes del panel antes de mostrar la información.
 async function cargarTodo() {
 
     await actualizarResumen();
@@ -473,7 +473,7 @@ async function cargarTodo() {
 }
 
 
-// Eventos de los filtros
+// Al cambiar un filtro, la tabla vuelve a consultarse automáticamente.
 filtroCategoria.addEventListener(
     "change",
     actualizarTabla
@@ -495,7 +495,7 @@ fechaHasta.addEventListener(
 );
 
 
-// Limpiar filtros
+// Devuelve todos los filtros a su estado inicial.
 document.getElementById("limpiar-filtros")
     .addEventListener("click", function () {
 

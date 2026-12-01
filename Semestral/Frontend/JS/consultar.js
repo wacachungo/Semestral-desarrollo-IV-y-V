@@ -1,7 +1,7 @@
-// Verificar sesión
+// Protege esta vista y obtiene los datos del usuario actual.
 const sesion = verificarRol("usuario");
 
-// Mostrar información del usuario
+// Muestra el nombre y la inicial en la barra superior.
 document.getElementById("nombre-usuario").textContent = sesion.nombre;
 
 document.getElementById("avatar").textContent =
@@ -12,7 +12,7 @@ document.getElementById("cerrar-sesion")
     .addEventListener("click", cerrarSesion);
 
 
-// Cargar tickets recientes desde la API
+// Llena la tabla inferior con los tickets más recientes del usuario.
 async function cargarRecientes() {
     const tabla = document.getElementById("tabla-recientes");
 
@@ -52,7 +52,7 @@ async function cargarRecientes() {
 }
 
 
-// Consultar ticket por código de seguimiento
+// Busca un ticket específico cuando se envía el código de seguimiento.
 document.getElementById("form-consulta")
     .addEventListener("submit", async function (evento) {
 

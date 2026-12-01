@@ -10,6 +10,7 @@
 
 <body>
 
+    <!-- Esta estructura separa el menú lateral del contenido del usuario. -->
     <div class="app-layout">
 
         <!-- BARRA LATERAL -->
@@ -51,13 +52,16 @@
         </aside>
 
 
-        <!-- CONTENIDO PRINCIPAL -->
+        <!-- Contenido que cambia según la opción seleccionada en el menú. -->
         <section class="contenido">
 
-            <!-- BARRA SUPERIOR -->
+            <!-- Barra superior: muestra el logo centrado y los datos del usuario. -->
             <header class="barra-superior">
 
-                <div></div>
+                 <div class="logo-placeholder">
+        <img src="src/logo-centro-soporte.png" alt="Logo Centro de Soporte">
+    </div>
+
 
                 <div class="usuario-info">
 
@@ -86,7 +90,7 @@
 
             <main class="principal">
 
-                <!-- TÍTULO -->
+                <!-- Título de la sección actual del panel. -->
                 <div class="titulo-pagina">
 
                     <p class="etiqueta">
@@ -102,7 +106,7 @@
                 </div>
 
 
-                <!-- RESUMEN DE TICKETS -->
+                <!-- Tarjetas con cantidades calculadas a partir de los tickets. -->
                 <section class="resumen">
 
                     <article class="resumen-card">
@@ -172,7 +176,7 @@
                     </div>
 
 
-                    <!-- TABLA -->
+                    <!-- Tabla que se llena dinámicamente con JavaScript. -->
                     <div class="tabla-scroll">
 
                         <table>

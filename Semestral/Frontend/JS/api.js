@@ -1,9 +1,10 @@
-// Dirección principal de la API
+// Base común: todas las llamadas terminan apuntando a este servidor.
 const API_BASE_URL = "https://localhost:7077/api";
 
-// Función principal para realizar peticiones
+// Esta función centraliza fetch y evita repetir configuración en cada petición.
 async function apiRequest(endpoint, options = {}) {
 
+    // Se combina el método enviado con el formato JSON de las solicitudes.
     const configuracion = {
         ...options,
         headers: {

@@ -7,6 +7,7 @@
     box-sizing: border-box;
 }
 
+/* Variables centrales: reutilizan colores y hacen el diseño consistente. */
 :root {
     --azul: #16243a;
     --azul-medio: #314d72;
@@ -17,6 +18,7 @@
     --blanco: #ffffff;
 }
 
+/* Estilos generales heredados por casi toda la interfaz. */
 body {
     margin: 0;
     font-family: Arial, Helvetica, sans-serif;
@@ -42,6 +44,7 @@ p {
     margin-top: 0;
 }
 
+/* Limita el ancho del contenido principal en pantallas grandes. */
 .contenedor {
     width: 90%;
     max-width: 1120px;
@@ -69,11 +72,28 @@ p {
     font-size: 18px;
 }
 
+.logo-placeholder {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo-placeholder img {
+    max-height: 90px;
+    max-width: 180px;
+    width: auto;
+    object-fit: contain;
+}
 
 /* ========================================
    BOTONES
 ======================================== */
 
+/* Forma base compartida por botones normales y enlaces con apariencia de botón. */
 .boton {
     display: inline-block;
     padding: 10px 16px;
@@ -108,6 +128,7 @@ p {
    PÁGINAS PÚBLICAS
 ======================================== */
 
+/* Estilo del encabezado usado por las páginas públicas. */
 .header-publico {
     border-bottom: 1px solid var(--borde);
     background: white;
@@ -127,6 +148,31 @@ p {
     text-decoration: none;
 }
 
+.marca img {
+    height: 90px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+}
+
+.login-area {
+    position: relative;
+    display: grid;
+    place-items: center;
+    padding: 100px 40px 40px;
+}
+
+.logo-registro {
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.logo-registro img {
+    height: 90px;
+    width: auto;
+    object-fit: contain;
+}
 .navegacion nav {
     display: flex;
     align-items: center;
@@ -141,6 +187,7 @@ p {
     font-weight: bold;
 }
 
+/* Bloque principal de presentación de la página de inicio. */
 .hero {
     padding: 90px 0;
     background: white;
@@ -179,11 +226,12 @@ p {
 
 .noticias-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 15px;
     margin-top: 30px;
 }
 
+/* Tarjetas donde se organizan las noticias públicas. */
 .noticia {
     padding: 25px;
     border: 1px solid var(--borde);
@@ -194,6 +242,14 @@ p {
     color: var(--azul-medio);
     font-size: 11px;
     font-weight: bold;
+}
+
+.noticia img {
+    width: 100%;
+    display: block;
+    margin: 15px 0;
+    object-fit: cover;
+    height: 200px;
 }
 
 .noticia p {
@@ -219,6 +275,27 @@ p {
     background: black;
 }
 
+.icono-link {
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid var(--azul);
+    border-radius: 50%;
+
+    color: var(--azul);
+    text-decoration: none;
+
+    font-size: 13px;
+}
+
+.icono-link:hover {
+    background: var(--azul);
+    color: white;
+}
 .titulo-publico {
     padding: 70px 0;
     background: white;
@@ -284,6 +361,7 @@ p {
     grid-template-columns: 0.9fr 1.1fr;
 }
 
+/* Panel izquierdo de acceso y registro con fondo oscuro. */
 .login-presentacion {
     padding: 55px;
     display: flex;
@@ -350,6 +428,7 @@ p {
    CAMPOS DE FORMULARIO
 ======================================== */
 
+/* Agrupa etiquetas e controles y mantiene el formulario alineado. */
 .campo {
     margin-bottom: 18px;
     display: flex;
@@ -383,12 +462,14 @@ p {
    LAYOUT DEL SISTEMA
 ======================================== */
 
+/* Distribuye el menú lateral y el área principal del sistema. */
 .app-layout {
     min-height: 100vh;
     display: grid;
     grid-template-columns: 220px 1fr;
 }
 
+/* Barra fija visual que contiene navegación y cierre de sesión. */
 .sidebar {
     min-height: 100vh;
     padding: 25px 15px;
@@ -447,12 +528,14 @@ p {
     min-width: 0;
 }
 
+/* Cabecera superior con la información de la persona conectada. */
 .barra-superior {
+    position: relative;
     height: 70px;
     padding: 0 30px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-end;
     border-bottom: 1px solid var(--borde);
     background: white;
 }
@@ -513,6 +596,7 @@ p {
     gap: 14px;
 }
 
+/* Cada tarjeta muestra un contador del panel. */
 .resumen-card {
     padding: 20px;
     border: 1px solid var(--borde);
@@ -575,6 +659,7 @@ p {
    TABLAS
 ======================================== */
 
+/* Permite desplazamiento horizontal si la tabla no cabe. */
 .tabla-scroll {
     overflow-x: auto;
 }
@@ -614,6 +699,7 @@ tbody tr:hover {
    ESTADOS DE LOS TICKETS
 ======================================== */
 
+/* Estilo base para identificar visualmente el estado de un ticket. */
 .estado {
     display: inline-block;
     padding: 5px 8px;
@@ -659,6 +745,7 @@ tbody tr:hover {
    CONSULTAR TICKETS
 ======================================== */
 
+/* Une el campo de código con el botón de búsqueda. */
 .busqueda-ticket {
     display: grid;
     grid-template-columns: 1fr auto;
@@ -719,6 +806,7 @@ tbody tr:hover {
    ADMINISTRADOR
 ======================================== */
 
+/* Organiza estadísticas y actividad reciente en el dashboard. */
 .dashboard-grid {
     display: grid;
     grid-template-columns: 0.7fr 1.5fr;
@@ -736,6 +824,7 @@ tbody tr:hover {
     margin-top: 65px;
 }
 
+/* Contenedor de los controles usados por el administrador. */
 .filtros {
     margin-bottom: 15px;
     padding: 20px;
