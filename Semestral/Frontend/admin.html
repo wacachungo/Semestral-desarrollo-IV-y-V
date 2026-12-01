@@ -4,67 +4,50 @@
 <head>
     <meta charset="UTF-8">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Centro de Soporte | Administrador</title>
 
-    <link
-        rel="stylesheet"
-        href="../Frontend/CSS/estilos.css">
+    <link rel="stylesheet" href="CSS/estilos.css">
 </head>
 
 <body>
 
     <div class="app-layout">
 
-        <!-- BARRA LATERAL -->
         <aside class="sidebar">
 
-            <div class="logo">
-                <strong>Centro</strong>
-                <span>de Soporte</span>
+            <div class="logo-placeholder">
+                <img src="src\logo-centro-soporte.png" alt="Logo Centro de Soporte">
             </div>
 
             <nav class="menu-lateral">
 
-                <a
-                    class="menu-opcion activo"
-                    href="#dashboard">
+                <a class="menu-opcion activo" href="#dashboard">
                     Dashboard
                 </a>
 
-                <a
-                    class="menu-opcion"
-                    href="#gestion">
+                <a class="menu-opcion" href="#gestion">
                     Gestión de tickets
                 </a>
 
             </nav>
 
-            <button
-                id="cerrar-sesion"
-                class="cerrar-sesion">
+            <button id="cerrar-sesion" class="cerrar-sesion">
                 Cerrar sesión
             </button>
 
         </aside>
 
-
-        <!-- CONTENIDO PRINCIPAL -->
         <section class="contenido">
 
-            <!-- BARRA SUPERIOR -->
             <header class="barra-superior">
 
                 <div></div>
 
                 <div class="usuario-info">
 
-                    <div
-                        id="avatar"
-                        class="avatar">
+                    <div id="avatar" class="avatar">
                         A
                     </div>
 
@@ -87,7 +70,6 @@
 
             <main class="principal">
 
-                <!-- DASHBOARD -->
                 <section id="dashboard">
 
                     <div class="titulo-pagina">
@@ -104,8 +86,6 @@
 
                     </div>
 
-
-                    <!-- MÉTRICAS -->
                     <div class="resumen">
 
                         <article class="resumen-card">
@@ -150,8 +130,6 @@
 
                     </div>
 
-
-                    <!-- INFORMACIÓN DEL DASHBOARD -->
                     <div class="dashboard-grid">
 
                         <section class="tarjeta">
@@ -195,11 +173,7 @@
 
                 </section>
 
-
-                <!-- GESTIÓN DE TICKETS -->
-                <section
-                    id="gestion"
-                    class="gestion-section">
+                <section id="gestion" class="gestion-section">
 
                     <div class="titulo-pagina">
 
@@ -215,8 +189,6 @@
 
                     </div>
 
-
-                    <!-- FILTROS -->
                     <div class="filtros">
 
                         <div class="campo">
@@ -259,9 +231,7 @@
                                 Desde
                             </label>
 
-                            <input
-                                id="fecha-desde"
-                                type="date">
+                            <input id="fecha-desde" type="date">
 
                         </div>
 
@@ -272,24 +242,17 @@
                                 Hasta
                             </label>
 
-                            <input
-                                id="fecha-hasta"
-                                type="date">
+                            <input id="fecha-hasta" type="date">
 
                         </div>
 
 
-                        <button
-                            id="limpiar-filtros"
-                            class="boton boton-claro"
-                            type="button">
+                        <button id="limpiar-filtros" class="boton boton-claro" type="button">
                             Limpiar
                         </button>
 
                     </div>
 
-
-                    <!-- TABLA DE TICKETS -->
                     <section class="tarjeta">
 
                         <div class="tabla-scroll">
@@ -318,10 +281,7 @@
                         </div>
 
 
-                        <p
-                            id="sin-resultados"
-                            class="sin-resultados"
-                            hidden>
+                        <p id="sin-resultados" class="sin-resultados" hidden>
 
                             No hay tickets con esos filtros.
 
@@ -337,11 +297,9 @@
 
     </div>
 
-
-    <!-- SCRIPTS -->
-    <script src="../Frontend/JS/api.js"></script>
-    <script src="../Frontend/JS/common.js"></script>
-    <script src="../Frontend/JS/admin.js"></script>
+    <script src="JS/api.js"></script>
+    <script src="JS/common.js"></script>
+    <script src="JS/admin.js"></script>
 
 </body>
 
