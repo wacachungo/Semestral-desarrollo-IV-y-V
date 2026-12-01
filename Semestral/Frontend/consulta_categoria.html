@@ -5,9 +5,7 @@
 
     <meta charset="UTF-8">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Consulta por Categoría | Centro de Soporte</title>
 
@@ -17,228 +15,222 @@
 
 <body>
 
-<header class="banner-superior">
+    <header class="banner-superior">
 
-    <div class="contenedor banner-contenido">
+        <div class="contenedor banner-contenido">
 
-        <div class="logo-placeholder">
-            <img src="src\logo-centro-soporte.png" alt="Logo Centro de Soporte">
+            <div class="logo-placeholder">
+                <img src="src\logo-centro-soporte.png" alt="Logo Centro de Soporte">
+            </div>
+
+            <div class="banner-iconos">
+
+                <a class="icono-link" href="https://www.google.com" target="_blank" title="Buscar en Google">
+                    <img src="https://cdn.simpleicons.org/google/dbe4ed" alt="" width="16" height="16">
+                </a>
+
+                <a class="icono-link" href="#">
+                    <img src="https://cdn.simpleicons.org/facebook/dbe4ed" alt="" width="16" height="16">
+                </a>
+
+                <a class="icono-link" href="#">
+                    <img src="https://cdn.simpleicons.org/instagram/dbe4ed" alt="" width="16" height="16">
+                </a>
+
+                <a class="icono-link" href="#">
+                    <img src="https://cdn.simpleicons.org/x/dbe4ed" alt="" width="16" height="16">
+                </a>
+
+            </div>
+
         </div>
 
-        <div class="banner-iconos">
+    </header>
 
-            <a
-                class="icono-link"
-                href="https://www.google.com"
-                target="_blank">
-                🔍
+
+    <section class="menu-superior">
+
+        <nav class="contenedor">
+
+            <a href="index.html">Inicio</a>
+
+            <a href="integrantes.html">Sobre nosotros</a>
+
+            <a href="usuario.html">Panel usuario</a>
+
+            <a href="registrar.html">Registrar</a>
+
+            <a href="consultar.html">Consulta por código</a>
+
+            <a class="activo" href="consulta_categoria.html">
+
+                Consulta por categoría
+
             </a>
 
-            <a class="icono-link" href="#">FB</a>
-            <a class="icono-link" href="#">IG</a>
-            <a class="icono-link" href="#">X</a>
+            <a href="consulta_estado.html">
+                Consulta por estado
+            </a>
+
+            <a href="admin.html">Administrador</a>
+
+            <a href="login.html">Login</a>
+
+        </nav>
+
+    </section>
+
+
+    <section class="barra-usuario">
+
+        <div class="contenedor barra-usuario-contenido">
+
+            <strong id="nombre-usuario">
+                Usuario
+            </strong>
+
+            <button id="cerrar-sesion" class="boton boton-claro">
+
+                Cerrar sesión
+
+            </button>
 
         </div>
 
-    </div>
-
-</header>
+    </section>
 
 
-<section class="menu-superior">
-
-    <nav class="contenedor">
-
-        <a href="index.html">Inicio</a>
-
-        <a href="integrantes.html">Sobre nosotros</a>
-
-        <a href="usuario.html">Panel usuario</a>
-
-        <a href="registrar.html">Registrar</a>
-
-        <a href="consultar.html">Consulta por código</a>
-
-        <a
-            class="activo"
-            href="consulta_categoria.html">
-
-            Consulta por categoría
-
-        </a>
-
-        <a href="consulta_estado.html">
-            Consulta por estado
-        </a>
-
-        <a href="admin.html">Administrador</a>
-
-        <a href="login.html">Login</a>
-
-    </nav>
-
-</section>
+    <main class="principal">
 
 
-<section class="barra-usuario">
-
-    <div class="contenedor barra-usuario-contenido">
-
-        <strong id="nombre-usuario">
-            Usuario
-        </strong>
-
-        <button
-            id="cerrar-sesion"
-            class="boton boton-claro">
-
-            Cerrar sesión
-
-        </button>
-
-    </div>
-
-</section>
+        <section>
 
 
-<main class="principal">
+            <div class="titulo-pagina">
 
+                <p class="etiqueta">
+                    CONSULTA 2
+                </p>
 
-    <section>
+                <h1>
+                    Consultar por categoría
+                </h1>
 
+                <p>
+                    Selecciona una categoría para visualizar
+                    los tickets correspondientes.
+                </p>
 
-        <div class="titulo-pagina">
-
-            <p class="etiqueta">
-                CONSULTA 2
-            </p>
-
-            <h1>
-                Consultar por categoría
-            </h1>
-
-            <p>
-                Selecciona una categoría para visualizar
-                los tickets correspondientes.
-            </p>
-
-        </div>
+            </div>
 
 
 
-        <section class="tarjeta">
+            <section class="tarjeta">
 
 
-            <form id="form-categoria">
+                <form id="form-categoria">
 
 
-                <div class="campo">
+                    <div class="campo">
 
-                    <label for="categoria-consulta">
-                        Categoría
-                    </label>
+                        <label for="categoria-consulta">
+                            Categoría
+                        </label>
 
-                    <select
-                        id="categoria-consulta"
-                        required>
+                        <select id="categoria-consulta" required>
 
-                        <option value="">
-                            Seleccione
-                        </option>
+                            <option value="">
+                                Seleccione
+                            </option>
 
-                        <option>Informática</option>
+                            <option>Informática</option>
 
-                        <option>Plomería</option>
+                            <option>Plomería</option>
 
-                        <option>Electricidad</option>
+                            <option>Electricidad</option>
 
-                        <option>Mantenimiento</option>
+                            <option>Mantenimiento</option>
 
-                        <option>Otros</option>
+                            <option>Otros</option>
 
-                    </select>
+                        </select>
+
+                    </div>
+
+
+                    <button type="submit" class="boton boton-oscuro">
+
+                        Consultar
+
+                    </button>
+
+
+                </form>
+
+
+
+                <div class="aviso">
+
+                    Resultados de la consulta
 
                 </div>
 
 
-                <button
-                    type="submit"
-                    class="boton boton-oscuro">
 
-                    Consultar
+                <div class="tabla-scroll">
 
-                </button>
+                    <table>
 
+                        <thead>
 
-            </form>
+                            <tr>
 
+                                <th>Código</th>
+                                <th>Categoría</th>
+                                <th>Descripción</th>
+                                <th>Estado</th>
+                                <th>Fecha</th>
 
+                            </tr>
 
-            <div class="aviso">
+                        </thead>
 
-                Resultados de la consulta
+                        <tbody id="tabla-categoria">
+                        </tbody>
 
-            </div>
+                    </table>
 
-
-
-            <div class="tabla-scroll">
-
-                <table>
-
-                    <thead>
-
-                        <tr>
-
-                            <th>Código</th>
-                            <th>Categoría</th>
-                            <th>Descripción</th>
-                            <th>Estado</th>
-                            <th>Fecha</th>
-
-                        </tr>
-
-                    </thead>
-
-                    <tbody id="tabla-categoria">
-                    </tbody>
-
-                </table>
-
-            </div>
+                </div>
 
 
-            <p
-                id="mensaje-categoria"
-                class="sin-resultados"
-                hidden>
-            </p>
+                <p id="mensaje-categoria" class="sin-resultados" hidden>
+                </p>
+
+
+            </section>
 
 
         </section>
 
 
-    </section>
+    </main>
 
 
-</main>
+    <footer class="footer">
+
+        <div class="contenedor footer-contenido">
+
+            <span>Centro de Soporte</span>
+
+            <span>Consulta por categoría</span>
+
+        </div>
+
+    </footer>
 
 
-<footer class="footer">
-
-    <div class="contenedor footer-contenido">
-
-        <span>Centro de Soporte</span>
-
-        <span>Consulta por categoría</span>
-
-    </div>
-
-</footer>
-
-
-<script src="JS/common.js"></script>
-<script src="JS/consulta_categoria.js"></script>
+    <script src="JS/common.js"></script>
+    <script src="JS/consulta_categoria.js"></script>
 
 
 </body>

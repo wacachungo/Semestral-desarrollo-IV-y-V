@@ -5,9 +5,7 @@
 
     <meta charset="UTF-8">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Login | Centro de Soporte</title>
 
@@ -17,215 +15,195 @@
 
 <body>
 
-<header class="banner-superior">
+    <header class="banner-superior">
 
-    <div class="contenedor banner-contenido">
+        <div class="contenedor banner-contenido">
 
-        <div class="logo-placeholder">
-            <img src="src\logo-centro-soporte.png" alt="Logo Centro de Soporte">
+            <div class="logo-placeholder">
+                <img src="src\logo-centro-soporte.png" alt="Logo Centro de Soporte">
+            </div>
+
+            <div class="banner-iconos">
+
+                <a class="icono-link" href="https://www.google.com" target="_blank" title="Buscar en Google">
+                    <img src="https://cdn.simpleicons.org/google/dbe4ed" alt="" width="16" height="16">
+                </a>
+
+                <a class="icono-link" href="#">
+                    <img src="https://cdn.simpleicons.org/facebook/dbe4ed" alt="" width="16" height="16">
+                </a>
+
+                <a class="icono-link" href="#">
+                    <img src="https://cdn.simpleicons.org/instagram/dbe4ed" alt="" width="16" height="16">
+                </a>
+
+                <a class="icono-link" href="#">
+                    <img src="https://cdn.simpleicons.org/x/dbe4ed" alt="" width="16" height="16">
+                </a>
+
+            </div>
+
         </div>
 
-        <div class="banner-iconos">
+    </header>
 
-            <a
-                class="icono-link"
-                href="https://www.google.com"
-                target="_blank">
-                🔍
+
+
+    <section class="menu-superior">
+
+        <nav class="contenedor">
+
+            <a href="index.html">Inicio</a>
+
+            <a href="integrantes.html">
+                Sobre nosotros
             </a>
 
-            <a class="icono-link" href="#">FB</a>
-            <a class="icono-link" href="#">IG</a>
-            <a class="icono-link" href="#">X</a>
+            <a href="usuario.html">Panel usuario</a>
 
-        </div>
+            <a href="registrar.html">Registrar</a>
 
-    </div>
+            <a href="consultar.html">Consulta por código</a>
 
-</header>
+            <a href="consulta_categoria.html">
+                Consulta por categoría
+            </a>
 
+            <a href="consulta_estado.html">
+                Consulta por estado
+            </a>
 
+            <a href="admin.html">Administrador</a>
 
-<section class="menu-superior">
+            <a class="activo" href="login.html">
+                Login
+            </a>
 
-    <nav class="contenedor">
-
-        <a href="index.html">Inicio</a>
-
-        <a href="integrantes.html">
-            Sobre nosotros
-        </a>
-
-        <a href="usuario.html">Panel usuario</a>
-
-        <a href="registrar.html">Registrar</a>
-
-        <a href="consultar.html">Consulta por código</a>
-
-        <a href="consulta_categoria.html">
-            Consulta por categoría
-        </a>
-
-        <a href="consulta_estado.html">
-            Consulta por estado
-        </a>
-
-        <a href="admin.html">Administrador</a>
-
-        <a class="activo" href="login.html">
-            Login
-        </a>
-
-    </nav>
-
-</section>
-
-
-<main>
-
-
-
-    <section class="login-seccion">
-
-
-        <form id="form-login" class="login-form">
-
-
-            <p class="etiqueta">
-                ACCESO AL SISTEMA
-            </p>
-
-
-            <h1>
-                Iniciar sesión
-            </h1>
-
-
-            <div class="selector-rol">
-
-
-                <label>
-
-                    <input
-                        type="radio"
-                        name="rol"
-                        value="usuario"
-                        checked>
-
-                    <span>
-                        Usuario
-                    </span>
-
-                </label>
-
-
-                <label>
-
-                    <input
-                        type="radio"
-                        name="rol"
-                        value="admin">
-
-                    <span>
-                        Administrador
-                    </span>
-
-                </label>
-
-
-            </div>
-
-
-
-            <div class="campo">
-
-                <label for="nombre">
-                    Nombre
-                </label>
-
-                <input
-                    id="nombre"
-                    name="nombre"
-                    type="text"
-                    required>
-
-            </div>
-
-
-
-            <div class="campo">
-
-                <label for="correo">
-                    Correo electrónico
-                </label>
-
-                <input
-                    id="correo"
-                    name="correo"
-                    type="email"
-                    required>
-
-            </div>
-
-
-
-            <div class="campo">
-
-                <label for="clave">
-                    Contraseña
-                </label>
-
-                <input
-                    id="clave"
-                    name="clave"
-                    type="password"
-                    minlength="4"
-                    required>
-
-            </div>
-
-
-
-            <button
-                class="boton boton-oscuro boton-completo"
-                type="submit">
-
-                Ingresar
-
-            </button>
-
-
-            <p
-                id="mensaje-login"
-                class="mensaje-error"
-                hidden>
-            </p>
-
-
-        </form>
-
+        </nav>
 
     </section>
 
 
-</main>
+    <main>
 
 
-<footer class="footer">
 
-    <div class="contenedor footer-contenido">
-
-        <span>Centro de Soporte</span>
-
-        <span>Acceso al sistema</span>
-
-    </div>
-
-</footer>
+        <section class="login-seccion">
 
 
-<script src="JS/common.js"></script>
-<script src="JS/login.js"></script>
+            <form id="form-login" class="login-form">
+
+
+                <p class="etiqueta">
+                    ACCESO AL SISTEMA
+                </p>
+
+
+                <h1>
+                    Iniciar sesión
+                </h1>
+
+
+                <div class="selector-rol">
+
+
+                    <label>
+
+                        <input type="radio" name="rol" value="usuario" checked>
+
+                        <span>
+                            Usuario
+                        </span>
+
+                    </label>
+
+
+                    <label>
+
+                        <input type="radio" name="rol" value="admin">
+
+                        <span>
+                            Administrador
+                        </span>
+
+                    </label>
+
+
+                </div>
+
+
+
+                <div class="campo">
+
+                    <label for="nombre">
+                        Nombre
+                    </label>
+
+                    <input id="nombre" name="nombre" type="text" required>
+
+                </div>
+
+
+
+                <div class="campo">
+
+                    <label for="correo">
+                        Correo electrónico
+                    </label>
+
+                    <input id="correo" name="correo" type="email" required>
+
+                </div>
+
+
+
+                <div class="campo">
+
+                    <label for="clave">
+                        Contraseña
+                    </label>
+
+                    <input id="clave" name="clave" type="password" minlength="4" required>
+
+                </div>
+
+
+
+                <button class="boton boton-oscuro boton-completo" type="submit">
+
+                    Ingresar
+
+                </button>
+
+
+                <p id="mensaje-login" class="mensaje-error" hidden>
+                </p>
+
+
+            </form>
+
+
+        </section>
+
+
+    </main>
+
+
+    <footer class="footer">
+
+        <div class="contenedor footer-contenido">
+
+            <span>Centro de Soporte</span>
+
+            <span>Acceso al sistema</span>
+
+        </div>
+
+    </footer>
+
+
+    <script src="JS/common.js"></script>
+    <script src="JS/login.js"></script>
 
 
 </body>

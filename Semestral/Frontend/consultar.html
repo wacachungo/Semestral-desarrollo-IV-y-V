@@ -5,9 +5,7 @@
 
     <meta charset="UTF-8">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Consulta por Código | Centro de Soporte</title>
 
@@ -17,262 +15,250 @@
 
 <body>
 
-<header class="banner-superior">
+    <header class="banner-superior">
 
-    <div class="contenedor banner-contenido">
+        <div class="contenedor banner-contenido">
 
-        <div class="logo-placeholder">
-            <img src="src\logo-centro-soporte.png" alt="Logo Centro de Soporte">
+            <div class="logo-placeholder">
+                <img src="src\logo-centro-soporte.png" alt="Logo Centro de Soporte">
+            </div>
+
+            <div class="banner-iconos">
+
+                <a class="icono-link" href="https://www.google.com" target="_blank" title="Buscar en Google">
+                    <img src="https://cdn.simpleicons.org/google/dbe4ed" alt="" width="16" height="16">
+                </a>
+
+                <a class="icono-link" href="#">
+                    <img src="https://cdn.simpleicons.org/facebook/dbe4ed" alt="" width="16" height="16">
+                </a>
+
+                <a class="icono-link" href="#">
+                    <img src="https://cdn.simpleicons.org/instagram/dbe4ed" alt="" width="16" height="16">
+                </a>
+
+                <a class="icono-link" href="#">
+                    <img src="https://cdn.simpleicons.org/x/dbe4ed" alt="" width="16" height="16">
+                </a>
+
+            </div>
+
         </div>
 
-        <div class="banner-iconos">
+    </header>
 
-            <a class="icono-link"
-               href="https://www.google.com"
-               target="_blank">
-                🔍
+
+    <section class="menu-superior">
+
+        <nav class="contenedor">
+
+            <a href="index.html">Inicio</a>
+
+            <a href="integrantes.html">Sobre nosotros</a>
+
+            <a href="usuario.html">Panel usuario</a>
+
+            <a href="registrar.html">Registrar</a>
+
+            <a class="activo" href="consultar.html">
+                Consulta por código
             </a>
 
-            <a class="icono-link" href="#">FB</a>
-            <a class="icono-link" href="#">IG</a>
-            <a class="icono-link" href="#">X</a>
+            <a href="consulta_categoria.html">
+                Consulta por categoría
+            </a>
+
+            <a href="consulta_estado.html">
+                Consulta por estado
+            </a>
+
+            <a href="admin.html">Administrador</a>
+
+            <a href="login.html">Login</a>
+
+        </nav>
+
+    </section>
+
+
+    <section class="barra-usuario">
+
+        <div class="contenedor barra-usuario-contenido">
+
+            <strong id="nombre-usuario">
+                Usuario
+            </strong>
+
+            <button id="cerrar-sesion" class="boton boton-claro">
+
+                Cerrar sesión
+
+            </button>
 
         </div>
 
-    </div>
-
-</header>
+    </section>
 
 
-<section class="menu-superior">
-
-    <nav class="contenedor">
-
-        <a href="index.html">Inicio</a>
-
-        <a href="integrantes.html">Sobre nosotros</a>
-
-        <a href="usuario.html">Panel usuario</a>
-
-        <a href="registrar.html">Registrar</a>
-
-        <a class="activo" href="consultar.html">
-            Consulta por código
-        </a>
-
-        <a href="consulta_categoria.html">
-            Consulta por categoría
-        </a>
-
-        <a href="consulta_estado.html">
-            Consulta por estado
-        </a>
-
-        <a href="admin.html">Administrador</a>
-
-        <a href="login.html">Login</a>
-
-    </nav>
-
-</section>
-
-
-<section class="barra-usuario">
-
-    <div class="contenedor barra-usuario-contenido">
-
-        <strong id="nombre-usuario">
-            Usuario
-        </strong>
-
-        <button
-            id="cerrar-sesion"
-            class="boton boton-claro">
-
-            Cerrar sesión
-
-        </button>
-
-    </div>
-
-</section>
-
-
-<main class="principal">
+    <main class="principal">
 
 
 
-    <section>
+        <section>
 
 
-        <div class="titulo-pagina">
+            <div class="titulo-pagina">
 
-            <p class="etiqueta">
-                CONSULTA 1
-            </p>
+                <p class="etiqueta">
+                    CONSULTA 1
+                </p>
 
-            <h1>
-                Consultar ticket por código
-            </h1>
+                <h1>
+                    Consultar ticket por código
+                </h1>
 
-        </div>
-
-
-
-        <section class="tarjeta">
-
-
-            <form
-                id="form-consulta"
-                class="busqueda-ticket">
-
-
-                <input
-                    id="codigo-consulta"
-                    type="text"
-                    placeholder="Ejemplo: TKT-2026-001"
-                    required>
-
-
-                <button
-                    type="submit"
-                    class="boton boton-oscuro">
-
-                    Buscar
-
-                </button>
-
-
-            </form>
+            </div>
 
 
 
-            <article
-                id="resultado-consulta"
-                class="resultado-ticket"
-                hidden>
+            <section class="tarjeta">
 
 
-                <div class="resultado-superior">
+                <form id="form-consulta" class="busqueda-ticket">
 
-                    <strong id="r-codigo">
-                    </strong>
 
-                    <span
-                        id="r-estado"
-                        class="estado">
-                    </span>
+                    <input id="codigo-consulta" type="text" placeholder="Ejemplo: TKT-2026-001" required>
+
+
+                    <button type="submit" class="boton boton-oscuro">
+
+                        Buscar
+
+                    </button>
+
+
+                </form>
+
+
+
+                <article id="resultado-consulta" class="resultado-ticket" hidden>
+
+
+                    <div class="resultado-superior">
+
+                        <strong id="r-codigo">
+                        </strong>
+
+                        <span id="r-estado" class="estado">
+                        </span>
+
+                    </div>
+
+
+                    <div class="datos-ticket">
+
+
+                        <div>
+
+                            <strong>
+                                Categoría
+                            </strong>
+
+                            <p id="r-categoria">
+                            </p>
+
+                        </div>
+
+
+                        <div>
+
+                            <strong>
+                                Fecha
+                            </strong>
+
+                            <p id="r-fecha">
+                            </p>
+
+                        </div>
+
+
+                        <div class="descripcion-ticket">
+
+                            <strong>
+                                Descripción
+                            </strong>
+
+                            <p id="r-descripcion">
+                            </p>
+
+                        </div>
+
+
+                    </div>
+
+
+                </article>
+
+
+                <p id="mensaje-consulta" class="mensaje-error" hidden>
+                </p>
+
+
+                <div class="aviso">
+                    Tickets recientes del usuario
+                </div>
+
+
+                <div class="tabla-scroll">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Código</th>
+                                <th>Categoría</th>
+                                <th>Descripción</th>
+                                <th>Estado</th>
+                                <th>Fecha</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="tabla-recientes">
+                        </tbody>
+
+                    </table>
 
                 </div>
 
 
-                <div class="datos-ticket">
-
-
-                    <div>
-
-                        <strong>
-                            Categoría
-                        </strong>
-
-                        <p id="r-categoria">
-                        </p>
-
-                    </div>
-
-
-                    <div>
-
-                        <strong>
-                            Fecha
-                        </strong>
-
-                        <p id="r-fecha">
-                        </p>
-
-                    </div>
-
-
-                    <div class="descripcion-ticket">
-
-                        <strong>
-                            Descripción
-                        </strong>
-
-                        <p id="r-descripcion">
-                        </p>
-
-                    </div>
-
-
-                </div>
-
-
-            </article>
-
-
-            <p
-                id="mensaje-consulta"
-                class="mensaje-error"
-                hidden>
-            </p>
-
-
-            <div class="aviso">
-                Tickets recientes del usuario
-            </div>
-
-
-            <div class="tabla-scroll">
-
-                <table>
-
-                    <thead>
-
-                        <tr>
-
-                            <th>Código</th>
-                            <th>Categoría</th>
-                            <th>Descripción</th>
-                            <th>Estado</th>
-                            <th>Fecha</th>
-
-                        </tr>
-
-                    </thead>
-
-                    <tbody id="tabla-recientes">
-                    </tbody>
-
-                </table>
-
-            </div>
+            </section>
 
 
         </section>
 
 
-    </section>
+    </main>
 
 
-</main>
+    <footer class="footer">
+
+        <div class="contenedor footer-contenido">
+
+            <span>Centro de Soporte</span>
+
+            <span>Consulta por código</span>
+
+        </div>
+
+    </footer>
 
 
-<footer class="footer">
-
-    <div class="contenedor footer-contenido">
-
-        <span>Centro de Soporte</span>
-
-        <span>Consulta por código</span>
-
-    </div>
-
-</footer>
-
-
-<script src="JS/common.js"></script>
-<script src="JS/consultar.js"></script>
+    <script src="JS/common.js"></script>
+    <script src="JS/consultar.js"></script>
 
 
 </body>
